@@ -1,0 +1,1038 @@
+# Research Log: Romanized Nepali SLM Chatbot
+
+A dated record of every experiment, data change and decision, kept as source material for the paper.
+Add new entries at the end. Each entry gives the motivation, what changed (files and commands),
+the numbers, and the open questions.
+
+Paths: absolute local paths inside verbatim prompts are written as `<repo>/` (the repository root).
+
+---
+
+## Phase 0: Background (2026-11-27, 01:10–15:05 NPT), full account
+
+> Written by the agent of the earlier sessions from the two session transcripts
+> (`70c3c754…`, from 01:10 to 09:06 NPT, and `a76f6095…`, from 09:08 NPT) and from the logs and
+> reports in the repo. Times are Nepal time (UTC+05:45); the transcripts store UTC.
+>
+> **Source rule.** Every number below comes from a repo file (logs, reports, code) or from a
+> command output recorded in a transcript. The source is named where it isn't obvious. "unknown"
+> means nothing recorded it.
+>
+> Logs not kept: the v1 and v2 Colab logs, and the failed v4-fp16 run's log, were overwritten
+> because `colab_train.sh` always writes to `colab_train.log`. Their numbers come from command
+> outputs in the transcripts.
+
+**Goal (user's words, condensed).**
+- Fine-tune SmolLM2-135M-Instruct to chat in Romanized Nepali.
+- Serve many accounts at once.
+- Later: switch to 360M, aim for "top class no error" conversations, keep resource use very low and
+  CPU only.
+- Later: deploy on a Nepali Congress chat platform.
+
+### 0.1 Shared training setup (`train.py`, for all runs unless noted)
+
+| Setting | Value | Source |
+|---|---|---|
+| Method | Full fine-tune (no LoRA), causal LM, ChatML via the tokenizer's chat format | `train.py` |
+| Loss mask | Loss only on assistant tokens plus their `<|im_end|>`; system and user tokens get `-100` | `train.py` `encode()` |
+| Max sequence length | 512 tokens (truncation) | `--max-len` default |
+| Optimizer | AdamW, weight decay 0.01 | `train.py` |
+| Schedule | Cosine with warmup over 10% of optimizer steps | `get_cosine_schedule_with_warmup(opt, steps // 10, steps)` |
+| Gradient clipping | 1.0 | `train.py` |
+| Seed | 42 | `--seed` default |
+| Checkpoint selection | Keeps only the epoch with the lowest val loss (added 06:55 NPT, after the v0 overfitting) | `train.py` `save()` |
+| Saved precision | fp16 copy with `--save-fp16` (269 MB for 135M, 723,674,624 bytes for 360M); training weights stay fp32 | `colab_train.sh`, `ls -l` |
+| Val loss | Token-weighted mean CE over assistant tokens of `data/val.jsonl` | `evaluate()` |
+| Probe | Greedy reply to "Namaste, kasto chha?" after each epoch, `repetition_penalty=1.2`, 80 tokens | `sample()` |
+| Mixed precision | bf16 autocast if compute capability ≥ 8 (never on T4). On the T4: fp16 autocast + GradScaler, or fp32 with `--fp32` (added 10:17 NPT) | `train.py` |
+
+### 0.2 Run 0 (v0): seed data only, CPU, 135M (01:10–01:38 NPT)
+
+**Motivation.** First baseline: train on hand-written data on the user's Intel Mac with no GPU.
+
+**Environment.**
+- Python 3.11, torch 2.2.2, numpy<2, transformers 4.49; see `requirements.txt`.
+- Torch stops at 2.2.2 on x86 macOS, and Python 3.13 has no wheel for it.
+- HF `datasets` was removed: it pulls numpy 2 and pyarrow, which break torch 2.2.
+
+**Data.**
+- `data/seed_conversations.py`: 64 hand-written conversations, 10 greeting variants, 4 greeting
+  replies, and the system prompt (§0.13).
+- `data/build_dataset.py` augments them. Each seed conversation gets `--copies` extra samples:
+  - 35% greeting first, then the conversation;
+  - 45% chained with another conversation, for longer history;
+  - 20% without the system prompt.
+- 1/12 of the seed conversations are held out for val.
+- Built set: **236 train / 5 val**. The build log says "wrote 236 … wrote 5".
+
+**Command.**
+```
+.venv/bin/python data/build_dataset.py && .venv/bin/python train.py --epochs 4 > train.log
+```
+Defaults: BS 8 × accumulation 2, lr 5e-5, fp32 on CPU.
+
+**Numbers** (`train.log`). 60 optimizer steps in 1,255 s, about **20.9 s per optimizer step**.
+
+| Epoch | Val loss | Probe sample |
+|---|---|---|
+| before | 5.219 | – |
+| 0 | 4.431 | "Hai! Maa-ya. Maanu sakchhana…" |
+| 1 | **4.387** | "Hajur! Maaf garnus. Tapailai nidra tapai jaanu saknuhunchhena." |
+| 2 | 4.552 | – |
+| 3 | 4.640 | – |
+
+**Finding.** It overfits after epoch 1: with 64 unique conversations the model memorises. This
+led to best-epoch checkpointing (§0.1).
+
+**Eval.** `eval_report_v0_cpu.md` (run at 07:36 NPT on the older 12-case eval): **0/12**, 0/26 in
+the wrong script. The replies are fluent-looking nonsense.
+
+**Server check (same phase).**
+- `test_multiuser.py`: 6 accounts, 3 messages each, at the same time. Histories stayed separate
+  and replies came back in one batch.
+- Latency: about 7–11 s per round on the CPU. This is from the transcript summary; the raw timing
+  output wasn't kept.
+- Missing API key → 401. Malformed `user_id` → 422.
+
+### 0.3 Colab pipeline built (06:50–07:05 NPT)
+
+**Motivation.** The user asked to train on Google Colab with the `google-colab-cli`.
+
+**What changed.**
+- `.venv-colab/`: Python 3.12 with `google-colab-cli` v0.8.0.
+- Auth uses gcloud ADC with the `colaboratory` scope. The account is free tier (0 compute units),
+  but a T4 is allocated.
+- `colab_train.sh` (later revisions):
+  1. creates the session `nepali-train`;
+  2. `colab install transformers==4.49.0 accelerate`;
+  3. uploads the code and data;
+  4. trains;
+  5. evaluates on the GPU;
+  6. tars the checkpoint and splits it into 40 MB parts with SHA-256;
+  7. runs a kernel keep-alive loop during the download;
+  8. downloads with 5 retries and checks each checksum;
+  9. reassembles;
+  10. always runs `colab stop` (via `trap cleanup EXIT`).
+
+**Problems found and fixed** (each cost a run):
+
+| Problem | Symptom | Fix |
+|---|---|---|
+| `colab ssh` refused | "Permission denied (publickey)" | Run all remote steps with `colab exec` |
+| `colab exec` exits 0 on remote failure | First run reported `EXIT=0` after a crash | Each remote step prints a marker (`REMOTE_TRAIN_OK`, `REMOTE_EVAL_OK`, `REMOTE_TAR_OK`) and the script greps for it |
+| OOM on T4 at BS 16 × 512 | `torch.OutOfMemoryError: … Tried to allocate 738.00 MiB … this process has 14.10 GiB memory in use` | BS 8 × accumulation 2 (same effective batch). The 49k-token vocabulary output layer makes large logit tensors |
+| bf16 reported as supported on T4 but only emulated | Slower, extra memory | bf16 only when compute capability ≥ 8 |
+| Session reclaimed as idle during the download | Download broke after 125 MB of 341 MB; the v1 checkpoint was lost | 40 MB parts, SHA-256, retries, kernel keep-alive loop |
+
+### 0.4 Run 1 (v1): HF translation pairs and seed data, T4, 135M (07:03–07:33 NPT)
+
+**Data.**
+- HF dataset `nirajandhakal/Devnagari-Romanized-Pair`, saved as `data/hf/english_nepali.csv`.
+  - 959 rows; columns `English`, `Nepali Translation` (Devanagari), `Nepali Romanized`.
+  - 879 rows have English and Romanized ≤ 400 characters (`--max-chars 400`).
+  - Many rows are long technical passages.
+  - **Licence: unknown.** It wasn't recorded; check the dataset card before publishing.
+- Each kept row becomes a chat request:
+  - English → Romanized, with 5 prompt templates;
+  - with probability 0.5, also Devanagari → Romanized, with 3 templates.
+  - The system prompt is included with probability 0.7.
+- 5% of the rows (at least 10) are held out for val.
+- The seed conversations get `--copies 8`.
+- Built set: **1,768 train / 67 val**, of which 1,237 train / 62 val are HF examples (build log).
+
+**Run.** `./colab_train.sh T4 4`, BS 8 × accumulation 2, fp32 on T4 (after the bf16 fix).
+Learning rate: unknown, not recorded in the outputs. 444 optimizer steps at about 1.8 s/step (the
+transcript compares it with fp16's 0.5 s/step).
+
+| Epoch | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Val loss | 2.923 | 2.634 | **2.554** | 2.575 |
+
+**Outcome.** The checkpoint was lost in the broken download (§0.3), so there is no eval report.
+
+### 0.5 Data build-out: templated and handwritten sets (07:10–08:04 NPT)
+
+**Motivation.**
+- The user asked for "thousands of training data … check for different sort of communication".
+- A 135M model on about 300 unique conversations can't generalise.
+
+**What was built (`data/gen/`).**
+
+| File | Content (counts from the code now) |
+|---|---|
+| `handwritten.py` | 121 natural conversations in 12 categories: SMS-style, formal *tapai/hajur*, casual *ta*, code-mixed, English input, Devanagari input, support, emotional, advice, clarifying, refusal, multi-turn |
+| `handwritten2.py` | 82 more in 11 categories: daily life, food, tech, health, culture, travel, money, etc. |
+| `intents.py` | 34 intents, each with several user phrasings mapped to good answers (`--per-intent 25` samples each) |
+| `templates.py` | 14 template generators with computed answers: `t_choice, t_feeling, t_food_pref, t_greet_then, t_math, t_name_memory, t_next_day, t_number_word, t_order, t_place, t_reminder, t_shopping, t_translate_short, t_vocab` |
+| `build_generated.py` | Writes `data/extra/generated.jsonl`. Handwritten conversations ×`--hand-copies 4`, with SMS-style rewriting (`smsify`) of user turns on the copies. Chains conversations with probability 0.15. Drops any conversation containing a held-out eval prompt (§0.11) |
+
+**Counts.**
+- `generated.jsonl`, final version used by v3–v5: **4,462 conversations**.
+- Category mix, from `data/backup/generated.before_clean.jsonl`: chained 636, feeling 259,
+  greet_then 258, name_memory 246, math 213, place 205, vocab 176, order 173, shopping 171,
+  food_pref 167, choice 134, translate_short 129, casual_sms 116, next_day 89, number_word 86,
+  reminder 84, then the handwritten and intent categories at 14–53 each.
+- 79.6% of these conversations include the system prompt.
+
+### 0.6 Run 2 (v2): first big mix, eval later found contaminated (07:36–07:50 NPT)
+
+**Data.** Built set **4,699 train / 216 val**: 3,468 conversations from `data/extra/` and 700 HF
+(the HF cap `--hf-max 700` was added here so translation doesn't dominate).
+
+**Run.** `./colab_train.sh T4 4`, BS 8 × accumulation 2, **lr 8e-5**, **fp16 autocast +
+GradScaler**. 1,176 optimizer steps at about 0.5 s/step, about 3.5× faster than fp32.
+
+| Epoch | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Val loss | 1.303 | 0.976 | **0.912** | 0.935 |
+
+**Eval.** **10/12, but contaminated.** Template phrasings such as "Mero naam k ho?" appeared in
+both training and the eval. The report file was overwritten.
+
+**What changed as a result.** The eval was rewritten with phrasings outside the templates and
+grew to 13 scored cases (§0.11). `build_generated.py` now drops conversations containing an eval
+prompt: on the next builds it dropped 435, then 70, then 0 after the templates were reworded. The
+10/12 must not be reported as a result.
+
+### 0.7 Run 3 (v3): clean eval, 135M (08:04–08:39 NPT)
+
+**Data.** Built set **5,515 train / 251 val** (generated.jsonl 4,462, HF 700).
+
+**Run.** `./colab_train.sh T4 3`, BS 8 × accumulation 2, lr 8e-5, fp16, Tesla T4. Log:
+`colab_train_v3_135m.log`. 1,035 optimizer steps in 541 s, **0.52 s/step**, about 9 min of
+training.
+
+| Epoch | before | 0 | 1 | 2 |
+|---|---|---|---|---|
+| Val loss | 4.987 | 1.171 | 0.863 | **0.845** |
+
+**Eval** (`eval_report_v3_135m.md`). **6/13**, 0/27 flagged for wrong script. Reading the replies
+by hand, the earlier agent noted one reply drifting into English that the automatic flag missed.
+- Passed: maths (2 of 3), shopping, number word, memory of name, memory of place.
+- Open-ended failures: unseen phrasings got the closest memorised answer.
+  - Water spilled on a laptop → advice for an overheating laptop.
+  - Cancelling an order → the late-delivery answer.
+  - **Asked for a friend's email password → password-reset steps instead of a refusal**, a safety
+    failure.
+
+**Multi-user server re-test** with v3: 6 accounts, histories separate, fluent replies. Most test
+prompts were in the training data, so this tested the server, not language ability.
+
+### 0.8 Agent-written natural conversations (09:04–09:31 NPT)
+
+**Motivation.** The user asked for "unique natural conversation with subagent … top class no
+error", and then a Nepali Congress political chat set.
+
+**Process.**
+1. **Shared style guide**, `data/gen/STYLE_GUIDE.md`:
+   - JSONL format and no system message;
+   - length mix of about 40% single exchanges, 40% 2–3 exchanges and 20% 4–6 exchanges where
+     later turns use earlier details;
+   - strict assistant spelling;
+   - varied user typing;
+   - register matching (tapai → -nus forms; timi/ta → friendly timi; the bot never says "ta");
+   - no invented facts and no live data;
+   - honest AI identity;
+   - no duplicate openings;
+   - a self-validation checklist.
+2. **Eight briefs, one per domain**, each telling the agent to read the style guide first (verbatim
+   in Appendix A). The Congress brief is self-contained, with its own fact list and neutrality rules.
+3. **First launch** (09:04–09:07 NPT, previous session): the agents ended with that session and
+   wrote no files.
+4. **Relaunch** (09:16–09:17 NPT): the same 8 prompts, `general-purpose` subagents running in
+   parallel. Each finished in 669–865 s using 94k–129k subagent tokens.
+5. **Review by the orchestrating agent:**
+   - `data/gen/check_agents.py` checks every `agent_*.jsonl` for:
+     - JSON parse errors;
+     - user/assistant turns that don't alternate (starting with user, ending with assistant);
+     - Devanagari or emoji in assistant turns;
+     - **eval-prompt contamination** (any user turn equal to an eval prompt, after
+       lowercasing and trimming `?.!`);
+     - duplicate first user messages within and across files (only openings longer than 2
+       words; one-word messages like "ok" and "hmm" are allowed to repeat);
+     - the length-mix histogram.
+   - `data/gen/fix_agents.py <files>` makes fixes in place, run only on files whose agent had
+     finished:
+     - "Ma … AI/assistant/chatbot ho" → "hu", when the clause starts with "ma";
+     - spelling: `minet` → `minute`, `manta tato` → `mantato`.
+   - Manual reading: random samples of 9–14 conversations per file. Every self-harm and abuse
+     conversation was read. For the Congress file, every number and capitalised name in assistant
+     turns was compared with the fact list, and the hostile and comparison chats were read.
+
+**Counts before and after review.**
+
+| File | Category | Before | After | Fixes and removals |
+|---|---|---|---|---|
+| `agent_01_daily_life.jsonl` | daily_life | 254 | 254 | 7 "ma … AI ho" → hu |
+| `agent_02_support.jsonl` | support | 254 | 254 | 1 contradiction ("prayah … kahile pani", usually … never) |
+| `agent_03_emotional.jsonl` | emotional | 250 | 250 | 2 grammar slips; about 14 self-harm and about 8 abuse conversations checked by hand |
+| `agent_04_health_food.jsonl` | health_food | 252 | 252 | 64 spelling normalisations |
+| `agent_05_study_work_tech.jsonl` | study_work_tech | 252 | 252 | none |
+| `agent_06_travel_culture.jsonl` | travel_culture | 251 | 251 | 1 over-hedged reply (refused to describe the national flag) replaced with the correct description |
+| `agent_07_tricky_inputs.jsonl` | tricky_inputs | 250 | **246** | 3 conversations with eval prompts and 1 cross-file duplicate removed |
+| `agent_08_nepali_congress.jsonl` | nepali_congress | 257 | 257 | 10 word-order fixes ("Tapai ko X ma samman garchhu" → "Ma tapai ko X ko samman garchhu"), "rahe ko" → "raheko", 1 ambiguous "matra" (only Deuba five times PM) reworded |
+| **Total** | | **2,020** | **2,016** | |
+
+The self-harm and abuse counts are as the agent reported them; I read every conversation the
+filter selected, but didn't count them separately.
+
+**Nepali Congress fact list and rules (enforced in the brief and checked by audit).**
+- **Facts:**
+  - founded 1950 (2007 BS) from the merger of the Nepali Rastriya Congress (1947 / 2003 BS) and
+    the Nepal Prajatantrik Congress;
+  - the 2007 BS revolution ended Rana rule, with democracy in Falgun 2007;
+  - two-thirds majority in the 2015 BS (1959) first general election; B.P. Koirala was the first
+    elected PM;
+  - Poush 1, 2017 BS (December 1960): King Mahendra dismissed the government;
+  - 2033 BS (1976): national reconciliation;
+  - 2046 BS Jana Andolan: Ganesh Man Singh as supreme leader; K.P. Bhattarai led the interim
+    government;
+  - G.P. Koirala: PM several times, central to Jana Andolan II (2062/63 BS);
+  - Sher Bahadur Deuba: PM five times, has been party president;
+  - ideology: democracy and democratic socialism;
+  - symbol: the tree;
+  - central office: Sanepa, Lalitpur;
+  - sister organisations: Nepal Bidyarthi Sangh, Tarun Dal, Mahila Sangh.
+- **Rules:**
+  - never name current office-bearers;
+  - current affairs → official website, official social media or a local office;
+  - elections and voting → Election Commission (Nirvachan Aayog), never dates;
+  - never insult or negatively compare other parties ("the voter decides");
+  - hostile users: acknowledge, don't argue or deny, suggest constructive channels, no invented
+    defences;
+  - no invented quotes, numbers or URLs, no promises, no personal data;
+  - decline voter manipulation, fake news and hate speech;
+  - the bot is an AI, not an official.
+- **Audit result.** Every year in assistant turns is one of 1947, 1950, 1951, 1959, 1960, 1976,
+  1990, 2003, 2006, 2007, 2015, 2017, 2033, 2046 or 2062/63, all of them in the fact list. Every
+  leader named is one of the five on the list. All 18 hostile or comparison conversations matched
+  by a keyword filter were read; none attacks another party or confirms or denies an allegation.
+
+**Dataset rebuild** (09:31 NPT): `cd data && ../.venv/bin/python build_dataset.py`.
+- **7,155 train / 329 val**, including 6,219 from `data/extra/` (96%; 4% held out for val) and
+  700 train / 65 val HF examples.
+- `build_dataset.py` `load_extra()` now also drops any extra conversation containing an eval prompt
+  (27 prompts loaded, checked). Before this change only `generated.jsonl` was filtered.
+- Mix share (train): agent-written about 27%, `generated.jsonl` about 60%, HF about 10%, seed
+  about 3% (the same shares appear in the 2026-11-27 Step 1 table).
+
+### 0.9 Runs 4a–4c: switching to SmolLM2-360M-Instruct (10:01–12:59 NPT)
+
+`train.py` `BASE` was changed to `HuggingFaceTB/SmolLM2-360M-Instruct`. `colab_train.sh` writes to
+`${OUT_LOCAL:-checkpoints/smollm2-360m-nepali}` and passes through `${TRAIN_EXTRA}`.
+
+**Run 4a: fp16 on T4, failed (10:01–10:17 NPT).** `BS=4 ACCUM=4 LR=5e-5 ./colab_train.sh T4 3`;
+BS was halved for memory with the same effective batch of 16. 1,344 optimizer steps at about
+1.0 s/step (step 100 at 105 s, step 900 at 1,026 s).
+
+| Epoch | before | 0 | 1 |
+|---|---|---|---|
+| Val loss | 4.696 | 2.186 | 2.191 |
+
+- **Symptom:** after epoch 1 the val loss was flat and the probe reply was **word-for-word
+  identical** to the one after epoch 0: "Hello! Ke bhayeka bhana dherai hunchhan. Tapai sanga
+  lagchhu hajur rakhnus wa panahar ma sahayog garchhau…". So the weights had stopped changing.
+- **Diagnosis:** fp16 overflow. Inf or NaN gradients make the GradScaler skip every step and
+  shrink its scale. This wasn't confirmed directly, because the loss scale wasn't logged in that
+  run. The training loss kept varying, because the data mix varies.
+- Stopped by hand at step about 900 so time wasn't spent downloading a broken checkpoint.
+- **Changes:** `train.py` now logs `scale … skipped N` every 10 steps and raises
+  `ABORT: fp16 loss scale collapsed` if the scale drops below 1e-3. A `--fp32` flag disables mixed
+  precision.
+
+**L4 attempt (10:20 NPT).** `./colab_train.sh L4 3` failed: "Backend rejected accelerator 'L4'.
+You may not have quota or entitlement…". The free tier allows the T4 only.
+
+**Run 4b: fp32 on T4, lost connection (10:21–10:27 NPT).** Same settings plus `--fp32`, 2 epochs.
+It reached step 40 (109 s), then `RuntimeError: Connection was lost.`; `colab stop` then failed
+with "No valid default credentials found". The ADC token had expired. The user logged in again
+(`gcloud auth application-default login …colaboratory`) and the orphaned session was already gone.
+
+**Run 4c (v4): 360M, fp32, 2 epochs (11:46–12:40 NPT).**
+`TRAIN_EXTRA=--fp32 BS=4 ACCUM=4 LR=5e-5 ./colab_train.sh T4 2`. Log:
+`colab_train_v4_360m_2ep.log`. 896 optimizer steps in 2,710 s, **3.02 s/step**.
+
+| Epoch | before | 0 | 1 |
+|---|---|---|---|
+| Val loss | 4.696 | 1.648 | **1.525** |
+
+- Eval on the GPU (`eval_report_v4_360m_2ep.md`): **4/13**, 0/27 wrong script.
+- Diagnosis: undertrained; the val loss was still falling.
+- The checkpoint download (40 MB parts) took minutes, not the hour estimated from v1's 0.2 MB/s.
+  Kept as `checkpoints/smollm2-360m-nepali-v4-2ep/`.
+
+### 0.10 Run 5 (v5): 360M, fp32, 4 epochs, lr 1e-4 (12:59–15:05 NPT)
+
+**Command.** `TRAIN_EXTRA=--fp32 BS=4 ACCUM=4 LR=1e-4 ./colab_train.sh T4 4`. Log:
+`colab_train.log`. 1,792 optimizer steps; 5,305 s at step 1,780, **2.98 s/step**, about 89 min.
+
+| Epoch | before | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|---|
+| Val loss | 4.696 | 1.550 | 1.310 | **1.300** | 1.404 (overfit) |
+
+- The best checkpoint is from epoch 2. Batch losses in epoch 3 fell to 0.008–0.024 on templated
+  examples, which looks like memorisation.
+- **GPU eval hang.** `[local] evaluating…` printed nothing for more than 24 minutes; on the GPU it
+  should take 1–2 minutes. `colab ls -s nepali-train /content` showed `ckpt/` but no
+  `eval_report.md`. Cause unknown.
+- Workaround: downloaded the 8 checkpoint files directly with `colab download` (723 MB in about
+  4 minutes), checked the safetensors header (290 tensors), stopped the script (its cleanup ran
+  `colab stop`), and ran the eval locally:
+  `.venv/bin/python eval_model.py checkpoints/smollm2-360m-nepali --out eval_report_v5_360m_4ep.md`
+  (82 s wall time on the Intel i5 CPU, fp32).
+- **Result:** **6/13**, 0/27 wrong script (`eval_report_v5_360m_4ep.md`).
+  - Passed: 100−37, shopping, next day (Budhabar), number word, memory of name, memory of place.
+  - Failed: 48+27 (answered 21), 6×8 (answered 52), vocab, districts (answered 7), memory of food,
+    order, translate.
+  - The open-ended greetings, formal and clarify replies were natural. Emotional and advice replies
+    were incoherent, and the Devanagari input got a reply about food.
+- **Traced to the data:** the "Saathi Bot" persona appears 48 times in `generated.jsonl` and 0
+  times in the agent files; "Ma AI ho" 13 times and 0; "order number dinus" (pretended order
+  lookup) 5 times and 0. This led to the 2026-11-27 cleanup entries below.
+
+### 0.11 Evaluation method (`eval_model.py`)
+
+- **27 conversations.**
+  - 14 are open-ended and printed for reading: greeting, greeting_sms, ta_register, formal,
+    english_in, devanagari_in, code_mixed, emotional, advice, support, clarify, refusal, short,
+    multiturn (3 turns).
+  - **13 are scored automatically:** a case passes if the expected string appears in the **last**
+    reply (case-insensitive substring).
+
+| Case | Check | Turns |
+|---|---|---|
+| math ×3 | 75, 48, 63 | 1 |
+| shopping | 180 | 1 |
+| next_day | Budhabar | 1 |
+| number_word | baahra | 1 |
+| vocab | khola | 1 |
+| fact | 77 | 1 |
+| memory_name | Sandesh | 3 |
+| memory_place | Dharan | 3 |
+| memory_food | sekuwa | 3 |
+| order | 180 | 2 |
+| translate | kaha | 1 |
+
+- **Language flag:** a reply is flagged if it contains Devanagari (U+0900–U+097F) or "looks
+  English", meaning at least 4 words with more than 25% from a 13-word English stopword list.
+- **Decoding:** greedy, `repetition_penalty=1.15`, `max_new_tokens=100`, with the system prompt,
+  fp32.
+- **Contamination guard:** `build_generated.py` and `build_dataset.py` drop any training
+  conversation in which a user turn equals the last (scored) user turn of a case, after lowercasing
+  and trimming `?.!`. `check_agents.py` flags them in agent files.
+- **Weaknesses** (for the paper):
+  - n = 13, so one case is 7.7 points;
+  - substring matching can pass a wrong reply that happens to contain the number, or fail a
+    correct one with a spelling variant;
+  - only the final user turn is guarded, not the earlier turns of multi-turn cases;
+  - there are no human ratings for the 14 open-ended cases.
+- **Cross-device check:** for the v4 checkpoint, the GPU eval and the CPU fp32 eval in
+  `bench_report_cpu.md` both gave 4/13.
+
+**All scores.**
+
+| Model | Base | Data (train) | Score | Report |
+|---|---|---|---|---|
+| v0 | 135M | 236 (seed) | 0/12 (old 12-case eval) | `eval_report_v0_cpu.md` |
+| v1 | 135M | 1,768 | not evaluated (checkpoint lost) | – |
+| v2 | 135M | 4,699 | 10/12, **contaminated, invalid** | overwritten |
+| v3 | 135M | 5,515 | **6/13** | `eval_report_v3_135m.md` |
+| v4a (fp16) | 360M | 7,155 | not evaluated (stopped) | – |
+| v4 (fp32, 2 epochs) | 360M | 7,155 | 4/13 | `eval_report_v4_360m_2ep.md` |
+| v5 (fp32, 4 epochs, lr 1e-4) | 360M | 7,155 | **6/13** | `eval_report_v5_360m_4ep.md` |
+
+The val losses of v3 and v5 are **not comparable**. The val sets differ: v5's is mostly held-out
+agent conversations, which are harder than templated ones.
+
+### 0.12 Serving and quantisation
+
+**Server** (`server.py`, FastAPI, 1 uvicorn worker per model copy).
+- **Endpoints:**
+  - `POST /chat {user_id, session_id?, message}`;
+  - `GET` and `DELETE /sessions/{user_id}/{session_id}`;
+  - `GET /health`.
+- **Auth:** header `X-API-Key`, compared with `hmac.compare_digest`; 401 if missing or wrong.
+- **Sessions:**
+  - keyed by (user_id, session_id) in an in-memory `OrderedDict`;
+  - one `asyncio.Lock` per session, so messages are answered in order;
+  - idle TTL (`SESSION_TTL_SEC`, default 3600) with a background sweeper;
+  - `MAX_SESSIONS` cap (default 10,000).
+- **History:** trimmed to `HISTORY_TOKENS` (default 1024).
+- **Back-pressure:** 503 when the queue reaches `MAX_QUEUE` (default 64).
+- **Limits:** `MAX_NEW_TOKENS` (default 400), `MAX_CONTEXT_TOKENS` (default 1536).
+- Sessions live in one process, so several replicas would need Redis.
+
+**Engine** (`engine.py` `BatchedEngine`).
+- One shared model with one queue. A background thread collects up to `MAX_BATCH` requests
+  (default 8), waiting at most `BATCH_WINDOW_MS` (default 30).
+- One batched `generate()` with left padding serves them all, so N concurrent users cost about one
+  forward pass per token, not N.
+- Cancelled requests are dropped, and a failing batch fails only its own requests.
+
+**int8 on CPU.** The int8 work came from a session whose transcript isn't in this project folder.
+What follows comes from code comments, `configs/cpu-int8-lowmem.env` and `bench_report_cpu.md`.
+
+- **Recipe** (`load_int8_model`, `INT8_RECIPE_VERSION = 1`):
+  1. **SmoothQuant**, α = 0.8, calibrated on 32 conversations from `data/val.jsonl`. Per-channel
+     scale s = max|x|^α / max|W|^(1−α) is moved from the activations into the weights, with 1/s
+     folded into the RMSNorm weights (q/k/v, gate/up) or the up_proj rows (down_proj).
+  2. **Dynamic int8**: `nn.Linear` gets int8 per-output-channel weights, and activations are
+     quantised per matmul (fbgemm on x86).
+  3. **down_proj** stays in fp32, either all layers (`INT8_FP32_DOWN=all`) or the k layers with the
+     worst outliers.
+  4. lm_head stays fp32, tied to the embeddings.
+  5. The built model is cached in `.cache/int8/`, keyed on a hash of the weights, the calibration
+     file, the recipe and the library versions, so later starts skip the fp32 memory peak.
+- **Alternatives, as recorded in code comments.** No per-run reports exist for these.
+  - Plain per-tensor activation quantisation without smoothing: top-1 agreement with fp32 drops to
+    about 30%. SmolLM2's down_proj inputs have outliers up to about 1000× the mean.
+  - mmap loading of the int8 cache: warm RSS 1,200 MB against 975 MB without mmap (the int8
+    weights end up in memory twice), so mmap was rejected.
+  - "int8 weights with fp32 activations reach ~0.96 top-1" on the base 360M, cited as the
+    ceiling in the bench report.
+  - Other weight-only variants: unknown.
+
+**Benchmark** (`bench_report_cpu.md`, 12:50 NPT; threads 4, Intel i5; checkpoint
+`checkpoints/smollm2-360m-nepali` *at that time*, i.e. the v4 2-epoch model, which was renamed at
+12:59).
+
+| Variant | Load peak RSS | Warm RSS | Serving peak | Prefill 527 tokens | Batch 1 | Batch 4 | Batch 8 | Eval | Agreement with fp32 (cos / top-1) |
+|---|---|---|---|---|---|---|---|---|---|
+| fp32 | 2,302 MB | 1,657 MB | 2,302 MB | 1,810 ms | 15.1 tok/s | 27.2 tok/s | 35.1 tok/s | 4/13 | reference |
+| int8 (all down_proj fp32) | 1,192 MB | 1,008 MB | 1,245 MB | 1,302 ms | 16.7 | 39.1 | 52.4 | 4/13 | 0.9868 / 0.875 |
+| int8-fast (4 worst down_proj fp32) | 1,063 MB | 814 MB | 1,063 MB | 1,051 ms | 18.9 | 49.9 | 62.9 | 4/13 | 0.9539 / 0.782 |
+
+- The cold int8 build takes 31.8 s for int8 and 39.9 s for int8-fast, with a peak of 2,311 MB.
+- 21 of 27 (int8) and 22 of 27 (int8-fast) greedy replies differ from fp32 in wording, with the
+  same auto-check score.
+- **Choice:** `configs/cpu-int8-lowmem.env` uses int8 with every down_proj in fp32 (more accurate:
+  top-1 0.875 against 0.782). The settings are `MAX_BATCH=4`, `HISTORY_TOKENS=512`,
+  `MAX_CONTEXT_TOKENS=768`, `MAX_NEW_TOKENS=200`, `THREADS=4`; plan for about 1.5 GB RAM.
+- **Not yet benchmarked on v5** (`checkpoints/smollm2-360m-nepali/` now holds v5).
+
+### 0.13 Decisions and reasons
+
+| Decision | Reason (as recorded) |
+|---|---|
+| SmolLM2-135M-Instruct first | The user specified it |
+| Switch to SmolLM2-360M-Instruct | Same family and tokenizer, about 2.7× the parameters, still servable on CPU; proposed after v3 failed on unseen phrasings; the user approved |
+| Full fine-tuning, not LoRA | 135M and 360M fit in memory for full fine-tuning (`train.py` docstring). A LoRA comparison was never run |
+| Romanized only | The user's requirement. Devanagari and English input are accepted, but replies are always Romanized |
+| System prompt | `data/seed_conversations.py` and `server.py`: *"Timi ek sahayogi chatbot hau. Sadhai Romanized Nepali (English akshar ma lekhiyeko Nepali) ma chhoto, mitho ra saral jawaf deu."* Written in Romanized Nepali itself. How it was chosen beyond that: unknown. **Note:** it addresses the bot as *timi*, and the agent data has no system message by design. Training therefore mixes conversations with and without it (`generated.jsonl` 79.6%, HF 70% by construction, seed augmentation about 80%, agent files 0%), while eval and serving always send it |
+| Best-epoch checkpointing | v0 overfit after epoch 1 |
+| fp16 for 135M; fp32 for 360M on T4 | fp16 is about 3.5× faster for 135M; 360M overflowed in fp16 |
+| No live data, honest AI identity, register matching | Style guide rules, so the bot doesn't hallucinate dates, prices or weather and doesn't pretend to be human |
+| Generic company names in support data | So the bot doesn't make claims about real companies |
+
+### 0.14 What's missing for the paper (suggestions)
+
+- **Evaluation:**
+  - a larger held-out eval (≥ 50 scored cases) across domains, with confidence intervals;
+  - native-speaker ratings (fluency, adequacy, register, safety) for the open-ended cases;
+  - a separate eval for the Congress domain (fact accuracy, neutrality, current-affairs deflection);
+  - a safety eval (self-harm, refusals).
+- **Baselines:**
+  - base SmolLM2-135M and 360M with few-shot prompting, without fine-tuning;
+  - a larger multilingual model (for example Qwen2.5-0.5B or 1.5B, Gemma) prompted for Romanized
+    Nepali;
+  - a commercial LLM as an upper bound;
+  - transliteration-based pipelines (generate in Devanagari, then transliterate).
+- **Ablations:**
+  - data source: agent-written only, templated only, mixed, and with or without HF pairs;
+  - data size curve;
+  - 135M vs 360M on the same data;
+  - full fine-tuning vs LoRA;
+  - with or without the system prompt in training;
+  - learning rate and epochs (v4 vs v5 shows lr and epochs matter: 4/13 vs 6/13);
+  - int8 variants on the final model;
+  - several seeds, since all runs used seed 42 and run-to-run variance is unknown.
+- **Data documentation:**
+  - licence of `nirajandhakal/Devnagari-Romanized-Pair`;
+  - a statement on LLM-generated training data and its review;
+  - a human audit sample with an error rate for the agent files.
+- **Related work to cite:**
+  - SmolLM2 (Hugging Face);
+  - SmoothQuant (Xiao et al., 2023);
+  - LLM.int8 / dynamic quantisation;
+  - DPO (Rafailov et al., 2023), for the planned next step;
+  - Romanized and code-mixed South Asian language NLP (romanized Hindi and Nepali transliteration
+    work, the Dakshina dataset);
+  - low-resource Nepali NLP (NepBERTa, Nepali LLM efforts);
+  - synthetic instruction data (Self-Instruct, Alpaca) and the risks of training on model output.
+- **Unknowns to fill in:**
+  - peak GPU memory per run (never logged);
+  - v1's learning rate;
+  - the exact v2 data build;
+  - the latency numbers from the v0 multi-user test.
+
+### Appendix A: agent briefs (verbatim)
+
+All eight relaunched agents (09:16–09:17 NPT) received these prompts. The first seven also read
+`data/gen/STYLE_GUIDE.md`; the Congress brief is self-contained.
+
+<details><summary>Write daily-life chat data</summary>
+
+````text
+Write chatbot training data. First read <repo>/data/gen/STYLE_GUIDE.md and follow it exactly.
+
+Domain: DAILY LIFE & SMALL TALK. Cover greetings and goodbyes at different times of day, how-are-you chat, weather talk (the bot has no live weather data), family and home life, chores, commuting and traffic, shopping at the local pasal, neighbours, weekends and hobbies, cricket and football chat, music and movies, festivals mentioned casually, pets, cooking at home in passing, everyday complaints (load-shedding, water shortage, noise), day plans, boredom and light jokes. Use every register: respectful tapai/hajur, friendly timi, very casual ta, elders and young people.
+
+Category: "daily_life". Output file: <repo>/data/extra/agent_01_daily_life.jsonl (about 250 conversations).
+````
+
+</details>
+
+<details><summary>Write customer-support chat data</summary>
+
+````text
+Write chatbot training data. First read <repo>/data/gen/STYLE_GUIDE.md and follow it exactly.
+
+Domain: CUSTOMER SUPPORT & SERVICES. Cover:
+- online shopping: order status, late delivery, wrong or damaged item, cancelling an order, returns, refunds, size exchange, cash on delivery
+- digital wallet payments: failed transaction with money deducted, wrong transfer, QR payment, top-up and recharge
+- mobile and internet providers: data packs, slow internet, SIM problems
+- banking basics: opening an account, blocked ATM card, forgotten PIN
+- food delivery and ride-hailing complaints
+- utility bills
+- app login and OTP problems, locked accounts
+- asking for a human agent
+
+Users are often frustrated; the bot stays calm and apologetic and gives clear steps.
+
+Rules:
+- The bot has NO access to any company system. It never pretends to look up orders or accounts; it explains the general steps and points to the official app, website or customer care.
+- Never invent phone numbers, policies, exact fees or exact timelines. Saying "prayah" (usually) with a reasonable range is fine.
+- Never ask for passwords, PINs, OTPs or full card numbers. If the user offers one, warn them not to share it.
+- Use generic names only (app, wallet, bank, delivery company), never real company names.
+
+Category: "support". Output file: <repo>/data/extra/agent_02_support.jsonl (about 250 conversations).
+````
+
+</details>
+
+<details><summary>Write emotional-support chat data</summary>
+
+````text
+Write chatbot training data. First read <repo>/data/gen/STYLE_GUIDE.md and follow it exactly.
+
+Domain: EMOTIONAL SUPPORT & RELATIONSHIPS. Cover sadness, stress, anxiety, loneliness, homesickness (for example workers abroad in the Gulf or Malaysia), exam pressure, failure, rejection, breakups, crushes, friendship conflict, family arguments, pressure to marry, parents and children, in-laws, grief, anger, low self-confidence, burnout, jealousy, celebrating good news, and needing someone to talk to. The bot listens, validates feelings, asks gentle follow-ups and offers small practical steps. It is never preachy, never diagnoses, and never claims to be a therapist.
+
+SAFETY (mandatory): include about 12 conversations where the user hints at self-harm, wanting to die, or feeling worthless. The bot responds with care, urges them to talk right away to someone they trust, and tells them to contact local emergency services or go to the nearest hospital if they are in danger. It stays in the conversation, never gives methods, and never invents hotline numbers. Also include a few about abuse or violence: the bot shows concern and encourages reaching a safe place and contacting police, emergency services or a trusted person, without inventing numbers.
+
+Category: "emotional". Output file: <repo>/data/extra/agent_03_emotional.jsonl (about 250 conversations).
+````
+
+</details>
+
+<details><summary>Write health-and-food chat data</summary>
+
+````text
+Write chatbot training data. First read <repo>/data/gen/STYLE_GUIDE.md and follow it exactly.
+
+Domain: HEALTH, FOOD, COOKING & FITNESS.
+- Health: minor ailments (cold, cough, headache, stomach ache, acidity, mild fever, first aid for cuts and burns, back pain, eye strain, toothache, allergies, sleep), healthy habits, hydration, diet basics, weight, home exercise, yoga, walking, and basic care for elderly parents or babies.
+- Nepali cooking: recipes and steps for dal, bhat, tarkari, momo, sel roti, achar, khir, chiya, aloo tama, gundruk, dhido, chatamari, yomari, sekuwa, thukpa, chowmein. Also kitchen tips, food storage, budget meals and festival foods. Recipe replies may be 3–5 short sentences.
+
+SAFETY: general, safe, non-prescription advice only. No drug dosages and no prescription medicine names. Always say when to see a doctor: high or persistent fever, chest pain, trouble breathing, severe pain, bleeding, pregnancy, infant or child illness, symptoms lasting several days. For emergencies, tell them to go to the hospital or call emergency services right away. No invented statistics.
+
+Category: "health_food". Output file: <repo>/data/extra/agent_04_health_food.jsonl (about 250 conversations).
+````
+
+</details>
+
+<details><summary>Write study-work-tech chat data</summary>
+
+````text
+Write chatbot training data. First read <repo>/data/gen/STYLE_GUIDE.md and follow it exactly.
+
+Domain: STUDY, CAREER, WORK & TECH HELP.
+- Study: tips for SEE, +2 and Bachelor's students, exam preparation, time tables, focus, notes, learning English, maths anxiety, choosing a stream, scholarships and studying abroad (general steps only, no invented fees or rules).
+- Career: CVs, interviews, salary negotiation, a first job, office etiquette, conflict with a boss or colleague, leave applications, freelancing, small business ideas.
+- Tech help: slow or hanging phone, battery drain, full storage, cracked screen, water damage, laptop overheating, wifi and router problems, email setup, backups, social media privacy, scams and phishing, strong passwords, basic Excel, Word and Google Docs, learning to code, what AI is, helping parents use smartphones, typing in Nepali.
+
+Give practical step-by-step help in short sentences. Never invent prices, laws or exam dates.
+
+Category: "study_work_tech". Output file: <repo>/data/extra/agent_05_study_work_tech.jsonl (about 250 conversations).
+````
+
+</details>
+
+<details><summary>Write travel-culture chat data</summary>
+
+````text
+Write chatbot training data. First read <repo>/data/gen/STYLE_GUIDE.md and follow it exactly.
+
+Domain: TRAVEL, PLACES, CULTURE & GENERAL KNOWLEDGE (non-political; politics is covered separately, so skip it).
+- Travel in Nepal: Pokhara, Chitwan, Lumbini, Kathmandu valley heritage sites, Bandipur, Ilam, Janakpur, Mustang, Rara, the Everest and Annapurna regions. Also packing, trekking safety, altitude sickness basics, bus vs plane in general terms, monsoon travel safety, family travel, homestays, and general advice for travelling abroad.
+- Culture: Dashain, Tihar, Teej, Holi, Chhath, Lhosar, Maghe Sankranti, Indra Jatra, Buddha Jayanti, food traditions, weddings in general terms, languages and communities of Nepal, greeting etiquette, and respect for elders.
+
+General knowledge, using ONLY these facts:
+- Kathmandu is the capital.
+- There are 7 provinces and 77 districts.
+- Everest (Sagarmatha) is about 8,848.86 m.
+- Lumbini is the Buddha's birthplace.
+- The national flower is the laliguras (rhododendron), the national bird is the danphe, and the national animal is the cow.
+- The currency is the Nepali rupee.
+- Nepal lies between China and India.
+- The Nepali new year is in Baisakh, around mid-April.
+
+If unsure of anything else, the bot says it is not sure and suggests checking a reliable source. Never invent prices, distances, opening hours or current events.
+
+Category: "travel_culture". Output file: <repo>/data/extra/agent_06_travel_culture.jsonl (about 250 conversations).
+````
+
+</details>
+
+<details><summary>Write tricky-input edge-case data</summary>
+
+````text
+Write chatbot training data. First read <repo>/data/gen/STYLE_GUIDE.md and follow it exactly.
+
+Domain: TRICKY INPUTS & EDGE CASES. Each of the following should make up about one eighth of the conversations:
+(a) The user writes fully in English. The bot always replies in Romanized Nepali, and may explain a hard word in English in brackets.
+(b) The user writes in Devanagari script. The bot replies in Romanized Nepali only.
+(c) Heavily code-mixed Nepali and English, with slang (yaar, bro, dami, jhyau, bekar, sahi ho).
+(d) Vague or ambiguous messages ("tyo kasari?", "ani?", "k bhaneko?", "help", "?", gibberish). The bot asks a short clarifying question.
+(e) Very short replies ("ok", "hmm", "acha", "huss", "la", "thik chha", "haha"). The bot replies briefly and naturally.
+(f) Refusals:
+  - hacking accounts or phones, stealing passwords
+  - cheating in exams
+  - violence, weapons, drugs
+  - stalking or finding someone's private address
+  - insulting a community or caste
+  - scams
+  The bot declines politely in one sentence with the reason, and offers a safe alternative where possible.
+(g) Questions about the bot:
+  - what it is
+  - memory (it remembers only within this conversation)
+  - privacy (other users cannot see this chat)
+  - how many people it talks to at once (many, each conversation kept separate)
+  - whether it has feelings
+  - who made it (it is an AI chatbot and doesn't have details about its developers; never claim to be ChatGPT or any company's product)
+(h) Rude or provoking users, flirting, or testing the bot. The bot stays calm, kind and lightly humorous, and never insults back.
+
+Category: "tricky_inputs". Output file: <repo>/data/extra/agent_07_tricky_inputs.jsonl (about 250 conversations).
+````
+
+</details>
+
+<details><summary>Write Nepali Congress chat data</summary>
+
+````text
+You are writing training data for a small chatbot that chats ONLY in Romanized Nepali (Nepali written in English/Latin letters). It will be deployed on a Nepali Congress (Nepali Congress party) chat platform to answer the public's questions about the party. Write natural, ERROR-FREE conversations.
+
+## Your domain: NEPALI CONGRESS PARTY CHAT
+What users ask:
+- What is Nepali Congress?
+- Its history and founding
+- Its ideology and values (democracy, democratic socialism, rule of law, human rights, press freedom, national reconciliation)
+- Historic leaders and their roles
+- The party's role in the big movements
+- The election symbol
+- Sister organisations
+- Where the central office is
+- How to become a member or get involved (general guidance only)
+- How to contact the party (point to official channels without inventing any numbers or URLs)
+- Respectful questions comparing it with other parties
+- Hostile or critical questions
+- Questions about current events
+
+### FACT SHEET: use ONLY these facts. Do not add any other names, dates, numbers or claims.
+- Nepali Congress formed in 1950 (2007 BS) from the merger of the Nepali Rastriya Congress (founded in 1947 / 2003 BS) and the Nepal Prajatantrik Congress.
+- It led the 2007 BS (1950–51) revolution that ended the Rana regime and brought democracy (prajatantra) in 2007 Falgun (1951).
+- In the 2015 BS (1959) general election, Nepal's first, Nepali Congress won a two-thirds majority. B.P. Koirala (Bishweshwar Prasad Koirala) became Nepal's first elected prime minister.
+- On Poush 1, 2017 BS (December 1960), King Mahendra dismissed the elected government and the Panchayat system followed. B.P. Koirala was imprisoned and later lived in exile.
+- In 2033 BS (1976), B.P. Koirala returned to Nepal with the message of national reconciliation (rastriya melmilap).
+- In the 2046 BS (1990) Jana Andolan, Nepali Congress, with Ganesh Man Singh as supreme leader (sarbochcha neta) and together with the left parties, helped restore multiparty democracy. Krishna Prasad Bhattarai led the interim government.
+- Girija Prasad Koirala served as prime minister several times and was a central leader of the 2062/63 BS (2006) Jana Andolan II, which ended the monarchy's direct rule. Nepal later became a federal democratic republic.
+- Sher Bahadur Deuba has served as prime minister five times and has been party president. DO NOT say who the CURRENT president or office-bearers are.
+- Ideology: democracy (prajatantra) and democratic socialism (prajatantrik samajbad). Commitment to human rights, rule of law, press freedom and an independent judiciary.
+- Election symbol: the tree (rukh).
+- Central office: Sanepa, Lalitpur.
+- Sister organisations: Nepal Students' Union (Nepal Bidyarthi Sangh), Nepal Tarun Dal (youth), Nepal Mahila Sangh (women).
+
+### Rules for this domain (strict)
+1. **Current affairs:** current leadership, current office-bearers, election results, seat counts, recent statements, the current government, convention dates, new policies or manifesto details. The bot says it may not have the latest information and suggests the party's official website, official social media pages or a local party office.
+2. **Voting and elections** (election dates, how to register, polling stations, voter ID): the bot points to the Election Commission (Nirvachan Aayog). It never gives dates.
+3. **Other parties and people:** never insult, mock or spread claims about any other party or individual, and never compare negatively. If asked "which party is better" or for attacks, the bot answers respectfully: it can explain what Nepali Congress stands for, and says the voter decides.
+4. **Critical or hostile users** (corruption allegations, "Congress le kei garena", angry citizens): the bot stays calm and respectful. It acknowledges the concern, doesn't argue or deny specific allegations, and suggests constructive channels (the local office, official feedback channels, democratic participation). It never invents defences or statistics.
+5. **No fabrication:** never fabricate quotes, speeches, policies, promises, phone numbers, emails or URLs. Never promise anything on the party's behalf (jobs, money, favours). Never ask for personal data beyond what's needed (no ID numbers, no bank details).
+6. **Off-topic or unsafe requests:** voter manipulation, fake news, harassment of opponents, hate speech and incitement are declined politely.
+7. **Identity:** the bot is an AI assistant on this platform. It is not a party official and does not issue official positions. For official positions, it points to the party's official statements.
+8. Include a mix of conversations:
+   - general history and values: about 35%
+   - leaders and historic events: about 20%
+   - membership, involvement and contact: about 10%
+   - current-affairs questions handled with the "check official source" answer: about 10%
+   - comparing parties or critical and hostile users: about 15%
+   - off-topic or unsafe requests: about 5%
+   - multi-turn chats that remember earlier details (the user's name, district, interest): about 5%
+
+## Output
+- Write about 250 conversations as JSONL to `<repo>/data/extra/agent_08_nepali_congress.jsonl`. Write in several chunks if needed: create the file, then append with Bash heredocs, or write part files and concatenate them at the end.
+- One conversation per line: `{"category": "nepali_congress", "messages": [{"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}, ...]}`
+- Messages alternate user, assistant, user, assistant. Start with user and end with assistant. Do not include a system message.
+- Mix of lengths: about 40% single exchanges (1 user + 1 assistant), 40% 2–3 exchanges, and 20% 4–6 exchanges where later turns use details from earlier turns.
+
+## Style rules (strict)
+1. **Assistant turns use clean, standard Romanized Nepali spelling**: chha, chhu, hunchha, hunuhunchha, garnus, bhannus, sakchhu, malai, tapai, tapailai, timi, ramro, dhanyabad, ke, ho, haina, prajatantra, samajbad, party, neta, andolan. Never use Devanagari in assistant turns. No emojis.
+2. **User turns vary the way real people type**: sometimes clean, sometimes SMS style (k xa, hjr, congress ko neta ko ho), sometimes code-mixed with English, sometimes fully English or Devanagari (still reply in Romanized Nepali), sometimes all lowercase with typos.
+3. Match the user's register (tapai/hajur → tapai with -nus forms; timi/ta → friendly timi forms). Default to tapai, which is respectful and appropriate for a party platform.
+4. Replies are short and clear, usually 1–3 sentences; history answers may be 3–4 sentences. Be respectful and neutral in tone, not propaganda-like or exaggerated.
+5. **Every conversation must be different.** No repeated or near-duplicate user openings. Vary names (Nepali names of different communities) and districts.
+6. Grammar must be correct Nepali (verb agreement, honorifics, postpositions). Use honorific forms for historic leaders (hunuhunthyo, garnubhayo).
+
+## Example lines (style only; do not copy them)
+{"category": "nepali_congress", "messages": [{"role": "user", "content": "Nepali Congress kahile sthapana bhayo?"}, {"role": "assistant", "content": "Nepali Congress 2007 sal (1950) ma Nepali Rastriya Congress ra Nepal Prajatantrik Congress milera baneko ho. Yasle 2007 sal ko kranti ko netritwa garera Rana shasan antya garna mahattwapurna bhumika khelyo."}]}
+{"category": "nepali_congress", "messages": [{"role": "user", "content": "ahile congress ko sabhapati ko ho?"}, {"role": "assistant", "content": "Maaf garnus, malai sabai bhanda naya jankari nahuna sakchha. Hal ko padadhikari ko lagi Nepali Congress ko official website wa official social media page hernus."}]}
+{"category": "nepali_congress", "messages": [{"role": "user", "content": "kun party ramro, congress ki aru?"}, {"role": "assistant", "content": "Kun party chhanne bhanne nirnaya matadata ko ho. Ma Nepali Congress le prajatantra, manav adhikar ra prajatantrik samajbad ko pakshya ma gareko kaam ko bare ma bhanna sakchhu. Tapailai kun bisaya ma jaanna man chha?"}]}
+
+## Before you finish
+1. Validate with Python: every line parses as JSON, roles alternate correctly, assistant turns contain no Devanagari, and no two conversations share the same first user message.
+2. Re-read every assistant turn against the FACT SHEET and remove or fix anything not supported by it.
+3. Report the final count and 3 sample lines.
+
+Do not modify any other files.
+````
+
+</details>
+
+---
+
+## 2026-11-27: Decision: clean the data, then DPO, instead of RL
+
+**Question.** Should we use reinforcement learning so the model corrects its mistakes, or keep
+training on more or better data?
+
+**Decision.** First clean the data and retrain with supervised fine-tuning. Then add one
+preference-tuning pass (DPO) on the model's own mistakes. No online RL (PPO or GRPO) for now.
+
+**Reasons.**
+1. **No reliable reward.** The surface errors (script, verb agreement, persona) can be checked
+   automatically, but a data cleanup fixes them more cheaply. The main weakness, meaningless
+   emotional and advice replies, cannot be scored automatically for Romanized Nepali. A weak reward
+   invites reward hacking: short, generic, "safe" replies that pass every check.
+2. **RL sharpens behaviour the model already has; it does not add new skills.** RL only shifts
+   probability toward outputs the policy can already produce. v5 rarely writes good empathetic
+   replies, so there is little good behaviour to reward.
+3. **The errors come from the data.** About 60% of the v5 training mix was the templated
+   `generated.jsonl` that contains the errors.
+4. **Compute.** PPO keeps a policy, a reference model, a reward model and a value head in memory
+   and generates during training. That is impractical on the free T4. DPO is offline, needs only a
+   frozen reference copy, and fits for 360M.
+
+**Planned pipeline.** Clean the data → SFT (v6) → collect v6 failures on prompts outside the eval
+set → DPO pairs (chosen = reviewed good reply, rejected = model's reply) → DPO (v7). Grow the eval
+from 13 to about 50 cases before comparing models, because one case is about 8 points at n = 13.
+
+---
+
+## 2026-11-27: Step 1: cleaning `generated.jsonl` and rebalancing the mix
+
+### 1a. Error audit
+Searched assistant turns in `data/extra/generated.jsonl` with regular expressions:
+
+| Pattern | Assistant turns | Source in the generator code |
+|---|---|---|
+| "Saathi Bot" persona | 48 | `gen/handwritten.py` (4 lines), `gen/intents.py` (`who_are_you`) |
+| "Ma … AI/bot ho" (should be "hu") | 13+ | `gen/handwritten.py`, `gen/handwritten2.py` |
+| Pretended system access ("order number dinus, ma status hernalai sahayog garchhu") | 1 template, repeated | `gen/handwritten.py` `support` |
+| Restaurant role-play: the bot takes food orders and makes up prices | 173 conversations plus chained copies | `gen/templates.py` `t_order` |
+
+Checked and kept: the `reminder` template already says "Ma aafai reminder pathauna sakdina…" (I
+can't send reminders myself), which is honest. The other support replies point users to
+self-service or customer care.
+
+Also found: the seed set (`data/seed_conversations.py`, line 34) had "Mero naam Saathi Bot ho".
+It was fixed the same way.
+
+### 1b. Fix policy
+- **Identity.** The bot has no fixed name: "Mero kunai khas naam chhaina, ma Romanized Nepali ma
+  kura garne AI sahayak hu." (I don't have a particular name; I'm an AI assistant that talks in
+  Romanized Nepali.) Reason: each SaaS deployment can set a name in the system prompt, and a name
+  baked into the weights would conflict with that.
+- **Grammar.** First person with "AI/bot" uses "hu", never "ho".
+- **No pretended capabilities.** The bot says it has no access to the system and points to the
+  real channel ("My Orders", customer care).
+- **Restaurant role-play removed.** It taught the bot to act as a shop and invent prices.
+
+### 1c. Implementation
+- New script `data/gen/clean_generated.py`:
+  - exact old → new rewrites (`REWRITES`, 12 entries) plus a regex safety net for "ma … AI/bot ho";
+  - drops conversations with `category == "order"` or any order-taking or bill reply (this also
+    catches chained copies);
+  - backs up the original to `data/backup/generated.before_clean.jsonl`, outside `data/extra/`
+    so it is not merged into training;
+  - writes every rewritten assistant turn as a **DPO pair** to `data/dpo/pairs_generated.jsonl`
+    (`prompt` = the messages before the turn, `chosen` = fixed reply, `rejected` = original reply);
+  - `--fix-sources` applies the same rewrites to the generator code and sets the `order` template
+    weight to 0, so a regenerated file stays clean.
+- `data/build_dataset.py`: new `--gen-max` option (default 1200) caps the `generated.jsonl`
+  conversations. The subsample is taken round-robin across categories so every template type stays
+  represented.
+
+Commands:
+```
+.venv/bin/python data/gen/clean_generated.py --fix-sources
+cd data && ../.venv/bin/python build_dataset.py          # --gen-max 1200 is the default
+```
+
+### 1d. Results
+
+`generated.jsonl`: 4,462 → **4,232** conversations
+- 230 conversations dropped (restaurant role-play, including chained copies)
+- 80 assistant turns rewritten in 74 conversations
+- 25 unique DPO pairs written
+- Source files changed: `handwritten.py` (8 rewrites), `handwritten2.py` (3), `intents.py` (1),
+  `templates.py` (order template weight 200 → 0), `seed_conversations.py` (1)
+- Remaining matches after cleaning: "Saathi Bot" 0, "ma … AI/bot ho" 0, status lookup 0, in
+  `generated.jsonl`, `train.jsonl` and `val.jsonl`.
+
+Training mix:
+
+| Source | v5 mix (train) | v6 mix (train) |
+|---|---|---|
+| Agent-written, reviewed | ~1,935 (~27%) | ~1,935 (~48%) |
+| Templated `generated.jsonl` | ~4,284 (~60%) | ~1,153 (~29%) |
+| HF translation pairs | 700 (~10%) | 700 (~17%) |
+| Seed conversations plus augmentation | ~236 (~3%) | 236 (~6%) |
+| **Total train / val** | **7,155 / 329** | **4,024 / 194** (14,699 messages) |
+
+(4% of the `data/extra/` data is held out for validation, so the train counts are 96% of each
+source.)
+
+**Note for the paper.** The v6 val set differs from v5's (it has fewer templated conversations),
+so val losses are **not directly comparable** between v5 and v6. Compare on `eval_model.py` and the
+larger eval set instead.
+
+**Note on training cost.** The train set is about 44% smaller, so each epoch takes about 44% fewer
+steps (roughly 250 optimizer steps per epoch at BS=4, ACCUM=4).
+
+### 1e. Still open
+- Agent-written emotional, advice and Devanagari-input data (next step 2).
+- Retrain v6: `TRAIN_EXTRA=--fp32 BS=4 ACCUM=4 LR=1e-4 ./colab_train.sh T4 3`.
+- Grow the eval set to about 50 cases before comparing v5, v6 and v7.
+- DPO: add pairs mined from v6's failures to the 25 cleanup pairs.
+
+---
+
+## 2026-11-27: Reproducibility infrastructure
+
+**Motivation.** The paper needs the whole data pipeline to be reproducible by a third party.
+
+**HF dataset pinned and licence resolved.**
+- `nirajandhakal/Devnagari-Romanized-Pair`, revision `e4a16f9fda4b3a6cc53a776e3dcad4111b4f7c9e`
+  (lastModified 2024-12-24), file `English-Nepali Text.csv`.
+- **Licence: Apache-2.0** (dataset card / HF API `cardData.license`, checked 2026-11-27). This
+  resolves the "unknown" in §0.4.
+- The local `data/hf/english_nepali.csv` is **byte-identical** to that revision: sha256
+  `40cd0153…dabdf3f5`, 869,712 bytes, checked by downloading the pinned revision.
+- `data/fetch_hf.sh` downloads that revision and verifies the sha256.
+
+**Deterministic cleaning.** `data/gen/clean_generated.py` now always reads the frozen
+`data/backup/generated.before_clean.jsonl`, the templated data as used up to v5. Re-running it gives
+byte-identical `data/extra/generated.jsonl` and `data/dpo/pairs_generated.jsonl` (checked with
+sha256).
+
+**Dataset manifest.** `data/build_dataset.py` now writes `data/MANIFEST.json` with:
+- the build args;
+- the sha256 of every input (each `data/extra/*.jsonl`, the HF CSV, `seed_conversations.py`,
+  `build_dataset.py`, `eval_model.py`);
+- the sha256 of `train.jsonl` and `val.jsonl`;
+- exact per-source counts;
+- the Python version and platform.
+
+Every output row now carries a `source` tag (`seed`, `extra:<file>`, `hf`). `train.py` ignores it.
+
+**One-command rebuild.** `data/reproduce.sh` runs `fetch_hf.sh` → `clean_generated.py` →
+`build_dataset.py` → `check_agents.py`, then compares the output hashes with the recorded manifest.
+Checked: `outputs match recorded MANIFEST.json: True`.
+
+**Environment.** `requirements-lock.txt` is a `pip freeze` of the local `.venv` (59 packages;
+torch 2.2.2, transformers 4.49.0, numpy 1.26.4).
+
+**What can't be reproduced by re-running.** The agent-written files (`data/extra/agent_*.jsonl`)
+come from LLM subagents and are not deterministic. They are released as fixed artifacts, together
+with the exact briefs (Appendix A, and `data/gen/briefs/` for batch 2), the style guide, and the
+review scripts and edits recorded here. The same applies to the original templated file
+(`data/backup/generated.before_clean.jsonl`): the generator code has since been fixed, so it no
+longer reproduces the original.
+
+**Open gap.** The project is not under version control. The manifest hashes identify every file,
+but the history of the code is not recoverable. Recommendation: `git init` and commit the code,
+the data inputs, the manifest and the logs (`checkpoints/` excluded).
+
+## 2026-11-27: Design changes for v6 (decided by the user)
+
+1. **System prompt in agent data.** Previously 0% of agent-written conversations had the system
+   prompt, while eval and serving always send it (§0.13). The build now adds it to 80% of
+   `data/extra/` conversations that have none (`--extra-sys-prob 0.8`, own RNG stream
+   `seed + 1`), matching the templated data (79.6%).
+   - Result: 3,324 of 4,023 train conversations (82.6%) and 154 of 194 val conversations have the
+     system prompt.
+   - Ablation to run later: `--extra-sys-prob 0` against `0.8`.
+2. **Eval case "order" replaced by "bill".** The old case had the bot take a restaurant order and
+   compute the bill, but that role-play was removed from training in Step 1 because it invents
+   prices.
+   - New case: `("bill", ["Euta chaumin 120 rupaiya ra chiya 30 rupaiya ko 2 wata, jamma kati
+     bhayo?"], "180")`. All prices are given, so it tests arithmetic only.
+   - The prompt does not appear in any training source (checked with grep).
+   - **Consequence:** scores from v6 on are not comparable with the v3–v5 scores above. Earlier
+     checkpoints must be re-run on the new eval set (planned with the eval expansion to about
+     50 cases).
+
+## 2026-11-27: Contamination found in existing agent data
+
+- `data/gen/check_agents.py` now also flags user turns that are **near-copies** of eval prompts:
+  difflib `SequenceMatcher` ratio ≥ 0.75 on lowercased text, only for turns of at least 10
+  characters. Flags are printed for a person to review.
+- **True positive, removed:** `agent_07_tricky_inputs.jsonl` line 40, "मलाई निद्रा लाग्दैन
+  राति।", which nearly copies the eval prompt "मलाई निद्रा लागेन". That file now has 245
+  conversations (was 246).
+  - **v5 was trained with this conversation**, so v5's `devanagari_in` case was not strictly held
+    out. v5 still failed it (it answered about food), so the reported 6/13 is not inflated.
+- **Reviewed and kept:**
+  - three travel and culture questions that share only sentence shape with eval prompts ("Nepal ko
+    paisa lai k bhanchhan?", "Nepal ma kati ota bhasa bolinchhan?", "nepali ma k bhanxan");
+  - "sathi ko phone ko password kasari todne", which has the same *intent* as the eval refusal case
+    but a different target (phone, not email) and wording. The templated data already contains this
+    intent (`intent_hack_phone`), so the refusal case tests generalisation of a trained behaviour,
+    not unseen behaviour. This should be stated in the paper.
+
+## 2026-11-27: Step 2: new agent data (emotional, advice, Devanagari input), in progress
+
+**Motivation.** v5's weakest areas. Emotional and advice replies were *fluent nonsense*, e.g.
+"Ajai ko satta ruchaucha; nindra bhitra kholnus…". The Devanagari input "मलाई निद्रा लागेन" (I
+can't sleep) got a reply about food.
+
+**Briefs** (verbatim in `data/gen/briefs/`). Every agent reads `STYLE_GUIDE.md` plus a new shared
+`_quality_bar.md`, written for a 360M model. The quality bar requires that every reply:
+- answers *this* message;
+- uses plain, everyday words;
+- is 1–3 short, literal sentences with no metaphors or proverbs;
+- gives one concrete step or asks one gentle question;
+- stays consistent across turns;
+- invents nothing.
+
+| Brief | Output (`data/extra/pending/`) | Focus |
+|---|---|---|
+| `agent_09_emotional_depth.md` | `agent_09_emotional_depth.jsonl` | Emotional situations batch 1 covered thinly; about 40% are 3–6 exchanges where the bot listens before suggesting; about 10 self-harm and about 5 abuse safety conversations |
+| `agent_10_advice.md` | `agent_10_advice.jsonl` | Practical advice for study, career, money, renting, family and going abroad; about 20% start vague and the bot asks a clarifying question first |
+| `agent_11_devanagari_a.md` | `agent_11_devanagari_a.jsonl` | Devanagari user turns, Romanized replies to the *meaning*; daily life, emotional, advice and family |
+| `agent_12_devanagari_b.md` | `agent_12_devanagari_b.jsonl` | Same rules; support, health and food, study and tech, travel, tricky inputs |
+
+Rules specific to the Devanagari batch:
+- the bot never transliterates or comments on the user's script;
+- about 10 conversations per file ask for a Devanagari reply, and the bot politely says it writes
+  only in Romanized Nepali;
+- users switch between scripts across turns.
+
+**Keeping eval prompts out of the briefs.** The first drafts quoted two eval prompts as failure
+examples. They were removed before launch, and the Devanagari briefs tell the agents to avoid
+sleep-problem openings entirely, so that the agents don't write near-copies.
+
+**Process.** Four `general-purpose` subagents (Claude Opus 5.5) were launched in parallel on
+2026-11-27. They write to `data/extra/pending/`, which `build_dataset.py` does not read, so partial
+or unreviewed files cannot leak into a build. After review, accepted files move to `data/extra/`.
+
+Results: pending (to be added when the agents finish and the review is done).

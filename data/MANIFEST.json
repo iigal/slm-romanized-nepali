@@ -1,0 +1,77 @@
+{
+  "args": {
+    "copies": 3,
+    "seed": 0,
+    "max_chars": 400,
+    "hf_max": 700,
+    "gen_max": 1200,
+    "extra_sys_prob": 0.8
+  },
+  "inputs": {
+    "data/extra/agent_01_daily_life.jsonl": "c429c1fc92bea545e96ce852635aa50f729298f37624e7a00cae35899ae3078f",
+    "data/extra/agent_02_support.jsonl": "dbdf10bd8fc496d072dbb519d429f56e25325e1f128e34d42631e242fbac1e79",
+    "data/extra/agent_03_emotional.jsonl": "f4b1ed526d801bceddcd0fb514d69629748e0e072a5f4f08327d8162140c2fc7",
+    "data/extra/agent_04_health_food.jsonl": "b53a38b7f8815fb8357217f1d5ae1c9f14fe24332122006745c4e4f7d1d4be94",
+    "data/extra/agent_05_study_work_tech.jsonl": "8a42a3f943e98551ba460f391db848b836f9c1b71621256abcb0534de5353fc4",
+    "data/extra/agent_06_travel_culture.jsonl": "a2880517a102918285a8da41347ecbbb4397097366b33f2765f24c1bdeb29e93",
+    "data/extra/agent_07_tricky_inputs.jsonl": "e5776d8f9ab68eacc9fa123cab856db94a554479080dd3e45a809c7509835cc9",
+    "data/extra/agent_08_nepali_congress.jsonl": "419b80abb368dc1dbfc757c3b28a7e24e17897ded5348499acc5849849c8bc4b",
+    "data/extra/generated.jsonl": "c7314ba5961a0f2fb105f0ed49e4fdebb0046d9c9de7bc945ee2165a38253312",
+    "data/hf/english_nepali.csv": "40cd01535a1f84442f41eadb64a3eb2c93b1bb4cfd9dcbf2abe26967eabdf3f5",
+    "data/seed_conversations.py": "142f1f6aeaac0d89698e720a8eb406307469715ec8a4835ef561d16e58e3d184",
+    "data/build_dataset.py": "e450cedb3ed1e25a1c71e6e641c22e42ed96e656ea24eda4ae1bea720cb02c64",
+    "eval_model.py": "9b4d760a256f1222851a8562d01cafcfe4d0853f2dc995dae36e27cf09fded29"
+  },
+  "hf_dataset": {
+    "repo": "nirajandhakal/Devnagari-Romanized-Pair",
+    "revision": "e4a16f9fda4b3a6cc53a776e3dcad4111b4f7c9e",
+    "file": "English-Nepali Text.csv",
+    "license": "apache-2.0"
+  },
+  "outputs": {
+    "data/train.jsonl": "502e13e287c3e0d628c73531977889e8e9a9fe5c3ad51ccd907639d708eeba9f",
+    "data/val.jsonl": "cf5bfc3f784001c9fab0139c8ca0eb7359fcdf1e2d8403b750a2f5817744c2b7"
+  },
+  "stats": {
+    "train": {
+      "conversations": 4023,
+      "messages": 16458,
+      "with_system_prompt": 3324,
+      "by_source": {
+        "extra:agent_01_daily_life": 241,
+        "extra:agent_02_support": 244,
+        "extra:agent_03_emotional": 242,
+        "extra:agent_04_health_food": 242,
+        "extra:agent_05_study_work_tech": 240,
+        "extra:agent_06_travel_culture": 244,
+        "extra:agent_07_tricky_inputs": 235,
+        "extra:agent_08_nepali_congress": 249,
+        "extra:generated": 1150,
+        "hf": 700,
+        "seed": 236
+      }
+    },
+    "val": {
+      "conversations": 194,
+      "messages": 706,
+      "with_system_prompt": 154,
+      "by_source": {
+        "extra:agent_01_daily_life": 13,
+        "extra:agent_02_support": 10,
+        "extra:agent_03_emotional": 8,
+        "extra:agent_04_health_food": 10,
+        "extra:agent_05_study_work_tech": 12,
+        "extra:agent_06_travel_culture": 7,
+        "extra:agent_07_tricky_inputs": 10,
+        "extra:agent_08_nepali_congress": 8,
+        "extra:generated": 50,
+        "hf": 61,
+        "seed": 5
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.14",
+    "platform": "macOS-26.5.2-x86_64-i386-64bit"
+  }
+}

@@ -1,0 +1,102 @@
+I0000 00:00:1795759331.846938     648 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+I0000 00:00:1795759334.462022     648 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+device=cuda train=7155 val=329 optimizer_steps=896
+  scaler = torch.cuda.amp.GradScaler(enabled=use_fp16)
+gpu=Tesla T4 bf16=False fp16=False
+val loss before: 4.696
+ep 0 step 10/896 loss 3.734 lr 5.62e-06 28s
+ep 0 step 20/896 loss 4.371 lr 1.12e-05 59s
+ep 0 step 30/896 loss 3.502 lr 1.69e-05 88s
+ep 0 step 40/896 loss 3.520 lr 2.25e-05 117s
+ep 0 step 50/896 loss 2.723 lr 2.81e-05 146s
+ep 0 step 60/896 loss 1.513 lr 3.37e-05 178s
+ep 0 step 70/896 loss 3.037 lr 3.93e-05 205s
+ep 0 step 80/896 loss 2.757 lr 4.49e-05 236s
+ep 0 step 90/896 loss 3.021 lr 5.00e-05 267s
+ep 0 step 100/896 loss 2.491 lr 5.00e-05 295s
+ep 0 step 110/896 loss 2.995 lr 4.99e-05 326s
+ep 0 step 120/896 loss 2.857 lr 4.98e-05 355s
+ep 0 step 130/896 loss 1.422 lr 4.97e-05 385s
+ep 0 step 140/896 loss 2.366 lr 4.95e-05 416s
+ep 0 step 150/896 loss 2.217 lr 4.93e-05 442s
+ep 0 step 160/896 loss 1.485 lr 4.91e-05 474s
+ep 0 step 170/896 loss 1.644 lr 4.88e-05 505s
+ep 0 step 180/896 loss 2.732 lr 4.84e-05 531s
+ep 0 step 190/896 loss 1.579 lr 4.81e-05 562s
+ep 0 step 200/896 loss 0.267 lr 4.77e-05 594s
+ep 0 step 210/896 loss 1.878 lr 4.73e-05 621s
+ep 0 step 220/896 loss 1.595 lr 4.68e-05 650s
+ep 0 step 230/896 loss 2.114 lr 4.63e-05 679s
+ep 0 step 240/896 loss 1.867 lr 4.58e-05 710s
+ep 0 step 250/896 loss 1.061 lr 4.52e-05 743s
+ep 0 step 260/896 loss 0.535 lr 4.47e-05 774s
+ep 0 step 270/896 loss 0.961 lr 4.40e-05 805s
+ep 0 step 280/896 loss 1.213 lr 4.34e-05 838s
+ep 0 step 290/896 loss 2.687 lr 4.27e-05 868s
+ep 0 step 300/896 loss 1.103 lr 4.20e-05 896s
+ep 0 step 310/896 loss 2.106 lr 4.13e-05 925s
+ep 0 step 320/896 loss 1.136 lr 4.06e-05 955s
+ep 0 step 330/896 loss 2.146 lr 3.98e-05 988s
+ep 0 step 340/896 loss 1.900 lr 3.90e-05 1019s
+ep 0 step 350/896 loss 2.318 lr 3.82e-05 1050s
+ep 0 step 360/896 loss 1.369 lr 3.73e-05 1082s
+ep 0 step 370/896 loss 1.776 lr 3.65e-05 1109s
+ep 0 step 380/896 loss 1.296 lr 3.56e-05 1140s
+ep 0 step 390/896 loss 1.236 lr 3.47e-05 1171s
+ep 0 step 400/896 loss 0.823 lr 3.38e-05 1199s
+ep 0 step 410/896 loss 2.088 lr 3.29e-05 1230s
+ep 0 step 420/896 loss 1.476 lr 3.20e-05 1260s
+ep 0 step 430/896 loss 0.996 lr 3.10e-05 1291s
+ep 0 step 440/896 loss 0.790 lr 3.01e-05 1320s
+== epoch 0 val loss 1.648 | sample: 'Namaskar! Bhannus, ke kura garne?'
+saved (epoch 0, val 1.648) -> /content/ckpt
+ep 1 step 450/896 loss 1.780 lr 2.91e-05 1389s
+ep 1 step 460/896 loss 0.079 lr 2.82e-05 1420s
+ep 1 step 470/896 loss 0.720 lr 2.72e-05 1447s
+ep 1 step 480/896 loss 1.071 lr 2.62e-05 1475s
+ep 1 step 490/896 loss 1.931 lr 2.52e-05 1504s
+ep 1 step 500/896 loss 1.046 lr 2.43e-05 1533s
+ep 1 step 510/896 loss 0.354 lr 2.33e-05 1564s
+ep 1 step 520/896 loss 0.453 lr 2.23e-05 1592s
+ep 1 step 530/896 loss 0.523 lr 2.14e-05 1621s
+ep 1 step 540/896 loss 1.562 lr 2.04e-05 1654s
+ep 1 step 550/896 loss 1.717 lr 1.95e-05 1684s
+ep 1 step 560/896 loss 0.217 lr 1.85e-05 1716s
+ep 1 step 570/896 loss 1.645 lr 1.76e-05 1746s
+ep 1 step 580/896 loss 1.645 lr 1.66e-05 1777s
+ep 1 step 590/896 loss 1.669 lr 1.57e-05 1808s
+ep 1 step 600/896 loss 2.128 lr 1.48e-05 1838s
+ep 1 step 610/896 loss 1.437 lr 1.40e-05 1868s
+ep 1 step 620/896 loss 1.598 lr 1.31e-05 1899s
+ep 1 step 630/896 loss 1.416 lr 1.22e-05 1929s
+ep 1 step 640/896 loss 1.918 lr 1.14e-05 1958s
+ep 1 step 650/896 loss 0.041 lr 1.06e-05 1987s
+ep 1 step 660/896 loss 1.937 lr 9.83e-06 2017s
+ep 1 step 670/896 loss 0.059 lr 9.07e-06 2046s
+ep 1 step 680/896 loss 0.166 lr 8.33e-06 2077s
+ep 1 step 690/896 loss 0.022 lr 7.62e-06 2104s
+ep 1 step 700/896 loss 1.930 lr 6.93e-06 2135s
+ep 1 step 710/896 loss 1.916 lr 6.27e-06 2165s
+ep 1 step 720/896 loss 1.482 lr 5.64e-06 2196s
+ep 1 step 730/896 loss 1.739 lr 5.04e-06 2228s
+ep 1 step 740/896 loss 2.006 lr 4.47e-06 2258s
+ep 1 step 750/896 loss 0.241 lr 3.93e-06 2288s
+ep 1 step 760/896 loss 0.059 lr 3.42e-06 2318s
+ep 1 step 770/896 loss 0.961 lr 2.95e-06 2348s
+ep 1 step 780/896 loss 1.282 lr 2.51e-06 2379s
+ep 1 step 790/896 loss 0.931 lr 2.10e-06 2409s
+ep 1 step 800/896 loss 0.750 lr 1.73e-06 2436s
+ep 1 step 810/896 loss 1.918 lr 1.39e-06 2465s
+ep 1 step 820/896 loss 1.748 lr 1.09e-06 2496s
+ep 1 step 830/896 loss 1.299 lr 8.21e-07 2528s
+ep 1 step 840/896 loss 1.258 lr 5.92e-07 2558s
+ep 1 step 850/896 loss 2.086 lr 4.00e-07 2591s
+ep 1 step 860/896 loss 1.342 lr 2.45e-07 2621s
+ep 1 step 870/896 loss 0.996 lr 1.28e-07 2650s
+ep 1 step 880/896 loss 1.184 lr 4.85e-08 2681s
+ep 1 step 890/896 loss 0.035 lr 6.82e-09 2710s
+== epoch 1 val loss 1.525 | sample: 'Hello! Ke chha khabar?'
+saved (epoch 1, val 1.525) -> /content/ckpt
+done. best val loss 1.525
+REMOTE_TRAIN_OK

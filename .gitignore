@@ -1,0 +1,16 @@
+# environments / caches
+.venv/
+.venv-colab/
+__pycache__/
+.cache/
+.DS_Store
+.claude/
+
+# model weights (large; published separately)
+checkpoints/
+
+# external data: fetched at a pinned revision by data/fetch_hf.sh
+data/hf/
+
+# staging area for unreviewed agent output
+data/extra/pending/

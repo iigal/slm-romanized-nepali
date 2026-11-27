@@ -1,0 +1,8 @@
+# Intel Mac (x86_64): torch 2.2.2 is the last build -> use Python 3.11/3.12.
+# On Linux/GPU servers you can use a newer torch.
+torch==2.2.2
+numpy<2
+transformers==4.49.0
+accelerate==1.15.0
+fastapi==0.165.0
+uvicorn[standard]==0.54.0

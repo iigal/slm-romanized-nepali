@@ -1,0 +1,13 @@
+device=cpu train=236 val=5 optimizer_steps=60
+val loss before: 5.219
+ep 0 step 10/60 loss 3.915 lr 4.93e-05 223s
+== epoch 0 val loss 4.431 | sample: 'Hai! Maa-ya. Maanu sakchhana maunus bhati rakhne saagrahi.'
+ep 1 step 20/60 loss 3.193 lr 4.22e-05 449s
+ep 1 step 30/60 loss 2.688 lr 2.93e-05 661s
+== epoch 1 val loss 4.387 | sample: 'Hajur! Maaf garnus. Tapailai nidra tapai jaanu saknuhunchhena.'
+ep 2 step 40/60 loss 1.915 lr 1.51e-05 863s
+== epoch 2 val loss 4.552 | sample: 'Kahile bhannus thik chhan. Aaja kei bhat ko sakchhu!'
+ep 3 step 50/60 loss 1.764 lr 4.11e-06 1047s
+ep 3 step 60/60 loss 1.439 lr 0.00e+00 1255s
+== epoch 3 val loss 4.640 | sample: 'Hello! Ma thik chhu. Tapailai kura garna sakchhu.'
+saved -> checkpoints/smollm2-nepali

@@ -1,0 +1,33 @@
+INFO:     Started server process [41457]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59297 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59301 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59303 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59302 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59307 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59306 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59309 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59313 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59314 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59316 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59318 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59320 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59321 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59323 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59325 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59327 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59329 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59332 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59333 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59338 - "GET /sessions/user5/zMr0FzQPBq-9SkQF HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59339 - "GET /sessions/user0/D0RT6RjFtvvnpvJ2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59340 - "GET /sessions/user4/cGLHDhm-dLctAv3L HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59343 - "GET /sessions/user1/zRI4NPQ50QJ5O7DO HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59345 - "GET /sessions/user2/CnxrtJOlOLru4kX1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59346 - "GET /sessions/user3/0lXuBTAQQZ3v_ziG HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [41457]
