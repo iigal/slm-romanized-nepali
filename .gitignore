@@ -20,3 +20,5 @@ data/incoming/cms_public/20*/
 data/incoming/cms_public/*.local.md
 .venv-kaggle/
 kaggle_run/
+data/external/raw/
+data/external/*.jsonl
