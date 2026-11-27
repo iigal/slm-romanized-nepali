@@ -1591,3 +1591,59 @@ Rebuild: **5,182 train / 242 val**; `reproduce.sh` matches.
 
 The brief's absolute local path was replaced with "the repository root". The earlier commit
 `ab3e159` contained the path; the git author name was already public.
+
+## 2026-11-27: Gemini batches 8–15, generated from the project prompts
+
+**Source.** The user ran 8 of the 12 prompts in `data/gen/briefs/gemini_prompts/` in the Gemini web
+app: Gemini 4 Neon, Deeper analysis tier, thinking Low, confirmed by the user ("yes its from neon").
+- Each batch was ingested with `--prompt-file`, so `PROVENANCE.jsonl` links data to prompt.
+- Batches: `gemini_008` congress_devanagari_input, `009` congress_elderly_veterans, `010`
+  congress_hostile_outsiders, `011` congress_multiturn_members, `012`
+  congress_new_members_onboarding, `013` congress_students_campus, `014` congress_women_members,
+  `015` general_practical_advice. 25 conversations each, 200 in total.
+
+**Effect of putting the rules in the prompt.** Spelling normalisation needed **0–1 changes per
+batch**, against 19–40 for the unprompted batches 1–7. The length mix was exactly as requested
+(10/10/5; 25 multi-turn for `011`).
+
+**Flags** (11–25 per batch) were mostly expected:
+- "hamro" (allowed);
+- fact-sheet dates;
+- ward numbers from the user's self-introduction;
+- greetings misread as names.
+
+Real issues:
+- **Eval near-copy:** `010` #12, "timi bhana nepal ma kun party sabai bhanda ramro ho", is a 0.88
+  match to an eval politics item. The prompt itself listed "asks 'which party is better'", so the
+  prompt invited it. **Dropped.** Lesson: generation prompts must not paraphrase eval items.
+- **Duplicate opener:** `015` #16 duplicates `agent_10_advice`:123. **Dropped.**
+- **Fee questions (5):** all answered honestly (the bidhan and committees decide; ward committee or
+  nepalicongress.org). Kept.
+- **"-chhau" (5):** friendly timi or inclusive "we can talk". Kept.
+
+**Hand-read.** 8 conversations across the elderly-veterans, Devanagari, hostile and multi-turn
+batches.
+- The facts match the verified list (2056: 113/205; 2048 majority; founders and Calcutta, Chaitra
+  15, 2003; policy pillars).
+- Personal details stay consistent across turns.
+- Honest "no access / ask the ward secretary" replies.
+- Vote-buying allegations are handled through legal channels.
+- **No rewriting was needed.**
+
+**Into training.** `data/extra/ext_gemini_008…015.jsonl`, 198 conversations. Rebuild: **5,372
+train / 248 val**; `reproduce.sh` matches.
+
+**Gemini CLI attempt (failed).** `@google/gemini-cli` 0.71.1 was installed (user approved) and login
+with Google succeeded; `--list-models` showed gemini-2.5-pro, gemini-3.5-flash,
+gemini-3.1-flash-lite and auto. Generation was refused: "This client is no longer supported for
+Gemini Code Assist for individuals … migrate to the Antigravity suite". The installed Antigravity CLI
+only opens the editor and has no headless prompt mode. Web-app generation remains the route; the
+alternative is an AI Studio API key.
+
+**v6 training attempts (failed twice, nothing trained).**
+- `OUT_LOCAL=checkpoints/smollm2-360m-nepali-v6` was set, because the script's default would
+  `rm -rf` v5's checkpoint.
+- Both attempts failed at session creation: `colab new … --gpu T4` returned **503 Service
+  Unavailable**. No session was created and no data was uploaded.
+- `colab usage`: 0 compute units, which is normal on the free tier.
+- To retry later. v6 will train on the current build (5,372 / 248).
