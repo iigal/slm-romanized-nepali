@@ -1647,3 +1647,15 @@ alternative is an AI Studio API key.
   Unavailable**. No session was created and no data was uploaded.
 - `colab usage`: 0 compute units, which is normal on the free tier.
 - To retry later. v6 will train on the current build (5,372 / 248).
+
+**Colab CPU training test (user request "use cpu training on colab", 2026-11-27).**
+- Free CPU runtime: 2 vCPU, 12.7 GB RAM.
+- Benchmark: `train.py` on a 64-conversation sample of the real `train.jsonl` (4 optimizer steps,
+  BS 4 × ACCUM 4, fp32, max-len 512).
+- Result: the process was **killed by the OOM killer (rc −9) at a peak of 12,554 MB used**, after
+  405 s, before finishing the 4 steps.
+- The high-RAM CPU shape (`--high-mem`) returned 503 on the free tier.
+- **Conclusion:** full fp32 fine-tuning of 360M with AdamW does not fit the free CPU runtime. Even
+  with memory cuts (BS 1, gradient checkpointing, shorter max-len) the observed speed of over 1 min
+  per step means about 1,000 steps would exceed one session's ~12 h limit, and `train.py` has no
+  resume. CPU training on Colab is not viable for this setup.
