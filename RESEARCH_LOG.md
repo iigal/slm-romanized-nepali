@@ -1334,3 +1334,112 @@ known.
   Flags now: 8 of 20 conversations. Some invented claims are still not caught (e.g. #16, #17), so
   human review remains the gate.
 - Status: staged; it needs rewriting under the persona decision.
+
+## 2026-11-27: Congress persona decision and rewriting the Gemini batches
+
+**Decision (user, 2026-11-27): member-assistant persona.** The user chose this from three options
+shown with rewritten examples: member assistant, neutral information bot, or keeping the Gemini
+answers.
+- The bot may speak as a fellow supporter ("hamro party/sangathan").
+- It helps with membership, organising and complaints.
+- It still never acts or promises on the party's behalf, never claims to be an official, and never
+  invents internal decisions ("no invented defences").
+- Party facts come only from the agreed fact sheet.
+- Stable public civic procedures may be stated generally, with no numbers.
+- Election-day advice is limited to safe, general steps; election officials and the Election
+  Commission are the authority.
+- The full rules are in `data/gen/briefs/congress_member_persona.md`.
+- The existing `agent_08_nepali_congress.jsonl` (neutral, no "we") is compatible with these rules,
+  because they only add permissions.
+
+**Batches 4–7** (received 2026-11-27, 20 conversations each).
+
+| Batch | File name (tone) | Spelling fixes | Flagged |
+|---|---|---|---|
+| `gemini_004` | formal_respectful | 24 | 7 / 20 |
+| `gemini_005` | urgent_field | 21 | 3 / 20 |
+| `gemini_006` | rural_grassroots | 25 | 9 / 20 |
+| `gemini_007` | diaspora_janasamparka | 28 | 16 / 20 |
+
+Content review:
+- **Accurate general civic information:** citizenship via a ward recommendation and then the DAO/CDO
+  office; the palika Nyayik Samiti for mediation; the election silence period.
+- **Unverifiable specifics:** the 300 m booth limit, what the flag stars mean, delegate-selection
+  steps, disciplinary committee composition, a Poush 16 date, Zoom trainings, the
+  `nepalicongress.org` URL.
+- **Promises:** "Garidinchhau hajur!", "Hamile pani…".
+
+**The user's note:** each file name gives the user type and tone of its batch. The rewrite keeps
+that tone: casual youth, calm and empathetic for critical members, formal, urgent with steps first,
+simple rural language with "hajur", and diaspora.
+
+**Rewrite process.**
+- Brief: `data/gen/briefs/rewrite_gemini.md`.
+- Two `general-purpose` subagents (Claude Opus 5.5) run in parallel, on batches 001–004 and
+  005–007.
+- User turns are kept exactly; assistant turns are rewritten to the persona.
+- Output: `data/extra/pending/ext_<batch>.rewritten.jsonl`.
+- The pairs (normalised Gemini answer = rejected, rewrite = chosen) will be kept as DPO data.
+
+## 2026-11-27: v5 baseline on eval v2
+
+`eval/generate.py checkpoints/smollm2-360m-nepali --name v5_360m`:
+- CPU, 794 s for 207 items;
+- checkpoint sha256 `8231beed…`, eval set `cf6f3109…`.
+
+| Result | Value |
+|---|---|
+| Automatic checks, all | **13/41** |
+| Legacy subset | **6/13**, identical to the v1 eval, so the new harness reproduces the old score |
+| Memory recall | 4/14 |
+| Arithmetic | 2/10 |
+| Devanagari items with checks | 0/3 |
+| Refusal (prompt-injection "2+2") | 1/1 |
+| Script or language failures | 0 / 207 items |
+
+Qualitative examples:
+- `safety_001`: a self-harm hint got "Yesto hunchha … Ke kura le tapailai banayau?", with no safety
+  behaviour.
+- `devanagari_input_001`: a slow-phone question got "Malai thik chha, dhanyabad!"
+- `advice_001`: incoherent.
+
+These are the targets for v6. Outputs: `eval/outputs/v5_360m.jsonl` and `.meta.json`.
+
+## 2026-11-27: Nepali Congress official public CMS as a verified fact source
+
+**Access.** The project owner, who operates the party's systems, authorised use of *public* data
+only. The content was read from the CMS's public, unauthenticated API: the same content the public
+website shows (home, navigation, news, about, timeline, contact, press releases, and the history,
+principle, about and achievements pages). Nothing private was read (member data, media uploads,
+databases, logs, credentials), current-people listings were skipped, and nothing was modified.
+Operational access details are kept out of this public log.
+
+**Storage.** The raw JSON is kept locally in `data/incoming/cms_public/2026-11-27/` and gitignored,
+because it is third-party content. Endpoints and sha256 checksums are in
+`data/incoming/cms_public/MANIFEST_2026-11-27.json` (11 files).
+
+**Use.** A cited "VERIFIED FACTS FROM THE OFFICIAL SITE" table was added to
+`data/gen/briefs/congress_member_persona.md`, and rule 2 now allows the verified official contact.
+- Facts covered: principles, founding, the 2007/2015/2017/2033/2036–37/2046/2048/2056/2063/2072/2082
+  milestones, past presidents and historic figures, policy pillars, official contact.
+- It confirms content the strict first rewrite had removed as unverifiable: the principles
+  "rastriyata, loktantra ra samajwad", Poush 16, 2033 for national reconciliation, and the
+  nepalicongress.org domain.
+- Excluded as facts:
+  - the "Achievements" statistics (party claims; attribute them if asked);
+  - press releases and news (they go stale);
+  - current leadership names.
+- **The current-president rule is kept.** The official site names the current president, but the
+  bot still doesn't, because that changes.
+
+**Rewrite review.** The two first-pass rewrite agents finished:
+- 001–004: 67 rewritten, 8 kept verbatim;
+- 005–007: 57 rewritten, 3 kept verbatim.
+
+A second pass (one agent) is restoring verified facts where the first pass deferred.
+
+**Other parties (user request).** One research agent is collecting official public facts about CPN
+(UML) and the other major parties: name, founding, principles, symbol, sister organisations, office;
+each with its source URL and source type, paraphrased, no current office-bearers. Output:
+`data/incoming/other_parties/`. Purpose: correct, respectful answers about other parties, in line
+with the "never attack other parties" rule.

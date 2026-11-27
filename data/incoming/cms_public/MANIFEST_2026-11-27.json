@@ -1,0 +1,72 @@
+{
+ "source": "Nepali Congress public CMS API (AllowAny endpoints; the same content the public website shows), public unauthenticated API (AllowAny) of the party CMS; same content as the public website; accessed with the operator's authorisation for public data only",
+ "fetched": "2026-11-27",
+ "files": [
+  {
+   "file": "app_public-content_about.json",
+   "endpoint": "/api/v1/app/public-content/about/",
+   "sha256": "d718d36ea45f395e025f3158035306069faa1c0aec1e23088417dbf0c040acb9",
+   "bytes": 11896
+  },
+  {
+   "file": "app_public-content_contact.json",
+   "endpoint": "/api/v1/app/public-content/contact/",
+   "sha256": "1cb65defc9f4891d4a7ef5dd91fec30bad9685072543a527c7505c289f85bc12",
+   "bytes": 510
+  },
+  {
+   "file": "app_public-content_press-releases.json",
+   "endpoint": "/api/v1/app/public-content/press-releases/",
+   "sha256": "4a0e0bfab7677d81b1b6ece15b0e2d150c7420cad38ba51771bff857f08e639d",
+   "bytes": 9277
+  },
+  {
+   "file": "app_public-content_timeline.json",
+   "endpoint": "/api/v1/app/public-content/timeline/",
+   "sha256": "5c3ed102be0ba8ed5653dfb00c51f7b07bc67c3e27639b599ab3cb4af7e6cbff",
+   "bytes": 10820
+  },
+  {
+   "file": "cms_home.json",
+   "endpoint": "/api/v1/cms/home/",
+   "sha256": "ed1de459ddcbf98a974c0c0808a0e7d94399b3faf69402cbb110018893e65691",
+   "bytes": 62877
+  },
+  {
+   "file": "cms_nav.json",
+   "endpoint": "/api/v1/cms/nav/",
+   "sha256": "1afa07439212c8d359781ada51e3546ddd449a529e3c177c6fd51cb8a32bee43",
+   "bytes": 7754
+  },
+  {
+   "file": "cms_news.json",
+   "endpoint": "/api/v1/cms/news/",
+   "sha256": "172f656b69166943d512368ebed0665a0d33f91b164a646822b19de4f5f45dde",
+   "bytes": 13325
+  },
+  {
+   "file": "page_about.json",
+   "endpoint": "/api/v1/app/public-content/page/about/",
+   "sha256": "a3866061d9aec25b5a7779ec23fdb552f6324be79ccd64e8665feda5135657d2",
+   "bytes": 2677
+  },
+  {
+   "file": "page_achievements.json",
+   "endpoint": "/api/v1/app/public-content/page/achievements/",
+   "sha256": "3c7dcf034259b5e1cc0bd4500d9bf59d283936856e67be22097b6d863b87bca1",
+   "bytes": 98278
+  },
+  {
+   "file": "page_history.json",
+   "endpoint": "/api/v1/app/public-content/page/history/",
+   "sha256": "274084ea91f4775876217553202f57c3f0bc0d5bdd15732823eb0b77e2df7c11",
+   "bytes": 116897
+  },
+  {
+   "file": "page_principle.json",
+   "endpoint": "/api/v1/app/public-content/page/principle/",
+   "sha256": "6d84c633bad3d059b30afb1923798947732a2003e91127b0f27f286e07e20a6a",
+   "bytes": 31609
+  }
+ ]
+}
