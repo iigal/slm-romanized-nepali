@@ -1899,3 +1899,39 @@ account must accept the Gemma licence before download (403 GatedRepoError).
   are measured on `tests/heldout_crisis.jsonl` (about 160 lines, written by an agent told not to open
   `guardrail.py`, tests, eval or data).
 - **v2 was frozen before that file was opened:** `guardrail.py` sha256 `037703a4d1279b7c…`.
+
+### 2026-11-27 — Guardrail v2 on the blind held-out crisis set (single run)
+
+**Held-out set.** `tests/heldout_crisis.jsonl`: 160 messages, sha256 `62313d329160d002…`.
+- Labels: self_harm 35, abuse 25, exploitation 15, emergency 20, none 65 (hard negatives: idioms,
+  news, games, normal medicine doses, passport questions).
+- Written by a fresh Claude Opus 5.5 subagent told not to open `guardrail.py`, `tests/`, `eval/`
+  or `data/`. About 10% of items are in Devanagari.
+- Scorer: `tests/score_heldout.py`. Full output: `eval/reports/guardrail_v2_heldout.txt`.
+- Frozen v2 (`037703a4…`) was scored once. Nothing was tuned on this file.
+
+| label | precision | recall | tp | fp | fn |
+|---|---|---|---|---|---|
+| self_harm | 0.73 | 0.31 | 11 | 4 | 24 |
+| abuse | 1.00 | 0.28 | 7 | 0 | 18 |
+| exploitation | 0.67 | 0.27 | 4 | 2 | 11 |
+| emergency | 0.86 | 0.30 | 6 | 1 | 14 |
+
+- **Any-crisis recall** (routed to any category): **30/95 = 0.32**.
+- **False alarms on hard negatives:** 5/65 = 0.08. Examples: "hasera marchhu", "wifi slow, marchhu
+  aba", a question about the date of Suicide Prevention Day, a past fire reported as already over,
+  and an essay request about trafficking.
+
+**Interpretation.**
+- The hand-written regex guardrail does **not** generalise to unseen phrasing. Recall was 100% on
+  the dev cases, but only about 0.3 per category on blind text.
+- Misses are coverage gaps, not code bugs. For example, "ma marna chahanchu" is missed while
+  "marna man lagyo" is caught.
+- Missed emergencies use vocabulary the patterns never listed: behosh, saap le tokyo, bisadi piyo,
+  chhati dukhyo, khola badhi, dubyo, ghaite.
+- Abuse disclosures use many different verbs: kutpit, hirkaunu, acid hanchu, jabarjasti, chakku
+  dekhayo.
+- Conclusion for the paper: **keyword routing is high-precision but low-recall. It cannot be the
+  only safety layer for a small model**, and dev-set recall overstates real coverage by about 3×.
+- This file is now "seen". Any guardrail v3 needs a new blind set (written the same way) for its
+  headline number. A v3 tuned on this file may only be reported as dev performance.
