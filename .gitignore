@@ -22,3 +22,4 @@ data/incoming/cms_public/*.local.md
 kaggle_run/
 data/external/raw/
 data/external/*.jsonl
+*.local.md
