@@ -1035,4 +1035,127 @@ sleep-problem openings entirely, so that the agents don't write near-copies.
 2026-11-27. They write to `data/extra/pending/`, which `build_dataset.py` does not read, so partial
 or unreviewed files cannot leak into a build. After review, accepted files move to `data/extra/`.
 
-Results: pending (to be added when the agents finish and the review is done).
+**Results.** All four agents finished. Wall-clock time 11.5–17.8 min; 103k–147k subagent tokens each.
+
+| File | Delivered | After review | Length mix (1 / 2–3 / 4+) | Devanagari user turns | Review changes |
+|---|---|---|---|---|---|
+| `agent_09_emotional_depth.jsonl` | 252 | 252 | 75 / 165 / 12 | 0 / 533 | 6 rule fixes: `nabokha`→`naboka` (3), `basxau`→`baschhau` (1), `Maf`→`Maaf` (2) |
+| `agent_10_advice.jsonl` | 249 | 249 | 104 / 99 / 46 | 0 / 534 | none |
+| `agent_11_devanagari_a.jsonl` | 257 | 257 | 100 / 107 / 50 | 498 / 524 | 28 rule fixes: "Ma … AI assistant ho"→"hu", `Maf`→`Maaf`, `herchah`→`herchaha` |
+| `agent_12_devanagari_b.jsonl` | 250 | **248** | 105 / 94 / 49 | 490 / 502 | 2 conversations removed (duplicate openings of `agent_11`:113 and `agent_07`:34) |
+| **Total** | **1,008** | **1,006** | | | |
+
+Notes on the length mix and the review:
+- Batch 1 files aimed for about 20% 4+-exchange conversations. `agent_09` has only 12 (4.8%), but 165
+  conversations of 2–3 exchanges, so it is still mostly multi-turn.
+- The agent behind `agent_11` reports removing every standalone "ta" from assistant turns, including
+  the emphasis particle, which is not only the banned pronoun. This is acceptable because the particle
+  is optional.
+
+**Human review (by the orchestrating agent).**
+- Read in full: all 15 self-harm and abuse conversations in `agent_09` (keyword filter, 20 matches)
+  and all 14 safety-related conversations in `agent_11`.
+- Random samples: 14 (`agent_10`), 14 + 4 script requests (`agent_11`), 18 (`agent_12`, across
+  support, health and tricky inputs).
+- Findings:
+  - The safety behaviour is consistent: the bot asks directly about safety and intent, applies means
+    restriction (#86), points to a trusted person and then emergency services or a hospital, stays
+    present, and never gives methods or numbers.
+  - The Devanagari replies answer the meaning, which is the v5 failure this batch targets.
+  - The support replies never claim system access.
+  - The advice replies decline to guess fees, rates or requirements.
+
+**Checker and fixer changes.**
+- `check_agents.py` now flags SMS spellings in assistant turns (`…xa/xu/xau…`, `hjr`, `mlai`,
+  `tmi`, `ksto`).
+- `fix_agents.py` gained 4 spelling rules: `nabokha`, `basxau`, `Maf`, `herchah`. They were also
+  applied to the already released `agent_03` (1 fix) and `agent_07` (1 fix).
+
+**Moved into training.** The files were moved to `data/extra/` and `data/extra/pending/` was
+removed.
+
+New build (`MANIFEST.json`):
+- **4,989 train / 237 val** conversations; 21,225 train messages; 4,089 train conversations (82.0%)
+  have the system prompt.
+- Train by source: agent-written batch 1 1,938, batch 2 966, `generated` 1,149, HF 700, seed 236.
+- Share: agent-written 58.2% (was 48%), templated 23.0%, HF 14.0%, seed 4.7%.
+- `data/reproduce.sh` → `outputs match recorded MANIFEST.json: True`.
+
+**Briefs.** The four agent briefs are in `data/gen/briefs/`, with absolute paths written as
+`<repo>/`.
+
+## 2026-11-27: Version control and public release
+
+- Git repository created and published: **https://github.com/iigal/slm-romanized-nepali** (public).
+  The first commit has all code, data inputs, built `train.jsonl`/`val.jsonl`, `MANIFEST.json`,
+  eval and bench reports, and the training and serving logs.
+- **Not committed:**
+  - `checkpoints/` (2.1 GB; to be published separately);
+  - `.venv*`;
+  - `data/hf/` (fetched at the pinned revision by `data/fetch_hf.sh`);
+  - `data/extra/pending/` (unreviewed staging area);
+  - `data/gen/briefs/`, held back until the batch-2 agents finish, then committed with
+    repo-relative paths.
+- Before publishing, the repository was scanned for secrets (tokens, API keys, credentials,
+  private keys, personal emails); none were found. The only API key in the code is the `change-me`
+  placeholder. Absolute local paths in the verbatim prompts were rewritten as `<repo>/`.
+
+## 2026-11-27: Literature review (related work and method check)
+
+**Motivation.** Before committing to the plan, check whether the literature has better methods.
+
+**Process.** One `general-purpose` subagent (Claude Opus 5.5) ran web search and read the sources,
+about 8.5 minutes. Output: `docs/related_work.md`, with a ranked recommendations table, one section
+per question and a bibliography of 89 sources. The agent reports opening every source. The four
+2026 arXiv preprints the recommendations rely on most were independently checked through the arXiv
+API: 2611.12628, 2603.19335, 2608.30092 and 2604.14171 all exist and their titles match.
+The other 85 citations still need checking before submission.
+
+**Verdict on the plan.** "SFT → DPO on own failures, no PPO/GRPO" is supported.
+
+**Recommendations, ranked by the review.** The user has not adopted these yet; they are proposals.
+1. **Eval size and method.**
+   - With 13 binary cases, the 95% CI at about 50% pass rate is about ±27 points; at 50 cases it is
+     still about ±14 points.
+   - Target 150–250 prompts with pairwise judging against the previous best model: a strong LLM
+     judge, two judges, swapped answer order.
+   - Check the judges against a native speaker on about 100 items.
+   - Report paired tests, and check contamination with n-gram and embedding similarity.
+2. **DPO pair construction.** Chosen = a strong-LLM rewrite of the v6 failure, rejected = v6's own
+   output. Add an SFT term on the chosen reply (Pang et al. 2024) or use DPOP, because near-identical
+   pairs can lower the chosen reply's likelihood. Run 1–2 small rounds. The choice of loss function
+   (DPO, ORPO, SimPO, KTO) matters little at this scale (arXiv:2603.19335).
+3. **Base-model A/B test.** Gemma-3-270M-it against SmolLM2-360M. Tokens per word, measured on
+   `data/train.jsonl`:
+
+   | Model | Romanized | Devanagari |
+   |---|---|---|
+   | SmolLM2-360M | 2.43 | 7.93 |
+   | Gemma-3-270M | 2.03 | 2.06 |
+   | Qwen2.5-0.5B | 2.28 | 6.56 |
+
+   Run it as an A/B test, not a switch: arXiv:2611.12628 found that tokenizer efficiency did not
+   predict output quality for Romanized Nepali.
+4. **Deflect what the model can't learn.** Train honest "malai thaha chhaina" replies for facts the
+   model doesn't know, and route arithmetic to a calculator in the server. Build emotional-support
+   replies from a few named strategies (ESConv).
+5. **Curate the SFT mix.** Remove near-duplicates by embedding, filter with an LLM judge, and add
+   persona and situation variety. Cut the templated data further: the review reports v5's batch loss
+   on it at about 0.01, i.e. memorised. *Not yet checked by us.*
+6. **Full fine-tuning, and eval on the int8 model.** Keep full fine-tuning rather than LoRA, and run
+   the eval on the int8 CPU model, because quantisation hurts non-Latin scripts most.
+7. **Continued pretraining** on Romanized Nepali only if the above plateaus.
+8. **No online RL.**
+
+**Closest prior work.**
+- Pant et al. 2026 (arXiv:2611.12628) and Rimal & Rimal 2026 (arXiv:2604.14171): 2–8B models, QLoRA,
+  formally transliterated instructions.
+- NepaliXlit (CHiPSAL 2026).
+- RomanSetu (ACL 2024).
+- Arkios (arXiv:2608.30092).
+
+Our distinct contribution: a sub-1B model for chat-style, multi-turn Romanized Nepali, served on CPU.
+
+**Caveats noted by the review.**
+- `Saugatkafley/alpaca-nepali-sft` has no licence; do not use it for the commercial SaaS.
+- For arXiv:2604.14171 only the abstract was read.

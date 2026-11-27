@@ -6,7 +6,10 @@ ROOT = Path(__file__).resolve().parents[2]
 CLAUSE = re.compile(r"[^.!?,;]+")
 AI_HO = re.compile(r"\b(AI(?: assistant| chatbot| bot| model)?|chatbot|assistant|computer program) ho\b")
 FIRST = re.compile(r"(?i)^\s*(ma|ma ta)\b")
-SPELL = [(re.compile(r"\bminet\b"), "minute"), (re.compile(r"\b([Mm])anta tato\b"), r"\1antato")]
+SPELL = [(re.compile(r"\bminet\b"), "minute"), (re.compile(r"\b([Mm])anta tato\b"), r"\1antato"),
+         # batch 2 (2026-11-27): misspelt negative imperative, SMS spelling in an assistant turn
+         (re.compile(r"\b([Nn])abokha\b"), r"\1aboka"), (re.compile(r"\b([Bb])asxau\b"), r"\1aschhau"),
+         (re.compile(r"\b([Mm])af\b"), r"\1aaf"), (re.compile(r"\bherchah\b"), "herchaha")]
 def fix(text):
     out, n = [], 0
     for pat, rep in SPELL:

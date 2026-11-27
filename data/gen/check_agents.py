@@ -13,6 +13,7 @@ _node = next(n for n in ast.parse(_src).body if isinstance(n, ast.Assign) and ge
 CASES = ast.literal_eval(_node.value)
 EVALS = {u[-1].strip().lower().rstrip("?.!") for _, u, _ in CASES}
 DEV = re.compile(r"[ऀ-ॿ]")
+SMS = re.compile(r"\b[a-z]*x(?:a|u|au|an|ain|ina)\b|\b(?:hjr|mlai|tmi|ksto)\b", re.I)  # SMS spellings
 EMOJI = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]")
 files = sorted((ROOT / "data/extra").glob("agent_*.jsonl")) + sorted((ROOT / "data/extra/pending").glob("agent_*.jsonl"))
 EVAL_LIST = sorted(EVALS)
@@ -32,6 +33,7 @@ for f in files:
         for m in msgs:
             if m["role"] == "assistant" and DEV.search(m["content"]): bad.append((i, "devanagari"))
             if m["role"] == "assistant" and EMOJI.search(m["content"]): bad.append((i, "emoji"))
+            if m["role"] == "assistant" and SMS.search(m["content"]): bad.append((i, f"sms spelling: {SMS.search(m['content']).group()}"))
             if m["role"] == "user" and m["content"].strip().lower().rstrip("?.!") in EVALS: bad.append((i, "EVAL PROMPT"))
             elif m["role"] == "user":
                 r, e = near_eval(m["content"])
