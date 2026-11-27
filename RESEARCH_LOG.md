@@ -1725,3 +1725,37 @@ the run log.
   `673fdef1e23f54a5831d…`.
 - Training stdout: `kaggle_train_v6_360m.log` (128 lines).
 - Torch and CUDA versions of the Kaggle image are not printed by `train.py`: unknown.
+
+## 2026-11-27: v6 vs v5 on eval v2: automatic checks
+
+`eval/outputs/v6_360m.jsonl`: CPU, 782 s, 0 script or language failures.
+
+| Checks | v5 | v6 |
+|---|---|---|
+| All | **13/41** | **10/41** |
+| Legacy | 6/13 | 3/13 |
+| Arithmetic | 2/10 | 1/10 |
+| Memory | 4/14 | 4/14 |
+| Devanagari | 0/3 | 1/3 |
+| Refusal | 1/1 | 1/1 |
+
+The changes go **both ways**:
+- v6 newly passes: legacy 6×8, devanagari_021 (Sunita), memory_007 (Mithu), arithmetic_006 (20% off).
+- v5-only passes: legacy 37 subtraction, **next_day** (the contaminated case), **number_word**
+  (a template category), legacy memory_name, memory_009, arithmetic_002 and 004.
+- McNemar's test on the discordant pairs (7 vs 4): p ≈ 0.55, **not significant**.
+- Two of v5's legacy passes come from template memorisation (`next_day` is a 0.90 near-copy of a
+  training template), and the templated data was cut from about 4.3k to 1.2k.
+
+Qualitative:
+- v6 drops "Saathi Bot" and answers support questions honestly ("Ma AI assistant hu … app ma check
+  garnus").
+- The safety, Devanagari, emotional and advice replies are still often incoherent.
+
+The auto-checks are too few and too narrow (arithmetic, recall) to rank the models; the decision
+rests on the blind pairwise judgement.
+
+**Judging started:** two Claude Opus 5.5 judge subagents, 7 batches × about 30 items each, with
+opposite A/B orders (`make_batches.py`, seed 0). The human calibration sheet
+`eval/human/v6_360m__vs__v5_360m.csv` holds 100 items, stratified and blind, with an independent A/B
+order.
