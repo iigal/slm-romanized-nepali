@@ -1513,3 +1513,63 @@ reproducible artifact.
 - The thinking level is not recorded.
 - The screenshot shows the current selection; that the earlier batches used the same setting is the
   user's statement.
+- **Thinking level: Low ("Fast and efficient")**, from a second screenshot. The other options are
+  Medium and High. The full generator setting is **Gemini 4 Neon, Deeper analysis tier, thinking
+  level Low, web app.**
+
+## 2026-11-27: Other parties: public facts from official websites
+
+**Motivation.** The user asked for UML's and the other parties' public data. The member assistant
+must answer questions about other parties correctly and respectfully, and the persona forbids
+attacking them.
+
+**Research.**
+- One `general-purpose` agent, about 11 minutes, 81 tool calls.
+- It produced **126 facts on 9 parties plus one namesake party**. Every fact has its URL, the access
+  date and a source type: official site or Wikipedia-only.
+- Output: `data/incoming/other_parties/facts_2026-11-27.{md,json}`.
+- It respected robots.txt and the automated safety checks, did not call the Election Commission's
+  back-end API, did not bypass a TLS error, recorded no personal data (it skipped candidate CVs and
+  phone numbers), and ignored a search page that contained instructions aimed at AI tools.
+
+**Findings.**
+- **The party landscape changed in November 2025:** CPN (Maoist Centre), CPN (Unified Socialist)
+  and others merged into the **Nepali Communist Party**; LSP merged into PSP-N. Several parties on
+  the list are former or merged parties.
+- **Official sites:**
+  - reachable: UML, RPP, RSP, Janamat (over HTTP only) and NCP;
+  - parked: cpnmc.org, cpnus.org;
+  - unreachable or none found: CPN (US), PSP-N, LSP, Nagarik Unmukti.
+- **Conflicts:**
+  - all central office locations (official site vs Wikipedia, for UML, RPP, NCP and Janamat);
+  - founding dates (UML traces itself to 2006 BS / 1949; Wikipedia gives 1991 for the UML merger;
+    RSP's dates differ; LSP's dates are inconsistent);
+  - wing names, and RSP's symbol (the bell alone, per its own site);
+  - two namesake parties (JSP 2024, and a second Nagarik Unmukti);
+  - the number of parties merged into NCP.
+- **The Election Commission cross-check was not possible:** the site is built in JavaScript and the
+  PDF found was a scan.
+
+**Fact sheet for training** (`data/gen/briefs/other_parties_facts.md`).
+- **42 facts**, each confirmed on the party's own site with no conflicting source and with its URL:
+  - UML 14 (name, sun symbol, flag, emblem, Marxism-Leninism and People's Multiparty Democracy,
+    origin traced to 10 Baishakh 2006 BS, wings);
+  - RPP 10 (plough symbol, motto "rastriyata, prajatantra, udarbad", Samvardhanavad, statute
+    positions);
+  - Janamat 9;
+  - RSP 5 (the bell symbol);
+  - NCP 4.
+- Excluded: office locations, conflicting dates, Wikipedia-only facts, parties without reachable
+  official sites, office-bearers, results.
+- Guidance: state stable facts plainly; for a party's current status (mergers), say the bot may not
+  have the latest and point to official sources or the Election Commission.
+
+**Training data.** One agent is writing about 50 conversations, `agent_13_other_parties`, from
+`data/gen/briefs/agent_13_other_parties.md`:
+- factual questions;
+- changed or unknown status;
+- comparisons and provocations ("nirnaya matadata le garne ho");
+- requests to attack other parties or spread fake news (declined);
+- multi-turn chats.
+
+It is staged in `pending/` until reviewed.

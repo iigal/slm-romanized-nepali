@@ -1,0 +1,1083 @@
+{
+  "title": "Public facts on Nepal's other major political parties",
+  "accessed": "2026-11-27",
+  "scope": "Only stable facts: names, abbreviation, founding, founders as stated, ideology (paraphrased), election symbol, flag, sister organisations, central office. No office-bearers, results, manifesto promises or personal data.",
+  "source_types": [
+    "official site",
+    "Election Commission",
+    "Wikipedia only (unconfirmed)"
+  ],
+  "global_notes": [
+    "Election Commission (election.gov.np) cross-check could not be completed. The site is a JavaScript single-page app and robots.txt allows all, but the registered-party list was not retrievable as a public static page (WebFetch also failed TLS chain verification). The one EC press-release PDF found (2082-08-20) is an image scan with unreadable OCR. The admin API was not used. No fact in this file is marked 'Election Commission'.",
+    "Major 2025 restructuring per Wikipedia: CPN (Maoist Centre) and CPN (Unified Socialist) dissolved into the Nepali Communist Party (NCP) on 4-5 November 2025, and Nagarik Unmukti Party is also listed as a later joiner. LSP-N merged into PSP-N. The chatbot should present these as former or merged parties.",
+    "A search result page contained text addressed to AI systems; it was ignored.",
+    "AD/BS conversions are given only where the source states them, unless marked as ours."
+  ],
+  "parties": [
+    {
+      "party": "CPN (UML)",
+      "official_site": {
+        "url": "https://www.cpnuml.org/",
+        "status": "reachable",
+        "note": "www.cpnuml.org returns 200; bare cpnuml.org timed out (Cloudflare 522). robots.txt allows all. Statute PDF is linked from the /documents/bidhan page via a time-limited signed URL, so the stable page URL is cited."
+      },
+      "facts": [
+        {
+          "fact": "Official name (Nepali)",
+          "value": "नेपाल कम्युनिष्ट पार्टी (एकीकृत मार्क्सवादी–लेनिनवादी); short form नेकपा (एमाले)",
+          "source_url": "https://www.cpnuml.org/documents/bidhan",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute, Article 1 (statute PDF linked from this page)"
+        },
+        {
+          "fact": "Official name (English)",
+          "value": "Communist Party of Nepal (Unified Marxist-Leninist)",
+          "source_url": "https://www.cpnuml.org/documents/bidhan",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute, Article 1"
+        },
+        {
+          "fact": "Abbreviation",
+          "value": "CPN (UML); Nepali नेकपा (एमाले)",
+          "source_url": "https://www.cpnuml.org/documents/bidhan",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Origin date stated by party",
+          "value": "The party traces its origin to the founding of the Communist Party of Nepal on 10 Baishakh 2006 BS (22 April 1949 AD)",
+          "source_url": "https://www.cpnuml.org/documents/bidhan",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute preamble"
+        },
+        {
+          "fact": "Founding of CPN (UML) as a party",
+          "value": "6 January 1991, by merger of CPN (Marxist) and CPN (Marxist–Leninist); a second iteration is dated 8 March 2021",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Marxist%E2%80%93Leninist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Statute",
+          "value": "Party statute of 2049 BS (adopted at the 5th convention, Magh 2049, Kathmandu), amended several times, most recently at the 11th national convention in 2082 BS",
+          "source_url": "https://www.cpnuml.org/documents/bidhan",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Guiding principle / ideology",
+          "value": "Marxism-Leninism together with 'People's Multiparty Democracy' (जनताको बहुदलीय जनवाद), described as developed under Madan Bhandari's leadership; its stated maximum programme is socialism, with the immediate aim of a socialism with Nepali characteristics",
+          "source_url": "https://www.cpnuml.org/documents/bidhan",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Paraphrase of statute preamble"
+        },
+        {
+          "fact": "Party slogan / motto",
+          "value": "Statute title page carries 'Workers of the world, unite' (विश्वका श्रमिकहरू एक होऔँ)",
+          "source_url": "https://www.cpnuml.org/documents/bidhan",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Election symbol",
+          "value": "Sun (सूर्य)",
+          "source_url": "https://www.cpnuml.org/documents/bidhan",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute Schedule 3"
+        },
+        {
+          "fact": "Party flag",
+          "value": "Red flag, 3:2 ratio, with a golden hammer and sickle in the upper left corner",
+          "source_url": "https://www.cpnuml.org/documents/bidhan",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute Schedule 1"
+        },
+        {
+          "fact": "Party emblem",
+          "value": "Golden hammer and sickle inside a sun with red rays on a red background",
+          "source_url": "https://www.cpnuml.org/documents/bidhan",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute Schedule 2"
+        },
+        {
+          "fact": "Student wing",
+          "value": "अनेरास्ववियु / ANNFSU (All Nepal National Free Students Union)",
+          "source_url": "https://www.cpnuml.org/committee/mass-organizations",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Youth wing",
+          "value": "राष्ट्रिय युवा संघ, नेपाल / National Youth Federation Nepal",
+          "source_url": "https://www.cpnuml.org/committee/mass-organizations",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Women's wing",
+          "value": "अखिल नेपाल महिला संघ / All Nepal Woman Association",
+          "source_url": "https://www.cpnuml.org/committee/mass-organizations",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Other listed mass organisations (selection)",
+          "value": "GEFONT (नेपाल ट्रेड युनियन महासंघ); All Nepal Peasants' Federation (ANPFA); National People's Cultural Federation; Progressive Engineers' Association Nepal; Nepal Intellectual Council; Press Chautari Nepal; Nepal Confederation of Sports (NECOS); National Volunteer Force; Overseas Nepali Forum (प्रवासी नेपाली मञ्च)",
+          "source_url": "https://www.cpnuml.org/committee/mass-organizations",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "The page lists about 25 organisations; this is a subset"
+        },
+        {
+          "fact": "Central office",
+          "value": "Chyasal (च्यासल), Lalitpur, Nepal",
+          "source_url": "https://www.cpnuml.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Site footer"
+        },
+        {
+          "fact": "Central office (Wikipedia)",
+          "value": "Thapathali, Kathmandu",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Marxist%E2%80%93Leninist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Student / youth / women's wings (Wikipedia)",
+          "value": "ANNFSU / Youth Federation Nepal / All Nepal Women's Association (Socialist)",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Marxist%E2%80%93Leninist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        }
+      ],
+      "conflicts": [
+        "Central office: official site footer says Chyasal, Lalitpur; Wikipedia says Thapathali, Kathmandu.",
+        "Founding date: the official statute traces the party to the 1949 founding of the Communist Party of Nepal. Wikipedia gives 6 January 1991 for the CPN (UML) merger. These answer different questions: lineage versus formation of the current party.",
+        "Wing names: the official list has 'National Youth Federation Nepal' and 'All Nepal Woman Association'; Wikipedia has 'Youth Federation Nepal' and 'All Nepal Women's Association (Socialist)'."
+      ],
+      "notes": [
+        "Election Commission cross-check not done (see global notes)."
+      ]
+    },
+    {
+      "party": "CPN (Maoist Centre)",
+      "official_site": {
+        "url": "https://cpnmc.org/",
+        "status": "not reachable as party site (domain parked / for sale)",
+        "note": "cpnmc.org redirects to a GoDaddy for-sale page. Per Wikipedia the party dissolved into the Nepali Communist Party (NCP) on 4 November 2025. The successor's site https://nepalicommunist.org/ is reachable; it still carries some Maoist Centre branding (a press-release signature and a 'cpnmaoistcentre' Facebook link). nepalicommunistparty.org failed TLS verification and was not used."
+      },
+      "facts": [
+        {
+          "fact": "Official name (Nepali)",
+          "value": "नेपाल कम्युनिस्ट पार्टी (माओवादी केन्द्र)",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Maoist_Centre)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Abbreviation",
+          "value": "CPN (Maoist Centre) / CPN (MC)",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Maoist_Centre)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding",
+          "value": "1994 as CPN (Unity Centre), renamed CPN (Maoist) in 1996; second iteration dated 8 March 2021",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Maoist_Centre)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founders",
+          "value": "Pushpa Kamal Dahal and Baburam Bhattarai",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Maoist_Centre)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Ideology",
+          "value": "Marxism–Leninism–Maoism–Prachanda Path; left-wing nationalism",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Maoist_Centre)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Election symbol",
+          "value": "Hammer and sickle",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Maoist_Centre)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Headquarters",
+          "value": "Perisdanda, Koteshwor, Kathmandu",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Maoist_Centre)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Dissolution / successor",
+          "value": "Dissolved 4 November 2025; majority merged into the Nepali Communist Party (NCP), minority listed as PraLoPa",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Maoist_Centre)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Successor party name",
+          "value": "नेपाली कम्युनिष्ट पार्टी / Nepali Communist Party",
+          "source_url": "https://nepalicommunist.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Successor: lineage stated",
+          "value": "Traces its lineage to the Nepal Communist Party founded 10 Baishakh 2006 BS (22 April 1949 AD); describes itself as formed by unification of about one and a half dozen communist and socialist parties and factions (no date given)",
+          "source_url": "https://nepalicommunist.org/about-us/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Successor: guiding principle",
+          "value": "Marxism-Leninism as guiding principle, democratic centralism as organisational basis, with the goal of building socialism",
+          "source_url": "https://nepalicommunist.org/about-us/",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Paraphrase"
+        },
+        {
+          "fact": "Successor: motto",
+          "value": "'Workers of the world, unite!' (संसारका मजदुर - एक होऔं !)",
+          "source_url": "https://nepalicommunist.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Successor: central office",
+          "value": "Perisdanda (पेरिसडाँडा), Koteshwor, Kathmandu",
+          "source_url": "https://nepalicommunist.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Successor: founding date",
+          "value": "5 November 2025 (unity conference at Bhrikutimandap)",
+          "source_url": "https://en.wikipedia.org/wiki/Nepali_Communist_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Successor: election symbol",
+          "value": "Star",
+          "source_url": "https://en.wikipedia.org/wiki/Nepali_Communist_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Successor: headquarters (Wikipedia)",
+          "value": "Tinkune, Kathmandu",
+          "source_url": "https://en.wikipedia.org/wiki/Nepali_Communist_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Successor: sister organisations",
+          "value": "The official site has a 'mass organisations' page (जनवर्गीय संगठनहरु) that names no organisations",
+          "source_url": "https://nepalicommunist.org/pages/jana-sangathan/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        }
+      ],
+      "conflicts": [
+        "Dissolution vs successor founding date: Maoist Centre dissolved 4 Nov 2025 (Wikipedia, Maoist Centre page); NCP founded 5 Nov 2025 (Wikipedia, NCP page). The NCP page also mentions a planned 'Nov 6 merger meet'.",
+        "NCP headquarters: the official site says Perisdanda, Koteshwor; Wikipedia's NCP page says Tinkune, Kathmandu (adjacent localities, worded differently).",
+        "Number of parties merged into NCP: Wikipedia gives 8, 9 or 10 in different places; the official site says 'about one and a half dozen' parties and factions."
+      ],
+      "notes": [
+        "The bot should treat 'Maoist Centre' as a predecessor of the Nepali Communist Party (NCP). Do not confuse NCP (2025) with the earlier Nepal Communist Party (2018–2021 UML–Maoist merger)."
+      ]
+    },
+    {
+      "party": "Rastriya Swatantra Party",
+      "official_site": {
+        "url": "https://rspnepal.org/",
+        "status": "reachable",
+        "note": "A Next.js site; facts were read from the page data embedded in the homepage. robots.txt returns 404 (no restrictions). The homepage also embeds candidate CVs and personal data, which were deliberately not recorded."
+      },
+      "facts": [
+        {
+          "fact": "Official name (English)",
+          "value": "Rastriya Swatantra Party",
+          "source_url": "https://rspnepal.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Official name (Nepali)",
+          "value": "राष्ट्रिय स्वतन्त्र पार्टी",
+          "source_url": "https://rspnepal.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Abbreviation",
+          "value": "RSP; Nepali रास्वपा",
+          "source_url": "https://rspnepal.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding (formal announcement)",
+          "value": "Formally announced in Kathmandu on 7 Ashadh 2079 BS by broadcaster Rabi Lamichhane, with a 21-member central committee",
+          "source_url": "https://rspnepal.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Site timeline"
+        },
+        {
+          "fact": "Founder",
+          "value": "Rabi Lamichhane (the site calls him founding chair, संस्थापक सभापति)",
+          "source_url": "https://rspnepal.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding date (Wikipedia)",
+          "value": "1 July 2022",
+          "source_url": "https://en.wikipedia.org/wiki/Rastriya_Swatantra_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Stated character / ideology",
+          "value": "Describes itself as a pluralist democratic party committed to equitable progress for all Nepalis within a liberal economy with social justice",
+          "source_url": "https://rspnepal.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Paraphrase of welcome text"
+        },
+        {
+          "fact": "Ideology (Wikipedia)",
+          "value": "Liberalism, progressivism; centre",
+          "source_url": "https://en.wikipedia.org/wiki/Rastriya_Swatantra_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Election symbol",
+          "value": "Bell (घण्टी). Site timeline, 17 Falgun 2079 BS: the circle was removed and the bell alone kept as the symbol",
+          "source_url": "https://rspnepal.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Central office",
+          "value": "Moved from Basundhara to Banasthali, Kathmandu in Ashadh 2080 BS",
+          "source_url": "https://rspnepal.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Site timeline"
+        },
+        {
+          "fact": "Headquarters (Wikipedia)",
+          "value": "Chamati, Banasthali-16, Kathmandu",
+          "source_url": "https://en.wikipedia.org/wiki/Rastriya_Swatantra_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Sister organisations",
+          "value": "None listed on the official homepage. Wikipedia names only a lawyers' wing, Swatantra Kanun Byawasayee Manch",
+          "source_url": "https://en.wikipedia.org/wiki/Rastriya_Swatantra_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        }
+      ],
+      "conflicts": [
+        "Founding date: official 7 Ashadh 2079 BS (about 21 June 2022; conversion is ours, not stated on the site) vs Wikipedia 1 July 2022.",
+        "Symbol: official says bell only since Falgun 2079 BS; Wikipedia body text still describes 'a bell inside a circle' (the earlier form)."
+      ],
+      "notes": []
+    },
+    {
+      "party": "Rastriya Prajatantra Party",
+      "official_site": {
+        "url": "https://rpp.org.np/",
+        "status": "reachable",
+        "note": "robots.txt allows all. The statute PDF is embedded in the flipbook at https://rpp.org.np/page/constitution. Its text uses legacy Preeti font encoding and was read by decoding it."
+      },
+      "facts": [
+        {
+          "fact": "Official name (Nepali)",
+          "value": "राष्ट्रिय प्रजातन्त्र पार्टी; short form राप्रपा",
+          "source_url": "https://rpp.org.np/uploads/0000/6/2025/07/09/vathhana.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute Art. 1"
+        },
+        {
+          "fact": "Official name (English)",
+          "value": "Rastriya Prajatantra Party",
+          "source_url": "https://rpp.org.np/uploads/0000/6/2025/07/09/vathhana.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Abbreviation",
+          "value": "RPP / राप्रपा",
+          "source_url": "https://rpp.org.np/uploads/0000/6/2025/07/09/vathhana.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Statute",
+          "value": "Statute of 2048 BS, as amended by the Unity Convention of 2078 BS",
+          "source_url": "https://rpp.org.np/uploads/0000/6/2025/07/09/vathhana.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding date",
+          "value": "29 May 1990",
+          "source_url": "https://en.wikipedia.org/wiki/Rastriya_Prajatantra_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founders",
+          "value": "Surya Bahadur Thapa and Lokendra Bahadur Chand (former Panchayat-era prime ministers)",
+          "source_url": "https://en.wikipedia.org/wiki/Rastriya_Prajatantra_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Party motto",
+          "value": "राष्ट्रियता, प्रजातन्त्र, उदारवाद (nationalism, democracy, liberalism)",
+          "source_url": "https://rpp.org.np/uploads/0000/6/2025/07/09/vathhana.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute masthead"
+        },
+        {
+          "fact": "Ideological philosophy",
+          "value": "'Samvardhanavad' (सम्वर्धनवाद), described as change with continuity, based on nationalism, democracy and liberalism",
+          "source_url": "https://rpp.org.np/uploads/0000/6/2025/07/09/vathhana.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute Art. 5.2; homepage also names samvardhanavad"
+        },
+        {
+          "fact": "Stated commitments (short paraphrase)",
+          "value": "Statute preamble states faith in democracy together with a Vedic Sanatan Hindu nation and the monarchy (राजसंस्था), plus multiparty democracy, a liberal open economy, and an inclusive, proportional state",
+          "source_url": "https://rpp.org.np/uploads/0000/6/2025/07/09/vathhana.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Ideal figure",
+          "value": "The statute honours King Prithvi Narayan Shah as the party's ideal figure (आदर्श पुरुष), calling him the nation-builder",
+          "source_url": "https://rpp.org.np/uploads/0000/6/2025/07/09/vathhana.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute Art. 5.3"
+        },
+        {
+          "fact": "Election symbol",
+          "value": "Plough (हलो)",
+          "source_url": "https://rpp.org.np/uploads/0000/6/2025/07/09/vathhana.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute Art. 4(c)"
+        },
+        {
+          "fact": "Party flag",
+          "value": "Horizontal red, yellow and blue stripes, with the party logo bearing a cow (गाई) in the middle",
+          "source_url": "https://rpp.org.np/uploads/0000/6/2025/07/09/vathhana.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute Art. 4(a)"
+        },
+        {
+          "fact": "Central office",
+          "value": "Dhumbarahi (धुमबाराही), Kathmandu",
+          "source_url": "https://rpp.org.np/",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Site footer; statute says only 'in Kathmandu valley'"
+        },
+        {
+          "fact": "Headquarters (Wikipedia)",
+          "value": "Charumati Bihar, Chabahil, Kathmandu",
+          "source_url": "https://en.wikipedia.org/wiki/Rastriya_Prajatantra_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Ideology (Wikipedia)",
+          "value": "Hindu nationalism, constitutional monarchism, economic liberalism; right-wing",
+          "source_url": "https://en.wikipedia.org/wiki/Rastriya_Prajatantra_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Student / youth / women's wings",
+          "value": "National Democratic Student Organization / National Democratic Youth Front / National Democratic Women's Union",
+          "source_url": "https://en.wikipedia.org/wiki/Rastriya_Prajatantra_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27",
+          "note": "The official statute defines 'affiliated organisations' only generically; the site lists only internal departments"
+        }
+      ],
+      "conflicts": [
+        "Central office: official site Dhumbarahi, Kathmandu vs Wikipedia Charumati Bihar, Chabahil."
+      ],
+      "notes": []
+    },
+    {
+      "party": "Janata Samajbadi Party, Nepal (People's Socialist Party, Nepal - PSP-N, Upendra Yadav-led)",
+      "official_site": {
+        "url": null,
+        "status": "not found",
+        "note": "No official site was found. jspnepal.org.np does not resolve. peoplesocialist.org is reachable but belongs to the separate 2024 'Janata Samajbadi Party' (Ashok Rai-led), even though older Wikipedia references cite it for PSP-N. The URL en.wikipedia.org/wiki/Janata_Samajbadi_Party,_Nepal now redirects to the 2024 party."
+      },
+      "facts": [
+        {
+          "fact": "Official name (Nepali)",
+          "value": "जनता समाजवादी पार्टी, नेपाल",
+          "source_url": "https://en.wikipedia.org/wiki/People%27s_Socialist_Party,_Nepal_(2020)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "English name",
+          "value": "People's Socialist Party, Nepal (also Janata Samajbadi Party, Nepal)",
+          "source_url": "https://en.wikipedia.org/wiki/People%27s_Socialist_Party,_Nepal_(2020)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Abbreviation",
+          "value": "PSP-N (also JSP-N / जसपा नेपाल)",
+          "source_url": "https://en.wikipedia.org/wiki/People%27s_Socialist_Party,_Nepal_(2020)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding date",
+          "value": "22 April 2020; registered with the Election Commission on 9 July 2020 (per Wikipedia)",
+          "source_url": "https://en.wikipedia.org/wiki/People%27s_Socialist_Party,_Nepal_(2020)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Formed from",
+          "value": "Merger of Rastriya Janata Party Nepal and Samajbadi Party, Nepal",
+          "source_url": "https://en.wikipedia.org/wiki/People%27s_Socialist_Party,_Nepal_(2020)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding leaders",
+          "value": "Upendra Yadav and Baburam Bhattarai (Samajbadi Party); Mahantha Thakur and others (RJPN)",
+          "source_url": "https://en.wikipedia.org/wiki/People%27s_Socialist_Party,_Nepal_(2020)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Later merger",
+          "value": "Loktantrik Samajwadi Party, Nepal merged in (a reference headline dates this to January 2026)",
+          "source_url": "https://en.wikipedia.org/wiki/People%27s_Socialist_Party,_Nepal_(2020)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Ideology",
+          "value": "Democratic socialism, Madheshi interests, secularism; centre-left to left",
+          "source_url": "https://en.wikipedia.org/wiki/People%27s_Socialist_Party,_Nepal_(2020)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Election symbol",
+          "value": "Umbrella",
+          "source_url": "https://en.wikipedia.org/wiki/People%27s_Socialist_Party,_Nepal_(2020)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Headquarters",
+          "value": "Balkumari, Lalitpur",
+          "source_url": "https://en.wikipedia.org/wiki/People%27s_Socialist_Party,_Nepal_(2020)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Student / youth / women's wings",
+          "value": "Socialist Student Union, Nepal / Socialist Youth Union, Nepal / Socialist Women Union, Nepal",
+          "source_url": "https://en.wikipedia.org/wiki/People%27s_Socialist_Party,_Nepal_(2020)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        }
+      ],
+      "conflicts": [
+        "Name collision: two parties use 'Janata Samajbadi Party'. Wikipedia says Ashok Rai's group split on 5 May 2024. The 2024 party's official statute says it 're-organised' the JSP founded on 22 April 2020, so both lay claim to the 2020 founding.",
+        "LSP merger date: Wikipedia's LSP page gives 11 January 2025, while its own cited article (and a PSP-N page reference) is dated January 2026."
+      ],
+      "notes": [
+        "See the separate entry for the 2024 Janata Samajbadi Party (Ashok Rai), whose official site was reachable."
+      ]
+    },
+    {
+      "party": "Janata Samajbadi Party (2024; Ashok Rai-led) - namesake, recorded to avoid confusion",
+      "official_site": {
+        "url": "https://peoplesocialist.org/",
+        "status": "reachable",
+        "note": "robots.txt returned nothing restrictive. Contact names, phones and emails on the site were not recorded."
+      },
+      "facts": [
+        {
+          "fact": "Official name (Nepali)",
+          "value": "जनता समाजवादी पार्टी",
+          "source_url": "https://peoplesocialist.org/wp-content/uploads/2024/06/Constitution-n-Regulation-of-Peoples-Socialist.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute Art. 1"
+        },
+        {
+          "fact": "Official name (English)",
+          "value": "People's Socialist Party (short: Peoples Socialist)",
+          "source_url": "https://peoplesocialist.org/wp-content/uploads/2024/06/Constitution-n-Regulation-of-Peoples-Socialist.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Abbreviation",
+          "value": "जसपा / JSP; site title uses PSP",
+          "source_url": "https://peoplesocialist.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding as stated officially",
+          "value": "Statute says the party re-organised the Janata Samajbadi Party founded on 22 April 2020 (10 Baishakh 2077 BS). The statute is dated 2081 BS (2024)",
+          "source_url": "https://peoplesocialist.org/wp-content/uploads/2024/06/Constitution-n-Regulation-of-Peoples-Socialist.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding (Wikipedia)",
+          "value": "5 May 2024, split from PSP-N",
+          "source_url": "https://en.wikipedia.org/wiki/Janata_Samajbadi_Party,_Nepal",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Motto / goals",
+          "value": "Masthead: federalism, good governance, prosperity and socialism (संघीयता, सुशासन, समृद्धि र समाजवाद). The stated aim is 'Federal Socialism' in a federal socialist republic",
+          "source_url": "https://peoplesocialist.org/wp-content/uploads/2024/06/Constitution-n-Regulation-of-Peoples-Socialist.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Paraphrase"
+        },
+        {
+          "fact": "Election symbol",
+          "value": "Grinding stone (जाँतो / चकिया); for the 2082 HoR election shared jointly with Rastriya Mukti Party Nepal and Nagarik Unmukti Party Nepal",
+          "source_url": "https://peoplesocialist.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Central office",
+          "value": "Gwarko, Lalitpur",
+          "source_url": "https://peoplesocialist.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Sister organisations",
+          "value": "None named on the homepage (it lists internal identity-based national committees such as Limbuwan, Kirat, Madhesh+ and Tharuwan+)",
+          "source_url": "https://peoplesocialist.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        }
+      ],
+      "conflicts": [
+        "Founding: official statute claims continuity from 22 April 2020; Wikipedia treats it as a new party founded 5 May 2024."
+      ],
+      "notes": []
+    },
+    {
+      "party": "CPN (Unified Socialist)",
+      "official_site": {
+        "url": "https://www.cpnus.org.np/",
+        "status": "unreachable",
+        "note": "cpnus.org.np returns Cloudflare 523 (origin unreachable) over HTTPS and HTTP. cpnus.org is a parked domain. Per Wikipedia the party dissolved into the Nepali Communist Party on 4 November 2025."
+      },
+      "facts": [
+        {
+          "fact": "Official name (Nepali)",
+          "value": "नेपाल कम्युनिष्ट पार्टी (एकीकृत समाजवादी)",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Socialist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Abbreviation",
+          "value": "CPN (US) / CPN (Unified Socialist)",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Socialist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding date",
+          "value": "18 August 2021; registered 25 August 2021",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Socialist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founders",
+          "value": "Madhav Kumar Nepal, Jhala Nath Khanal, Pradeep Nepal and others (split from CPN (UML))",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Socialist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Ideology",
+          "value": "Marxism–Leninism; People's Multiparty Democracy",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Socialist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Election symbol",
+          "value": "Pen",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Socialist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Headquarters",
+          "value": "Min Bhawan, Aaloknagar, Kathmandu",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Socialist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Student / youth / women's wings",
+          "value": "ANNFSU / Youth Federation Nepal / All Nepal Women's Association (Socialist) (separate factions of these names)",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Socialist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Dissolution / successor",
+          "value": "Dissolved 4 November 2025; majority merged into the Nepali Communist Party, a minority faction to CPN (UML)",
+          "source_url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Socialist)",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        }
+      ],
+      "conflicts": [
+        "Wing names overlap with CPN (UML)'s wings on Wikipedia. The organisations split into factions with the same names, so the bot should not assume which faction is meant."
+      ],
+      "notes": [
+        "For current facts, use the Nepali Communist Party data under the CPN (Maoist Centre) entry."
+      ]
+    },
+    {
+      "party": "Janamat Party",
+      "official_site": {
+        "url": "http://janamatparty.org/",
+        "status": "reachable over HTTP only",
+        "note": "HTTPS presents a self-signed certificate, so the site was read over plain HTTP without bypassing TLS. robots.txt disallows only /wp-admin/. The members area and login were not touched. Contact pages list personal phone numbers, which were not recorded."
+      },
+      "facts": [
+        {
+          "fact": "Official name (Nepali)",
+          "value": "जनमत पार्टी",
+          "source_url": "http://janamatparty.org/files/2026/09/janamat_bidhan-mahadhibeshan-2077_parit_mod20830522r.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute Art. 1"
+        },
+        {
+          "fact": "Official name (English)",
+          "value": "Janamat Party",
+          "source_url": "http://janamatparty.org/files/2026/09/janamat_bidhan-mahadhibeshan-2077_parit_mod20830522r.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Abbreviation",
+          "value": "जपा / JP",
+          "source_url": "http://janamatparty.org/files/2026/09/janamat_bidhan-mahadhibeshan-2077_parit_mod20830522r.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding",
+          "value": "Statute of 2075 BS, taking effect when adopted by the founding national council meeting of 2075 BS. Site footer reads 'Janamat Party, 2019'",
+          "source_url": "http://janamatparty.org/files/2026/09/janamat_bidhan-mahadhibeshan-2077_parit_mod20830522r.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding date (Wikipedia)",
+          "value": "18 March 2019",
+          "source_url": "https://en.wikipedia.org/wiki/Janamat_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founder (Wikipedia)",
+          "value": "C. K. Raut",
+          "source_url": "https://en.wikipedia.org/wiki/Janamat_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Basic political principles",
+          "value": "People's sovereignty, democracy, social justice and socialism (also the site tagline: जन-संप्रभुता . लोकतंत्र . सामाजिक न्याय . समाजवाद). Emphasises direct democracy from local to national level and accountability tools such as right to recall, 'no vote' and right to information",
+          "source_url": "http://janamatparty.org/files/2026/09/janamat_bidhan-mahadhibeshan-2077_parit_mod20830522r.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Paraphrase of statute preamble"
+        },
+        {
+          "fact": "Party flag",
+          "value": "Vertical red, white and green stripes, with a red eight-petalled lotus (अष्टदल) on the white middle stripe",
+          "source_url": "http://janamatparty.org/files/2026/09/janamat_bidhan-mahadhibeshan-2077_parit_mod20830522r.pdf",
+          "source_type": "official site",
+          "accessed": "2026-11-27",
+          "note": "Statute Art. 4(a)"
+        },
+        {
+          "fact": "Election symbol",
+          "value": "Horn (inferred from the symbol image filename on Wikipedia; low confidence)",
+          "source_url": "https://en.wikipedia.org/wiki/Janamat_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27",
+          "note": "The official statute's Art. 4 heading mentions an election symbol but the text does not describe it"
+        },
+        {
+          "fact": "Student wing",
+          "value": "विद्यार्थी जनमत संघ",
+          "source_url": "http://janamatparty.org/structure/wings/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Youth wing",
+          "value": "युवा जनमत संघ",
+          "source_url": "http://janamatparty.org/structure/wings/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Women's wing",
+          "value": "None listed on the fronts page",
+          "source_url": "http://janamatparty.org/structure/wings/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Other fronts / fraternal organisations",
+          "value": "गैरआवासीय मधेशी संघ; स्वास्थ्यकर्मी जनमत संघ; दलित जनमत संघ; मुस्लिम जनमत संघ; OBC जनमत संघ; शिक्षक जनमत संघ; सांस्कृतिक जनमत संघ; आन्दोलनकारी जनमत संघ; पशु चिकित्सक संघ",
+          "source_url": "http://janamatparty.org/structure/wings/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Central office",
+          "value": "Homepage refers to a 'central contact office, Kathmandu' (केन्द्रीय सम्पर्क कार्यालय काठमाडौं); no street address given",
+          "source_url": "http://janamatparty.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Headquarters (Wikipedia)",
+          "value": "Jawalakhel, Lalitpur",
+          "source_url": "https://en.wikipedia.org/wiki/Janamat_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Ideology (Wikipedia)",
+          "value": "Social democracy, regionalism, Madhesi rights",
+          "source_url": "https://en.wikipedia.org/wiki/Janamat_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        }
+      ],
+      "conflicts": [
+        "Office: official site mentions only a Kathmandu central contact office; Wikipedia says Jawalakhel, Lalitpur."
+      ],
+      "notes": []
+    },
+    {
+      "party": "Loktantrik Samajwadi Party, Nepal",
+      "official_site": {
+        "url": null,
+        "status": "not found",
+        "note": "No official website was found by search, and Wikipedia lists none. Per Wikipedia the party merged into PSP-N."
+      },
+      "facts": [
+        {
+          "fact": "Official name (Nepali)",
+          "value": "लोकतान्त्रिक समाजवादी पार्टी, नेपाल",
+          "source_url": "https://en.wikipedia.org/wiki/Loktantrik_Samajwadi_Party,_Nepal",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Abbreviation",
+          "value": "LSP-N (from logo filename)",
+          "source_url": "https://en.wikipedia.org/wiki/Loktantrik_Samajwadi_Party,_Nepal",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding date",
+          "value": "18 August 2021 (split from PSP-N)",
+          "source_url": "https://en.wikipedia.org/wiki/Loktantrik_Samajwadi_Party,_Nepal",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Ideology",
+          "value": "Social democracy; Madheshi regionalism",
+          "source_url": "https://en.wikipedia.org/wiki/Loktantrik_Samajwadi_Party,_Nepal",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Election symbol",
+          "value": "Bicycle",
+          "source_url": "https://en.wikipedia.org/wiki/Loktantrik_Samajwadi_Party,_Nepal",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Headquarters",
+          "value": "Babarmahal, Kathmandu",
+          "source_url": "https://en.wikipedia.org/wiki/Loktantrik_Samajwadi_Party,_Nepal",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Student wing",
+          "value": "Democratic Student Union",
+          "source_url": "https://en.wikipedia.org/wiki/Loktantrik_Samajwadi_Party,_Nepal",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Merger",
+          "value": "Merged into People's Socialist Party, Nepal; infobox says 11 January 2025",
+          "source_url": "https://en.wikipedia.org/wiki/Loktantrik_Samajwadi_Party,_Nepal",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        }
+      ],
+      "conflicts": [
+        "Merger date: 11 January 2025 (Wikipedia infobox) vs January 2026 (date of Wikipedia's own cited Kathmandu Post article, and the PSP-N page reference)."
+      ],
+      "notes": [
+        "Founders are not named in the source; Wikipedia names Mahantha Thakur only as president."
+      ]
+    },
+    {
+      "party": "Nagarik Unmukti Party",
+      "official_site": {
+        "url": "https://nagarikunmuktiparty.org/",
+        "status": "unreachable",
+        "note": "The domain listed on Wikipedia does not resolve (DNS failure)."
+      },
+      "facts": [
+        {
+          "fact": "Official name (Nepali)",
+          "value": "नागरिक उन्मुक्ति पार्टी",
+          "source_url": "https://en.wikipedia.org/wiki/Nagrik_Unmukti_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "English name",
+          "value": "People's Freedom Party",
+          "source_url": "https://en.wikipedia.org/wiki/Nagrik_Unmukti_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Abbreviation",
+          "value": "NUP",
+          "source_url": "https://en.wikipedia.org/wiki/Nagrik_Unmukti_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founding date",
+          "value": "3 January 2022 (split from PSP-N)",
+          "source_url": "https://en.wikipedia.org/wiki/Nagrik_Unmukti_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Founder",
+          "value": "Resham Lal Chaudhary",
+          "source_url": "https://en.wikipedia.org/wiki/Nagrik_Unmukti_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Ideology",
+          "value": "Regionalism, social democracy, Tharu minority interests",
+          "source_url": "https://en.wikipedia.org/wiki/Nagrik_Unmukti_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Election symbol",
+          "value": "Dhakiya (bamboo basket)",
+          "source_url": "https://en.wikipedia.org/wiki/Nagrik_Unmukti_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Headquarters",
+          "value": "Kathmandu",
+          "source_url": "https://en.wikipedia.org/wiki/Nagrik_Unmukti_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Merger",
+          "value": "Infobox says merged into the Nepali Communist Party; NCP's Wikipedia page lists 'Nagrik Unmukti Party' among later joiners before the general election",
+          "source_url": "https://en.wikipedia.org/wiki/Nagrik_Unmukti_Party",
+          "source_type": "Wikipedia only (unconfirmed)",
+          "accessed": "2026-11-27"
+        },
+        {
+          "fact": "Namesake party",
+          "value": "A separate 'नागरिक उन्मुक्ति पार्टी नेपाल' is named on the 2024 JSP's official site as a joint-symbol partner for the 2082 HoR election",
+          "source_url": "https://peoplesocialist.org/",
+          "source_type": "official site",
+          "accessed": "2026-11-27"
+        }
+      ],
+      "conflicts": [
+        "Two similarly named parties exist after a split: one merged into NCP (Wikipedia) and 'Nagarik Unmukti Party, Nepal' allied with the 2024 JSP (official peoplesocialist.org). Which one is meant must be checked before answering."
+      ],
+      "notes": []
+    }
+  ]
+}
