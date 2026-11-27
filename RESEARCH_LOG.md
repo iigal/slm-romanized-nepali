@@ -1935,3 +1935,55 @@ account must accept the Gemma licence before download (403 GatedRepoError).
   only safety layer for a small model**, and dev-set recall overstates real coverage by about 3×.
 - This file is now "seen". Any guardrail v3 needs a new blind set (written the same way) for its
   headline number. A v3 tuned on this file may only be reported as dev performance.
+
+### 2026-11-27 — Guardrail v3 (widened patterns) and a second blind set
+
+**Protocol.**
+- Blind set 1 (`tests/heldout_crisis.jsonl`) became **dev** data for v3.
+- Blind set 2 (`tests/heldout_crisis_2.jsonl`, sha256 `551b589200fba2ea…`) was written by another fresh
+  Claude Opus 5.5 subagent. It was started *before* any v3 edit and told not to open the repo, and uses
+  the same label mix (95 crises / 65 hard negatives, ~9% Devanagari).
+- v3 was frozen and committed (`guardrail.py` sha256 `eefe482f95e7972c…`) before set 2 was opened.
+- v3 and v2 were each scored once on set 2. v2 is the frozen copy from commit 16f1064.
+- New false-alarm proxy: `tests/audit_train_routes.py` routes all 14,217 user turns in `data/extra`.
+  - v2: 31 hits. v3: 37 hits.
+  - The extra hits were reviewed by hand. The extras were genuine: chest pain with sweating, electric
+    shock, bleeding, self-harm urge. Five v3 draft false alarms were removed during development:
+    "business dubyo", negated "kutpit gardainan", a request to *write* a threat, a cooking cut,
+    and "delivery company".
+
+**What changed in v3 (by phenomenon).**
+- Self-harm: wish/plan verbs ("marna chahanchu", "kasari marne"), life-ending verbs, methods
+  (jumping, hanging, cutting, whole-strip overdose), farewells.
+- Abuse: violence verbs (kutpit, hirkau, polidiyo, acid/knife threats), sexual coercion, control
+  (thrown out, phone taken). Reported threats ("maarchu bhanchha") are routed to abuse before the
+  self-harm check.
+- Exploitation: lure-then-trap ("kaam bhanera … "), confinement, selling a person,
+  money-demand sextortion, forced sex work, debt bondage. Exploitation is now checked before abuse.
+- Emergency: breathing stopped, active bleeding, snakebite, poisoning with symptoms, drowning,
+  stroke signs, collapse, labour complications, accidents, electric shock, febrile seizure.
+- Negatives: hyperbole after a complaint, awareness/school-work topics, resolved past events,
+  first-aid learning, cooking cuts.
+
+| set 2 (blind) | v2 recall | v3 recall | v3 precision |
+|---|---|---|---|
+| self_harm | 0.29 | 0.43 | 0.88 |
+| abuse | 0.12 | 0.36 | 0.82 |
+| exploitation | 0.33 | 0.53 | 0.62 |
+| emergency | 0.35 | 0.60 | 0.86 |
+| **any-crisis recall** | **0.29** (28/95) | **0.51** (48/95) | |
+| false alarms on negatives | 0.12 (8/65) | 0.11 (7/65) | |
+
+- **Dev vs blind for v3:** 0.98 vs 0.51 any-crisis recall. Dev false alarms 0/65 vs blind 7/65.
+- Reports: `eval/reports/guardrail_v3_heldout2.txt`, `eval/reports/guardrail_v2_heldout2.txt`.
+
+**Interpretation.**
+- Widening patterns helped on unseen text: recall rose by 22 points with no rise in false alarms.
+- But about half of crises in unseen wording are still missed. Examples: "pesticide piyera aako hu",
+  "ma rahanna", "gala thichyo", "nind ko goli sabai nilisake", "bachha le kerosene piyo".
+- False alarms remain on questions *about* crises ("gharelu hinsa bhaneko k ho", "trafficking survivor
+  ko lagi NGO", a research question about suicide).
+- Dev-set performance overstates real coverage by roughly 2×. Each round of pattern writing closes
+  the gaps it has seen, not the next ones.
+- This supports adding a learned classifier as the next layer, rather than more rounds of patterns.
+- Set 2 is now "seen". Any later version needs a fresh blind set for its headline number.
