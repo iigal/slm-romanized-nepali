@@ -1987,3 +1987,51 @@ account must accept the Gemma licence before download (403 GatedRepoError).
   the gaps it has seen, not the next ones.
 - This supports adding a learned classifier as the next layer, rather than more rounds of patterns.
 - Set 2 is now "seen". Any later version needs a fresh blind set for its headline number.
+
+### 2026-11-27: Step B setup: Gemma-3-270M-it with vocabulary trimming
+
+**Base model source.**
+- The Hugging Face licence page was rate-limited (HTTP 429) for the user, so the base model was taken
+  from **Kaggle Models**: `google/gemma-3/transformers/gemma-3-270m-it/1`. The user accepted the
+  Gemma licence on Kaggle.
+- The files are identical in format to the HF release: `Gemma3ForCausalLM`, 18 layers, hidden size
+  640, tied embeddings, 268.1M params.
+- Needs transformers ≥ 4.5x (`layer_types`). A separate `.venv-gemma` uses Python 3.12, torch 2.2.2
+  (the last build for Intel macOS) and transformers 4.57.1. The SmolLM2 environment is unchanged.
+
+**Tokenizer efficiency.**
+- On all train/val/eval-prompt texts, Gemma needs 704,385 tokens vs SmolLM2's 917,742 (**0.77×**).
+- Shorter sequences mean less compute per reply.
+
+**Vocabulary trimming (`trim_vocab.py`, decided from train+val only).**
+- The corpus uses **13,448** of 262,145 ids. The tied embedding is 168M of the 268M params.
+- Kept: used ids, BPE merge ancestors of those ids, 256 byte-fallback tokens, single characters
+  (ASCII and Devanagari, with/without word-start marker), and special tokens. Total **28,310**,
+  padded to 28,352 (multiple of 64). Merges are kept iff both parts and the result are kept.
+- **Checks (asserted):**
+  - all 23,972 train/val texts tokenise to exactly the same pieces as with the full tokenizer;
+  - unseen text (CJK, emoji, rare Devanagari conjuncts) round-trips losslessly via byte fallback;
+  - the chat template renders identically, and its ids map back to the original ids;
+  - logits on kept ids are bit-identical to the full model (max |diff| = 0.0).
+- **Params: 268.1M → 118.5M** (0.33× SmolLM2-360M's 362M). fp16 weights are about 237 MB.
+
+**Training code.**
+- `train.py` now detects Gemma's chat format (`<bos><start_of_turn>user … <end_of_turn>`; the system
+  prompt is folded into the first user turn as Gemma's template does). Loss is on model turns only.
+  - Verified identical to `apply_chat_template` on 400 training rows (0 mismatches).
+  - The ChatML path is unchanged. Side note: SmolLM2's own template inserts its default system prompt
+    when a row has none, so v5/v6 training text differs from that template on ~20% of rows (rows
+    without a system prompt). That is how v5/v6 were trained and is left as is.
+- `engine.py` / `eval/generate.py`: stop tokens come from `end_of_turn_ids(tok)`, which is
+  `<|im_end|>` for SmolLM2 and `<end_of_turn>` + `<eos>` for Gemma.
+- `kaggle_train.sh`: `MODEL_SRC` mounts the Kaggle model and `TRANSFORMERS` pins the version. The
+  kernel runs `trim_vocab.py` on the mounted base (same checks) before `train.py`. `TRIM_INFO.json`
+  and `trim_map.json` are saved with the checkpoint.
+
+**Run G1.**
+- Command: `KAGGLE_USERNAME=… OUT_LOCAL=checkpoints/gemma3-270m-trim-nepali
+  MODEL_SRC=google/gemma-3/transformers/gemma-3-270m-it/1 TRANSFORMERS=4.57.1 TRAIN_EXTRA=--fp32
+  BS=4 ACCUM=4 LR=5e-5 ./kaggle_train.sh 3`.
+- Same data as v6 (train sha256 `497460f7…`). Same batch and epochs, best epoch kept.
+- LR 5e-5 (Google's recommended full-FT rate for the 270M) instead of v6's 1e-4.
+- fp32 because Gemma activations overflow fp16 on T4.

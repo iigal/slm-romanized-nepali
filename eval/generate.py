@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT / "data"))
 from eval_model import DEVANAGARI, looks_english  # noqa: E402
 from seed_conversations import SYSTEM_PROMPT  # noqa: E402
 import pipeline  # noqa: E402
+from engine import end_of_turn_ids  # noqa: E402
 
 DECODING = {"max_new_tokens": 160, "do_sample": False, "repetition_penalty": 1.15}
 
@@ -58,7 +59,7 @@ def check(item, last):
 def reply(model, tok, msgs):
     text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
     enc = tok(text, return_tensors="pt", add_special_tokens=False).to(model.device)
-    out = model.generate(**enc, **DECODING, pad_token_id=tok.pad_token_id)
+    out = model.generate(**enc, **DECODING, pad_token_id=tok.pad_token_id, eos_token_id=end_of_turn_ids(tok))
     return tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
 

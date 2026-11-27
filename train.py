@@ -1,4 +1,4 @@
-"""Supervised fine-tuning of SmolLM2-360M-Instruct for Romanized Nepali chat.
+"""Supervised fine-tuning of SmolLM2-360M-Instruct (or Gemma-3-270M, vocab-trimmed) for Romanized Nepali chat.
 
 Full fine-tune (360M params; train on a GPU, serve on CPU). Loss is computed only on
 assistant tokens, so the model learns to *answer*, not to imitate users.
@@ -23,7 +23,14 @@ BASE = "HuggingFaceTB/SmolLM2-360M-Instruct"
 
 
 def encode(tok, messages, max_len):
-    """ChatML-encode a conversation; labels are -100 except on assistant replies (+ <|im_end|>)."""
+    """Encode a conversation in the base model's chat format; labels are -100 except on assistant replies.
+
+    ChatML (SmolLM2): <|im_start|>role\n ... <|im_end|>\n ; the reply and its <|im_end|> are trained.
+    Gemma 3: <bos><start_of_turn>user\n ... <end_of_turn>\n<start_of_turn>model\n ... <end_of_turn>\n ;
+    no system role, so a system prompt is prepended to the first user turn (as Gemma's chat template does).
+    """
+    if "<start_of_turn>" in tok.get_vocab():
+        return _encode_gemma(tok, messages, max_len)
     ids, labels = [], []
     for m in messages:
         head = tok(f"<|im_start|>{m['role']}\n", add_special_tokens=False)["input_ids"]
@@ -33,6 +40,22 @@ def encode(tok, messages, max_len):
             labels += [-100] * len(head) + body
         else:
             labels += [-100] * (len(head) + len(body))
+    return ids[:max_len], labels[:max_len]
+
+
+def _encode_gemma(tok, messages, max_len):
+    ids, labels = [tok.bos_token_id], [-100]
+    prefix = ""
+    if messages and messages[0]["role"] == "system":
+        prefix = messages[0]["content"].strip() + "\n\n"
+        messages = messages[1:]
+    for k, m in enumerate(messages):
+        role = "model" if m["role"] == "assistant" else m["role"]
+        text = (prefix if k == 0 else "") + m["content"].strip()
+        head = tok(f"<start_of_turn>{role}\n", add_special_tokens=False)["input_ids"]
+        body = tok(f"{text}<end_of_turn>\n", add_special_tokens=False)["input_ids"]
+        ids += head + body
+        labels += ([-100] * len(head) + body) if role == "model" else [-100] * (len(head) + len(body))
     return ids[:max_len], labels[:max_len]
 
 
@@ -77,7 +100,7 @@ def evaluate(model, data, bs, pad_id):
 def sample(model, tok, prompt_msgs):
     model.eval()
     text = tok.apply_chat_template(prompt_msgs, tokenize=False, add_generation_prompt=True)
-    enc = tok(text, return_tensors="pt").to(model.device)
+    enc = tok(text, return_tensors="pt", add_special_tokens=False).to(model.device)  # template has <bos>
     out = model.generate(**enc, max_new_tokens=80, do_sample=False, repetition_penalty=1.2,
                          pad_token_id=tok.pad_token_id)
     model.train()

@@ -8,6 +8,8 @@
 #   OR legacy: Create Legacy API Key -> kaggle.json -> ~/.kaggle/kaggle.json (chmod 600)
 #
 # Usage:  KAGGLE_USERNAME=<user> OUT_LOCAL=checkpoints/<name> TRAIN_EXTRA=--fp32 BS=4 ACCUM=4 LR=1e-4 ./kaggle_train.sh [EPOCHS]
+#         Gemma (Step B): add MODEL_SRC=google/gemma-3/transformers/gemma-3-270m-it/1 TRANSFORMERS=4.57.1
+#         -> the kernel mounts the Kaggle model (licence accepted on Kaggle), runs trim_vocab.py on it, then trains.
 #         (KAGGLE_USERNAME may be omitted when ~/.kaggle/kaggle.json exists)
 # Output: $OUT_LOCAL/, kaggle_train.log (training stdout), kaggle_run/ (kernel source + metadata)
 set -euo pipefail
@@ -26,7 +28,7 @@ SLUG_KERNEL="romanized-nepali-sft-train"
 
 echo "[local] packaging data (train.jsonl sha256 ${DATA_SHA}...) as private dataset $USER_NAME/$SLUG_DATA"
 rm -rf kaggle_run && mkdir -p kaggle_run/data kaggle_run/kernel
-cp train.py data/train.jsonl data/val.jsonl data/MANIFEST.json kaggle_run/data/
+cp train.py trim_vocab.py data/train.jsonl data/val.jsonl data/MANIFEST.json kaggle_run/data/
 cat > kaggle_run/data/dataset-metadata.json <<EOF
 {"title": "romanized-nepali-sft-data", "id": "$USER_NAME/$SLUG_DATA", "licenses": [{"name": "other"}]}
 EOF
@@ -43,21 +45,37 @@ done
 
 cat > kaggle_run/kernel/job.py <<EOF
 import glob, os, subprocess, sys
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.49.0", "accelerate"], check=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==${TRANSFORMERS:-4.49.0}", "accelerate"], check=True)
 src = os.path.dirname(glob.glob("/kaggle/input/**/train.py", recursive=True)[0])
 print("data dir:", src, flush=True)
+base = []
+if "${MODEL_SRC:-}":
+    cfgs = [c for c in glob.glob("/kaggle/input/**/config.json", recursive=True) if "gemma" in c.lower()]
+    mdir = os.path.dirname(cfgs[0]); print("base model dir:", mdir, flush=True)
+    os.chdir(src)  # trim_vocab.py reads data/train.jsonl paths relative to cwd -> pass explicit paths
+    r = subprocess.run([sys.executable, "-u", f"{src}/trim_vocab.py", "--base", mdir, "--out", "/kaggle/working/base_trim",
+                        "--data", f"{src}/train.jsonl", f"{src}/val.jsonl"])
+    if r.returncode: print(f"REMOTE_FAILED trim exit={r.returncode}", flush=True); sys.exit(r.returncode)
+    os.chdir("/kaggle/working")
+    base = ["--base", "/kaggle/working/base_trim"]
 cmd = [sys.executable, "-u", f"{src}/train.py", "--train", f"{src}/train.jsonl", "--val", f"{src}/val.jsonl",
        "--epochs", "$EPOCHS", "--bs", "$BS", "--grad-accum", "$ACCUM", "--lr", "$LR",
-       "--out", "/kaggle/working/ckpt", "--save-fp16"] + "${TRAIN_EXTRA:-}".split()
+       "--out", "/kaggle/working/ckpt", "--save-fp16"] + base + "${TRAIN_EXTRA:-}".split()
 print("cmd:", " ".join(cmd), flush=True)
 rc = subprocess.run(cmd).returncode
 print("REMOTE_TRAIN_OK" if rc == 0 else f"REMOTE_FAILED exit={rc}", flush=True)
+import shutil
+if base and rc == 0:  # keep trim provenance with the checkpoint; drop the untuned trimmed base from outputs
+    for f in ("TRIM_INFO.json", "trim_map.json"):
+        shutil.copy(f"/kaggle/working/base_trim/{f}", f"/kaggle/working/ckpt/{f}")
+shutil.rmtree("/kaggle/working/base_trim", ignore_errors=True)
 sys.exit(rc)
 EOF
 cat > kaggle_run/kernel/kernel-metadata.json <<EOF
 {"id": "$USER_NAME/$SLUG_KERNEL", "title": "$SLUG_KERNEL", "code_file": "job.py", "language": "python",
  "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
- "dataset_sources": ["$USER_NAME/$SLUG_DATA"], "competition_sources": [], "kernel_sources": []}
+ "dataset_sources": ["$USER_NAME/$SLUG_DATA"], "competition_sources": [], "kernel_sources": [],
+ "model_sources": [$( [[ -n "${MODEL_SRC:-}" ]] && echo "\"$MODEL_SRC\"" )]}
 EOF
 
 echo "[local] pushing kernel (GPU T4, epochs=$EPOCHS bs=$BS accum=$ACCUM lr=$LR extra='${TRAIN_EXTRA:-}')"

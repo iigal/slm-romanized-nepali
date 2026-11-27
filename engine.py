@@ -303,13 +303,21 @@ class BatchedEngine:
             **enc,
             max_new_tokens=max(r.max_new_tokens for r in batch),
             do_sample=True, temperature=0.4, top_p=0.9, repetition_penalty=1.15,
-            pad_token_id=self.tok.pad_token_id, eos_token_id=self.tok.convert_tokens_to_ids("<|im_end|>"),
+            pad_token_id=self.tok.pad_token_id, eos_token_id=end_of_turn_ids(self.tok),
         )
         gen = out[:, enc["input_ids"].shape[1]:]
         texts = []
         for r, row in zip(batch, gen):
             texts.append(self.tok.decode(row[: r.max_new_tokens], skip_special_tokens=True).strip())
         return texts
+
+
+def end_of_turn_ids(tok):
+    """Token ids that end an assistant turn: <|im_end|> (SmolLM2/ChatML) or <end_of_turn> (+<eos>) for Gemma 3."""
+    v = tok.get_vocab()
+    if "<|im_end|>" in v:
+        return [v["<|im_end|>"]]
+    return [v["<end_of_turn>"], tok.eos_token_id]
 
 
 def _set_result(fut, val):
