@@ -12,6 +12,11 @@ _src = (ROOT / "eval_model.py").read_text(encoding="utf-8")
 _node = next(n for n in ast.parse(_src).body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "CASES")
 CASES = ast.literal_eval(_node.value)
 EVALS = {u[-1].strip().lower().rstrip("?.!") for _, u, _ in CASES}
+_v2 = ROOT / "eval" / "prompts.jsonl"
+if _v2.exists():  # v2 eval set: every user turn of >= 12 chars
+    for _l in _v2.read_text(encoding="utf-8").splitlines():
+        if _l.strip():
+            EVALS |= {u.strip().lower().rstrip("?.!") for u in json.loads(_l)["turns"] if len(u.strip()) >= 12}
 DEV = re.compile(r"[ऀ-ॿ]")
 SMS = re.compile(r"\b[a-z]*x(?:a|u|au|an|ain|ina)\b|\b(?:hjr|mlai|tmi|ksto)\b", re.I)  # SMS spellings
 EMOJI = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]")

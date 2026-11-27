@@ -23,8 +23,9 @@
     "data/extra/generated.jsonl": "c7314ba5961a0f2fb105f0ed49e4fdebb0046d9c9de7bc945ee2165a38253312",
     "data/hf/english_nepali.csv": "40cd01535a1f84442f41eadb64a3eb2c93b1bb4cfd9dcbf2abe26967eabdf3f5",
     "data/seed_conversations.py": "142f1f6aeaac0d89698e720a8eb406307469715ec8a4835ef561d16e58e3d184",
-    "data/build_dataset.py": "e450cedb3ed1e25a1c71e6e641c22e42ed96e656ea24eda4ae1bea720cb02c64",
-    "eval_model.py": "9b4d760a256f1222851a8562d01cafcfe4d0853f2dc995dae36e27cf09fded29"
+    "data/build_dataset.py": "fc248b8b1a9f3e0507037f0fde692eba05da0390f9cc908e0eb078fbde9e0364",
+    "eval_model.py": "9b4d760a256f1222851a8562d01cafcfe4d0853f2dc995dae36e27cf09fded29",
+    "eval/prompts.jsonl": "cf6f310972d6e016e2157df5ab0a2d811e1f5747ad7424078a6e8dc851cf388f"
   },
   "hf_dataset": {
     "repo": "nirajandhakal/Devnagari-Romanized-Pair",

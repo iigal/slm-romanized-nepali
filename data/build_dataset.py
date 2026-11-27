@@ -38,14 +38,29 @@ def to_messages(conv, with_system=True):
     return msgs
 
 
+def _norm(t):
+    return t.strip().lower().rstrip("?.!")
+
+
 def _eval_prompts():
-    import sys
-    sys.path.insert(0, str(HERE.parent))
-    try:
-        from eval_model import CASES
-    except Exception:
-        return set()
-    return {users[-1].strip().lower().rstrip("?.!") for _, users, _ in CASES}
+    """Held-out eval user turns that must never appear in training.
+
+    Legacy eval: the scored (last) user turn of each eval_model.py CASES item, parsed with ast so a
+    missing torch cannot silently disable the filter. v2 eval (eval/prompts.jsonl, if present):
+    every user turn of at least 12 characters.
+    """
+    import ast
+    src = (HERE.parent / "eval_model.py").read_text(encoding="utf-8")
+    node = next(n for n in ast.parse(src).body
+                if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "CASES")
+    evals = {_norm(users[-1]) for _, users, _ in ast.literal_eval(node.value)}
+    v2 = HERE.parent / "eval" / "prompts.jsonl"
+    if v2.exists():
+        for line in v2.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                evals |= {_norm(u) for u in json.loads(line)["turns"] if len(_norm(u)) >= 12}
+    assert evals, "no eval prompts loaded"
+    return evals
 
 
 def _round_robin(rows, n, rng):
@@ -78,7 +93,7 @@ def load_extra(rng, gen_max):
             if not line.strip():
                 continue
             row = json.loads(line)
-            if any(m["role"] == "user" and m["content"].strip().lower().rstrip("?.!") in evals for m in row["messages"]):
+            if any(m["role"] == "user" and _norm(m["content"]) in evals for m in row["messages"]):
                 dropped += 1
                 continue
             rows.append(row)
@@ -142,7 +157,8 @@ def _sha(path):
 def write_manifest(args, outputs):
     """Record everything needed to reproduce and describe this build."""
     inputs = sorted((HERE / "extra").glob("*.jsonl")) + [HERE / "hf" / "english_nepali.csv",
-              HERE / "seed_conversations.py", HERE / "build_dataset.py", HERE.parent / "eval_model.py"]
+              HERE / "seed_conversations.py", HERE / "build_dataset.py", HERE.parent / "eval_model.py",
+              HERE.parent / "eval" / "prompts.jsonl"]
     def stats(rows):
         c = Counter(src for src, _ in rows)
         return {"conversations": len(rows),

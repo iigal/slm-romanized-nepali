@@ -111,3 +111,22 @@ The first int8 start builds from the fp32 checkpoint (peak ~2.3 GB, ~30 s) and s
 ### Scaling notes
 - Sessions live in process memory. If you run more than one replica, move `SessionStore` to Redis and use sticky routing or a shared store.
 - On a GPU server, raise `MAX_BATCH` (e.g. 32). For high traffic, serve the checkpoint with vLLM, which batches continuously, and keep this file's session logic in front of it.
+
+## Data sources and attribution
+
+The training data combines the sources below. `data/MANIFEST.json` gives exact counts and checksums
+for each build, `data/incoming/PROVENANCE.jsonl` lists every external batch, and `RESEARCH_LOG.md`
+describes how each source was made and reviewed.
+
+| Source | Files | How it was made | Licence / terms |
+|---|---|---|---|
+| Agent-written conversations | `data/extra/agent_*.jsonl` | Written by Claude (Anthropic) subagents from the briefs in `data/gen/` and `RESEARCH_LOG.md` Appendix A, then rule-checked and reviewed | released with this repository |
+| Templated conversations | `data/extra/generated.jsonl` (from `data/backup/generated.before_clean.jsonl`) | Templates and handwritten lines in `data/gen/`, cleaned by `data/gen/clean_generated.py` | released with this repository |
+| Seed conversations | `data/seed_conversations.py` | Handwritten | released with this repository |
+| **Google Gemini-generated conversations** | `data/incoming/raw/gemini_*` → `data/extra/ext_gemini_*.jsonl` | **Generated with Google Gemini** and provided by the project author; spelling normalised and reviewed with `data/gen/ingest_external.py` | Generated with Google Gemini; use is subject to Google's Gemini terms of service |
+| Sentence pairs | fetched by `data/fetch_hf.sh` | [nirajandhakal/Devnagari-Romanized-Pair](https://huggingface.co/datasets/nirajandhakal/Devnagari-Romanized-Pair) @ `e4a16f9` | Apache-2.0 |
+
+Base models: [SmolLM2](https://huggingface.co/HuggingFaceTB) (Hugging Face, Apache-2.0).
+
+Acknowledgements: parts of the training data were generated with **Google Gemini** and with **Claude
+(Anthropic)**.
