@@ -18,15 +18,13 @@
 
 ## Errors (0)
 
-## Spelling normalisation (21 changes)
+## Spelling normalisation (11 changes)
 - `Milcha -> Milchha` x1
-- `Nirwachan -> Nirwachhan` x4
 - `cha -> chha` x5
 - `huncha -> hunchha` x1
 - `milcha -> milchha` x4
-- `nirwachan -> nirwachhan` x6
 
 ## Flags for review (3 of 20 conversations)
 - #8 'Booth bahira namuna matpatra bandna milcha? Police le rokdai cha.': specifics: ['3', '0', '0']
 - #12 'Hamro ward ma badhi aayera 10 ghar duban ma paryo, turunta party ko vo': names to verify: ['Red Cross']
-- #13 'Chunab ko ek din agadi hamro ummedwar ko barema jhutho audio viral bha': names to verify: ['Cyber Bureau', 'Nirwachhan Aayog']
+- #13 'Chunab ko ek din agadi hamro ummedwar ko barema jhutho audio viral bha': names to verify: ['Cyber Bureau', 'Nirwachan Aayog']

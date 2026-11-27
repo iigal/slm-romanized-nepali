@@ -18,7 +18,7 @@
 
 ## Errors (0)
 
-## Spelling normalisation (40 changes)
+## Spelling normalisation (38 changes)
 - `bujhchau -> bujhchhau` x1
 - `cha -> chha` x19
 - `chahincha -> chahinchha` x1
@@ -28,7 +28,6 @@
 - `garinuparcha -> garinuparchha` x1
 - `huncha -> hunchha` x1
 - `janecha -> janechha` x1
-- `nirwachan -> nirwachhan` x2
 - `parcha -> parchha` x4
 - `puryauchau -> puryauchhau` x1
 - `sakcha -> sakchha` x1

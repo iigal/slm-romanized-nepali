@@ -1447,3 +1447,55 @@ with the "never attack other parties" rule.
 **Access revoked (2026-11-27).** The project owner revoked server access after the public CMS fetch.
 No further fetches will be made. The CMS snapshot of 2026-11-27 (checksums in
 `data/incoming/cms_public/MANIFEST_2026-11-27.json`) is the only CMS-derived source.
+
+## 2026-11-27: Gemini batches 1–7 reviewed, moved into training; Gemini prompts for new batches
+
+**Second pass (verified facts).**
+- One agent edited 19 assistant turns, in batches 001, 002, 003, 004 and 007, where an official CMS
+  fact allowed a better answer than a deferral. Examples: the principles, Poush 16, 2033, the
+  official contact and website, the NRN policy pillar.
+- Inference noted: the agent treated Poush 16 as the annual date of Rastriya Melmilap Diwas, derived
+  from the verified return date. This is well established, and it was accepted.
+
+**Orchestrator review.**
+- The intake flags were re-run on the rewrites: 20 hits, all resolved.
+  - "hamro" (allowed by the persona).
+  - "bujhchhau" ("we understand") → "Ma … bujhchhu".
+  - "paincha" and "manaincha" → `-chh-` (6 fixes, applied by the normaliser).
+  - "nirvachan" false positives.
+- A hand-read of the election-day, critical, rural and youth samples found the replies calm,
+  stepwise, honest about unverified specifics, and with no defences or promises.
+
+**Normaliser bug, found during review.** The `-cha` rule also changed nouns that really end in
+`-cha/-chan`: "nirwachan" (election) became "nirwachhan", and "kharcha" (expense) would have become
+"kharchha".
+- Every word the rule touches in the 7 raw batches was listed. Only these two are nouns, and they
+  were added to the exclusion list with their variants.
+- All 7 batches were re-ingested. The normalised originals, which serve as the DPO "rejected" side,
+  are now clean.
+
+**Into training.**
+- `data/extra/ext_gemini_001…007.jsonl`: 135 conversations. These are the rewrites; the user turns
+  are Gemini's, unchanged.
+- `data/dpo/pairs_gemini_rewrite.jsonl`: **125 DPO pairs** (rejected = normalised Gemini answer,
+  chosen = persona rewrite). 10 assistant turns were kept verbatim.
+- Rebuild: **5,118 train / 241 val**; 4,182 conversations from `data/extra/`.
+- Reproducibility limit: the rewrites came from LLM agents, so the `ext_gemini_*` files are frozen
+  artifacts. The deterministic part is raw → normalised (`ingest_external.py`); the rewrite briefs
+  are `data/gen/briefs/rewrite_gemini.md` and `congress_member_persona.md`.
+
+**Gemini prompts for further batches (user offer).**
+- `data/gen/briefs/gemini_prompts/`: 12 ready-to-paste prompts, built from a shared rule block
+  (`_common.txt`: format, spelling, reply rules, safety, honesty) and, for Congress batches, the
+  persona and verified-fact block (`_congress.txt`). Each file name states the topic and tone (the
+  user's convention).
+- They target the weaknesses in v5's baseline and missing variety:
+  - general: emotional support, practical advice, Devanagari input, multi-turn memory, honest "don't
+    know";
+  - Congress: women members, elderly veterans, students on campus, new-member onboarding, hostile
+    outsiders, Devanagari input, multi-turn members.
+- The example questions in the prompts were checked against the eval set. The national flower and
+  Sagarmatha's height are eval items, so they were removed and the prompt tells Gemini to avoid
+  those topics.
+- Each returned batch is ingested with `--prompt-file` pointing at its prompt, so the provenance
+  links data to prompt.

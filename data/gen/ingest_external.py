@@ -37,7 +37,9 @@ DEV = re.compile(r"[ऀ-ॿ]")
 EMOJI = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]")
 ENDING = re.compile(r"\b([A-Za-z]*?)(?<![cC])(?<![cC][hH])ch(a|an|au|u)\b")
 NOT_VERBS = {"bacha", "kancha", "sancha", "racha", "macha", "kacha", "pacha", "nacha", "cha-cha", "chacha",
-             "bachau", "machan", "bachan", "vachan", "sachu", "kachu", "achu"}
+             "bachau", "machan", "bachan", "vachan", "sachu", "kachu", "achu",
+             # nouns found in Gemini batches (2026-11-27): kharcha = expense, nirwachan = election
+             "kharcha", "nirwachan", "nirvachan", "nirbachan", "nirwachan"}
 SPECIFIC = re.compile(r"\d|baje\b|rupaiya|rs\.?\b|shulka|fee\b|https?://|www\.|\.com\b|\.org\b|\.np\b", re.I)
 FIRST_PLURAL = re.compile(r"\b(hami|hamro|hamra|hamile|hamilai)\b", re.I)
 WE_VERB = re.compile(r"\b\w+(?:chhau|chhaun|aunchhau|yauchhau)\b", re.I)   # -chhau: "we" (or timi "you")
