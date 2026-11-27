@@ -1691,3 +1691,37 @@ up to 24 attempts (12 h). Once training has started, the outcome is final.
 
 Difference from Colab: the Kaggle Docker image's torch and CUDA versions; they will be recorded from
 the run log.
+
+## 2026-11-27: Run 6 (v6): 360M, fp32, 3 epochs, lr 1e-4, Kaggle T4
+
+**Setup.**
+- `KAGGLE_USERNAME=… OUT_LOCAL=checkpoints/smollm2-360m-nepali-v6 TRAIN_EXTRA=--fp32 BS=4 ACCUM=4
+  LR=1e-4 ./kaggle_train.sh 3`.
+- Same `train.py` and settings as v5 except 3 epochs instead of 4. Base SmolLM2-360M-Instruct.
+- Data: build `train.jsonl` sha256 `497460f7…`, **5,372 train / 248 val**. Compared with v5's 7,155 /
+  329: cleaned templated data capped at 1,200; +1,006 agent batch 2; +333 Gemini (rewritten 135 +
+  prompted 198); +66 other parties; system prompt in about 82% of agent conversations.
+- Kaggle private dataset `romanized-nepali-sft-data` (version note = train sha) and private script
+  kernel `romanized-nepali-sft-train` v1, accelerator NvidiaTeslaT4, internet on for `pip install
+  transformers==4.49.0`.
+
+**Run.**
+- Queued at 18:34 NPT, running at 18:36, finished at about 19:49.
+- **1,008 optimizer steps at about 4.2 s/step** (v5 on the Colab T4 was about 3 s/step).
+- Training loss in late epoch 2: 0.86–1.29.
+
+| Epoch | 0 (before) | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Val loss | 4.846 | 2.020 | **1.753** | 1.764 |
+
+- Best epoch 2 (saved), as with v5. Epoch 3 slightly overfits.
+- **Val loss is not comparable with v5's 1.300**, because the val set composition changed.
+- Probe "Namaste, kasto chha?":
+  - epoch 1: "Mausam ramro! Ma tapailai kasari sahayog garna sakchhu?"
+  - epoch 2: "Malai thik chha, dhanyabad! Tapailai kasto chha?"
+
+**Artifacts.**
+- `checkpoints/smollm2-360m-nepali-v6/`: fp16 save, `model.safetensors` 723,674,624 bytes, sha256
+  `673fdef1e23f54a5831d…`.
+- Training stdout: `kaggle_train_v6_360m.log` (128 lines).
+- Torch and CUDA versions of the Kaggle image are not printed by `train.py`: unknown.

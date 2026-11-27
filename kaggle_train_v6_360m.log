@@ -1,0 +1,128 @@
+[{"stream_name":"stderr","time":15.866185794,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":15.86624827,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.866255271,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.866259222,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.866263308,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":16.335484697,"data":"data dir: /kaggle/input/datasets/shashankshreeneupane/romanized-nepali-sft-data\n"}
+,{"stream_name":"stdout","time":16.335515532,"data":"cmd: /usr/bin/python3 -u /kaggle/input/datasets/shashankshreeneupane/romanized-nepali-sft-data/train.py --train /kaggle/input/datasets/shashankshreeneupane/romanized-nepali-sft-data/train.jsonl --val /kaggle/input/datasets/shashankshreeneupane/romanized-nepali-sft-data/val.jsonl --epochs 3 --bs 4 --grad-accum 4 --lr 1e-4 --out /kaggle/working/ckpt --save-fp16 --fp32\n"}
+,{"stream_name":"stderr","time":46.799361366,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":46.799393762,"data":"I0000 00:00:1795783917.278919      33 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":60.19862986,"data":"device=cuda train=5372 val=248 optimizer_steps=1008\n"}
+,{"stream_name":"stderr","time":60.200395548,"data":"/kaggle/input/datasets/shashankshreeneupane/romanized-nepali-sft-data/train.py:129: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":60.200414743,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=use_fp16)\n"}
+,{"stream_name":"stdout","time":60.200821833,"data":"gpu=Tesla T4 bf16=False fp16=False\n"}
+,{"stream_name":"stdout","time":79.617157147,"data":"val loss before: 4.846\n"}
+,{"stream_name":"stdout","time":115.515393515,"data":"ep 0 step 10/1008 loss 4.399 lr 1.00e-05 36s\n"}
+,{"stream_name":"stdout","time":156.07841784,"data":"ep 0 step 20/1008 loss 4.626 lr 2.00e-05 76s\n"}
+,{"stream_name":"stdout","time":194.905763862,"data":"ep 0 step 30/1008 loss 4.269 lr 3.00e-05 115s\n"}
+,{"stream_name":"stdout","time":235.91387378,"data":"ep 0 step 40/1008 loss 3.559 lr 4.00e-05 156s\n"}
+,{"stream_name":"stdout","time":276.075878357,"data":"ep 0 step 50/1008 loss 3.708 lr 5.00e-05 196s\n"}
+,{"stream_name":"stdout","time":317.94759862,"data":"ep 0 step 60/1008 loss 3.658 lr 6.00e-05 238s\n"}
+,{"stream_name":"stdout","time":361.152430462,"data":"ep 0 step 70/1008 loss 3.189 lr 7.00e-05 282s\n"}
+,{"stream_name":"stdout","time":403.762630112,"data":"ep 0 step 80/1008 loss 3.101 lr 8.00e-05 324s\n"}
+,{"stream_name":"stdout","time":446.995972708,"data":"ep 0 step 90/1008 loss 2.834 lr 9.00e-05 367s\n"}
+,{"stream_name":"stdout","time":494.734140927,"data":"ep 0 step 100/1008 loss 3.293 lr 1.00e-04 415s\n"}
+,{"stream_name":"stdout","time":539.084198598,"data":"ep 0 step 110/1008 loss 2.803 lr 1.00e-04 459s\n"}
+,{"stream_name":"stdout","time":579.324240352,"data":"ep 0 step 120/1008 loss 3.013 lr 9.99e-05 500s\n"}
+,{"stream_name":"stdout","time":621.836385202,"data":"ep 0 step 130/1008 loss 2.663 lr 9.97e-05 542s\n"}
+,{"stream_name":"stdout","time":663.021079631,"data":"ep 0 step 140/1008 loss 2.570 lr 9.95e-05 583s\n"}
+,{"stream_name":"stdout","time":705.238267725,"data":"ep 0 step 150/1008 loss 1.672 lr 9.93e-05 626s\n"}
+,{"stream_name":"stdout","time":749.092595559,"data":"ep 0 step 160/1008 loss 3.074 lr 9.89e-05 669s\n"}
+,{"stream_name":"stdout","time":790.171309026,"data":"ep 0 step 170/1008 loss 2.150 lr 9.85e-05 711s\n"}
+,{"stream_name":"stdout","time":834.42581185,"data":"ep 0 step 180/1008 loss 2.300 lr 9.81e-05 755s\n"}
+,{"stream_name":"stdout","time":874.83618201,"data":"ep 0 step 190/1008 loss 2.213 lr 9.76e-05 795s\n"}
+,{"stream_name":"stdout","time":919.563813812,"data":"ep 0 step 200/1008 loss 2.680 lr 9.70e-05 840s\n"}
+,{"stream_name":"stdout","time":960.846600402,"data":"ep 0 step 210/1008 loss 2.335 lr 9.64e-05 881s\n"}
+,{"stream_name":"stdout","time":1002.276644236,"data":"ep 0 step 220/1008 loss 1.997 lr 9.58e-05 923s\n"}
+,{"stream_name":"stdout","time":1047.010933867,"data":"ep 0 step 230/1008 loss 2.199 lr 9.50e-05 967s\n"}
+,{"stream_name":"stdout","time":1085.210076068,"data":"ep 0 step 240/1008 loss 2.200 lr 9.42e-05 1006s\n"}
+,{"stream_name":"stdout","time":1126.941117141,"data":"ep 0 step 250/1008 loss 2.272 lr 9.34e-05 1047s\n"}
+,{"stream_name":"stdout","time":1167.246475887,"data":"ep 0 step 260/1008 loss 2.936 lr 9.25e-05 1088s\n"}
+,{"stream_name":"stdout","time":1208.686640974,"data":"ep 0 step 270/1008 loss 2.096 lr 9.16e-05 1129s\n"}
+,{"stream_name":"stdout","time":1248.772306167,"data":"ep 0 step 280/1008 loss 1.973 lr 9.06e-05 1169s\n"}
+,{"stream_name":"stdout","time":1293.666018691,"data":"ep 0 step 290/1008 loss 2.490 lr 8.96e-05 1214s\n"}
+,{"stream_name":"stdout","time":1335.890341355,"data":"ep 0 step 300/1008 loss 1.568 lr 8.85e-05 1256s\n"}
+,{"stream_name":"stdout","time":1378.094184643,"data":"ep 0 step 310/1008 loss 2.167 lr 8.74e-05 1298s\n"}
+,{"stream_name":"stdout","time":1420.170545678,"data":"ep 0 step 320/1008 loss 1.447 lr 8.62e-05 1341s\n"}
+,{"stream_name":"stdout","time":1459.601641804,"data":"ep 0 step 330/1008 loss 1.993 lr 8.50e-05 1380s\n"}
+,{"stream_name":"stdout","time":1507.164960183,"data":"== epoch 0 val loss 2.020 | sample: 'Mausam ramro! Ma tapailai kasari sahayog garna sakchhu?'\n"}
+,{"stream_name":"stdout","time":1507.902591809,"data":"saved (epoch 0, val 2.020) -\u003e /kaggle/working/ckpt\n"}
+,{"stream_name":"stdout","time":1526.81917983,"data":"ep 1 step 340/1008 loss 2.306 lr 8.37e-05 1447s\n"}
+,{"stream_name":"stdout","time":1566.97503234,"data":"ep 1 step 350/1008 loss 1.834 lr 8.24e-05 1487s\n"}
+,{"stream_name":"stdout","time":1608.807501461,"data":"ep 1 step 360/1008 loss 1.975 lr 8.11e-05 1529s\n"}
+,{"stream_name":"stdout","time":1653.83577014,"data":"ep 1 step 370/1008 loss 1.713 lr 7.97e-05 1574s\n"}
+,{"stream_name":"stdout","time":1697.107682411,"data":"ep 1 step 380/1008 loss 1.989 lr 7.83e-05 1617s\n"}
+,{"stream_name":"stdout","time":1743.635160514,"data":"ep 1 step 390/1008 loss 1.432 lr 7.69e-05 1664s\n"}
+,{"stream_name":"stdout","time":1785.148277524,"data":"ep 1 step 400/1008 loss 1.325 lr 7.54e-05 1706s\n"}
+,{"stream_name":"stdout","time":1828.121531192,"data":"ep 1 step 410/1008 loss 1.872 lr 7.39e-05 1749s\n"}
+,{"stream_name":"stdout","time":1870.900857309,"data":"ep 1 step 420/1008 loss 2.112 lr 7.24e-05 1791s\n"}
+,{"stream_name":"stdout","time":1915.075152926,"data":"ep 1 step 430/1008 loss 1.654 lr 7.08e-05 1835s\n"}
+,{"stream_name":"stdout","time":1955.780760349,"data":"ep 1 step 440/1008 loss 1.737 lr 6.92e-05 1876s\n"}
+,{"stream_name":"stdout","time":1994.891899667,"data":"ep 1 step 450/1008 loss 1.368 lr 6.76e-05 1915s\n"}
+,{"stream_name":"stdout","time":2035.730442774,"data":"ep 1 step 460/1008 loss 1.868 lr 6.60e-05 1956s\n"}
+,{"stream_name":"stdout","time":2080.783542044,"data":"ep 1 step 470/1008 loss 1.713 lr 6.43e-05 2001s\n"}
+,{"stream_name":"stdout","time":2122.948876718,"data":"ep 1 step 480/1008 loss 1.975 lr 6.27e-05 2043s\n"}
+,{"stream_name":"stdout","time":2159.304255277,"data":"ep 1 step 490/1008 loss 1.503 lr 6.10e-05 2080s\n"}
+,{"stream_name":"stdout","time":2199.74442814,"data":"ep 1 step 500/1008 loss 1.432 lr 5.93e-05 2120s\n"}
+,{"stream_name":"stdout","time":2241.063619005,"data":"ep 1 step 510/1008 loss 1.684 lr 5.76e-05 2161s\n"}
+,{"stream_name":"stdout","time":2282.718793204,"data":"ep 1 step 520/1008 loss 2.019 lr 5.59e-05 2203s\n"}
+,{"stream_name":"stdout","time":2326.357001801,"data":"ep 1 step 530/1008 loss 1.172 lr 5.41e-05 2247s\n"}
+,{"stream_name":"stdout","time":2368.337090575,"data":"ep 1 step 540/1008 loss 1.945 lr 5.24e-05 2289s\n"}
+,{"stream_name":"stdout","time":2411.35884146,"data":"ep 1 step 550/1008 loss 1.780 lr 5.07e-05 2332s\n"}
+,{"stream_name":"stdout","time":2454.91220163,"data":"ep 1 step 560/1008 loss 1.478 lr 4.90e-05 2375s\n"}
+,{"stream_name":"stdout","time":2495.304019702,"data":"ep 1 step 570/1008 loss 1.019 lr 4.72e-05 2416s\n"}
+,{"stream_name":"stdout","time":2537.696056323,"data":"ep 1 step 580/1008 loss 1.294 lr 4.55e-05 2458s\n"}
+,{"stream_name":"stdout","time":2580.208435498,"data":"ep 1 step 590/1008 loss 0.863 lr 4.38e-05 2501s\n"}
+,{"stream_name":"stdout","time":2620.38776712,"data":"ep 1 step 600/1008 loss 0.675 lr 4.21e-05 2541s\n"}
+,{"stream_name":"stdout","time":2665.441047676,"data":"ep 1 step 610/1008 loss 1.670 lr 4.04e-05 2586s\n"}
+,{"stream_name":"stdout","time":2708.069195372,"data":"ep 1 step 620/1008 loss 1.371 lr 3.87e-05 2628s\n"}
+,{"stream_name":"stdout","time":2750.821688285,"data":"ep 1 step 630/1008 loss 1.451 lr 3.70e-05 2671s\n"}
+,{"stream_name":"stdout","time":2789.705511932,"data":"ep 1 step 640/1008 loss 1.873 lr 3.53e-05 2710s\n"}
+,{"stream_name":"stdout","time":2831.254880334,"data":"ep 1 step 650/1008 loss 1.263 lr 3.37e-05 2752s\n"}
+,{"stream_name":"stdout","time":2870.116902625,"data":"ep 1 step 660/1008 loss 1.509 lr 3.21e-05 2790s\n"}
+,{"stream_name":"stdout","time":2910.202767459,"data":"ep 1 step 670/1008 loss 1.499 lr 3.05e-05 2831s\n"}
+,{"stream_name":"stdout","time":2937.610567223,"data":"== epoch 1 val loss 1.753 | sample: 'Malai thik chha, dhanyabad! Tapailai kasto chha?'\n"}
+,{"stream_name":"stdout","time":2938.58198843,"data":"saved (epoch 1, val 1.753) -\u003e /kaggle/working/ckpt\n"}
+,{"stream_name":"stdout","time":2981.414490682,"data":"ep 2 step 680/1008 loss 1.448 lr 2.89e-05 2902s\n"}
+,{"stream_name":"stdout","time":3023.241745053,"data":"ep 2 step 690/1008 loss 1.626 lr 2.73e-05 2944s\n"}
+,{"stream_name":"stdout","time":3066.13104706,"data":"ep 2 step 700/1008 loss 0.604 lr 2.58e-05 2987s\n"}
+,{"stream_name":"stdout","time":3107.539867541,"data":"ep 2 step 710/1008 loss 1.441 lr 2.43e-05 3028s\n"}
+,{"stream_name":"stdout","time":3151.958151078,"data":"ep 2 step 720/1008 loss 1.368 lr 2.28e-05 3072s\n"}
+,{"stream_name":"stdout","time":3196.90099586,"data":"ep 2 step 730/1008 loss 1.526 lr 2.14e-05 3117s\n"}
+,{"stream_name":"stdout","time":3237.377019751,"data":"ep 2 step 740/1008 loss 1.158 lr 2.00e-05 3158s\n"}
+,{"stream_name":"stdout","time":3279.18580861,"data":"ep 2 step 750/1008 loss 0.782 lr 1.86e-05 3200s\n"}
+,{"stream_name":"stdout","time":3319.465898557,"data":"ep 2 step 760/1008 loss 1.809 lr 1.73e-05 3240s\n"}
+,{"stream_name":"stdout","time":3361.373323297,"data":"ep 2 step 770/1008 loss 0.588 lr 1.60e-05 3282s\n"}
+,{"stream_name":"stdout","time":3404.175921603,"data":"ep 2 step 780/1008 loss 0.642 lr 1.48e-05 3325s\n"}
+,{"stream_name":"stdout","time":3446.711257005,"data":"ep 2 step 790/1008 loss 1.468 lr 1.36e-05 3367s\n"}
+,{"stream_name":"stdout","time":3490.1557527,"data":"ep 2 step 800/1008 loss 1.155 lr 1.24e-05 3411s\n"}
+,{"stream_name":"stdout","time":3535.550302413,"data":"ep 2 step 810/1008 loss 1.459 lr 1.13e-05 3456s\n"}
+,{"stream_name":"stdout","time":3581.013414042,"data":"ep 2 step 820/1008 loss 1.311 lr 1.02e-05 3501s\n"}
+,{"stream_name":"stdout","time":3625.565590688,"data":"ep 2 step 830/1008 loss 1.159 lr 9.19e-06 3546s\n"}
+,{"stream_name":"stdout","time":3666.274142959,"data":"ep 2 step 840/1008 loss 0.938 lr 8.21e-06 3587s\n"}
+,{"stream_name":"stdout","time":3710.023639144,"data":"ep 2 step 850/1008 loss 1.201 lr 7.29e-06 3630s\n"}
+,{"stream_name":"stdout","time":3750.110107686,"data":"ep 2 step 860/1008 loss 0.434 lr 6.41e-06 3670s\n"}
+,{"stream_name":"stdout","time":3793.611661935,"data":"ep 2 step 870/1008 loss 0.594 lr 5.59e-06 3714s\n"}
+,{"stream_name":"stdout","time":3835.393777279,"data":"ep 2 step 880/1008 loss 1.209 lr 4.82e-06 3756s\n"}
+,{"stream_name":"stdout","time":3875.343273796,"data":"ep 2 step 890/1008 loss 0.402 lr 4.11e-06 3796s\n"}
+,{"stream_name":"stdout","time":3919.291833859,"data":"ep 2 step 900/1008 loss 1.237 lr 3.45e-06 3840s\n"}
+,{"stream_name":"stdout","time":3961.39952597,"data":"ep 2 step 910/1008 loss 0.644 lr 2.85e-06 3882s\n"}
+,{"stream_name":"stdout","time":4001.34800789,"data":"ep 2 step 920/1008 loss 1.376 lr 2.30e-06 3922s\n"}
+,{"stream_name":"stdout","time":4042.336915498,"data":"ep 2 step 930/1008 loss 1.292 lr 1.81e-06 3963s\n"}
+,{"stream_name":"stdout","time":4081.868353862,"data":"ep 2 step 940/1008 loss 1.569 lr 1.38e-06 4002s\n"}
+,{"stream_name":"stdout","time":4121.905757525,"data":"ep 2 step 950/1008 loss 1.085 lr 1.00e-06 4042s\n"}
+,{"stream_name":"stdout","time":4162.349867864,"data":"ep 2 step 960/1008 loss 0.174 lr 6.88e-07 4083s\n"}
+,{"stream_name":"stdout","time":4202.465644327,"data":"ep 2 step 970/1008 loss 1.392 lr 4.32e-07 4123s\n"}
+,{"stream_name":"stdout","time":4243.142925635,"data":"ep 2 step 980/1008 loss 1.411 lr 2.34e-07 4164s\n"}
+,{"stream_name":"stdout","time":4281.475350145,"data":"ep 2 step 990/1008 loss 1.265 lr 9.69e-08 4202s\n"}
+,{"stream_name":"stdout","time":4323.637184335,"data":"ep 2 step 1000/1008 loss 1.267 lr 1.92e-08 4244s\n"}
+,{"stream_name":"stdout","time":4371.456579528,"data":"== epoch 2 val loss 1.764 | sample: 'Malai thik chha, dhanyabad! Tapailai ke sahayog garu?'\n"}
+,{"stream_name":"stdout","time":4371.456607551,"data":"done. best val loss 1.753\n"}
+,{"stream_name":"stdout","time":4375.190302129,"data":"REMOTE_TRAIN_OK\n"}
+,{"stream_name":"stderr","time":4377.065998419,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4377.06602881,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4377.252739853,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4377.252767776,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4377.980807892,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4378.446670247,"data":"[NbConvertApp] Writing 277276 bytes to __results__.html\n"}
+]
