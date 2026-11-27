@@ -18,3 +18,5 @@ data/extra/pending/
 # raw third-party CMS content (kept locally; checksums in data/incoming/cms_public/MANIFEST_*.json)
 data/incoming/cms_public/20*/
 data/incoming/cms_public/*.local.md
+.venv-kaggle/
+kaggle_run/

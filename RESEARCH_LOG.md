@@ -1668,3 +1668,26 @@ up to 24 attempts (12 h). Once training has started, the outcome is final.
 - Attempts are logged to `colab_retry.log`.
 - Each attempt uploads the *current* `data/train.jsonl`, so the data v6 trains on is whatever the
   manifest shows when training starts; it will be recorded then.
+
+**Colab blocked; moving to Kaggle (user decision, 2026-11-27).**
+- Retry attempt 1 failed with **`TooManyAssignmentsError`**: a per-account limit on free-tier GPU
+  assignments, not a general shortage.
+- The user then signed in with a second Google account, which is also free tier (0 compute units).
+  Colab's usage policy does not allow using multiple accounts to get round free-tier limits, so the
+  assistant **stopped the retry loop** before any attempt with the second account and asked.
+- Options offered: pay-as-you-go compute units, waiting for the limit to reset, or Kaggle.
+  **The user chose Kaggle** (free T4 GPU time under Kaggle's own terms).
+- This departs from the original "train only on Colab" constraint and is recorded as such.
+
+`kaggle_train.sh` (Kaggle CLI 2.2.5 in `.venv-kaggle/`):
+- uploads the same `train.py` and the current `train.jsonl`/`val.jsonl` + `MANIFEST.json` as a
+  **private** Kaggle dataset; the version note carries the train.jsonl sha256;
+- runs a private script kernel on `--accelerator NvidiaTeslaT4` with internet (to pip-install
+  `transformers==4.49.0`);
+- uses the **same settings as planned for Colab** (fp32, BS 4 × ACCUM 4, LR 1e-4, 3 epochs,
+  `--save-fp16`);
+- polls until the run finishes, downloads the checkpoint to `OUT_LOCAL`, and refuses to overwrite an
+  existing directory.
+
+Difference from Colab: the Kaggle Docker image's torch and CUDA versions; they will be recorded from
+the run log.
