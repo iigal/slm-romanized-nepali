@@ -1573,3 +1573,21 @@ attacking them.
 - multi-turn chats.
 
 It is staged in `pending/` until reviewed.
+
+**`agent_13_other_parties` reviewed and moved into training (2026-11-27).**
+- 66 conversations: 36 single, 19 with 2–3 exchanges, 11 with 4+; skewed towards single exchanges
+  compared with 40/40/20, which is acceptable.
+- Checker: 0 problems, 0 near-eval matches; 0 spelling fixes.
+- A hand-read of 12 random conversations found the facts match the sheet: UML's full name and
+  ANNFSU, its women's wing (with a note on the name similarity to Nepal Mahila Sangh), RPP's flag and
+  Samvardhanavad, RSP's bell, Janamat's recall / "no vote" / right to information, and UML's statute
+  amended at the 11th convention in 2082.
+- Deferrals are honest: the NCP merger date, UML's office, Janamat's women's wing.
+- Refusals: meme and insult requests are declined with a positive, issue-based alternative.
+- Provocations end with "nirnaya matadata le garne ho". One reply credits the Left Front's part in
+  2046 rather than claiming all credit for Congress.
+
+Rebuild: **5,182 train / 242 val**; `reproduce.sh` matches.
+
+The brief's absolute local path was replaced with "the repository root". The earlier commit
+`ab3e159` contained the path; the git author name was already public.

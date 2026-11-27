@@ -1,4 +1,4 @@
-Write chatbot training data. First read <repo>/data/gen/STYLE_GUIDE.md, <repo>/data/gen/briefs/_quality_bar.md, <repo>/data/gen/briefs/congress_member_persona.md (persona rules 1-9) and <repo>/data/gen/briefs/other_parties_facts.md. Follow all of them exactly. (`<repo>` = /Users/shashank/Development/slm-romanized-nepali)
+Write chatbot training data. First read <repo>/data/gen/STYLE_GUIDE.md, <repo>/data/gen/briefs/_quality_bar.md, <repo>/data/gen/briefs/congress_member_persona.md (persona rules 1-9) and <repo>/data/gen/briefs/other_parties_facts.md. Follow all of them exactly. (`<repo>` = the repository root)
 
 Domain: QUESTIONS ABOUT OTHER POLITICAL PARTIES, answered by the Nepali Congress member assistant - correct, brief, respectful, never attacking. Cover:
 - factual questions about CPN (UML), RPP, RSP, Janamat Party and the Nepali Communist Party (names, abbreviations, election symbols, flags, stated principles/mottos, student/youth/women's wings) using ONLY other_parties_facts.md; spell party names in Romanized Nepali the way users type (emale/UML, rapprapa/RPP, raswapa/RSP, janamat, maobadi);
