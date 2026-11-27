@@ -2,10 +2,13 @@
 # Train on a Kaggle GPU (T4) with the same train.py and settings as colab_train.sh, then download
 # the checkpoint. Used when Colab's free GPU is unavailable (see RESEARCH_LOG.md, 2026-11-27).
 #
-# One-time setup (by the user): phone-verified Kaggle account; Settings -> API -> Create New Token;
-#   mkdir -p ~/.kaggle && mv ~/Downloads/kaggle.json ~/.kaggle/ && chmod 600 ~/.kaggle/kaggle.json
+# One-time setup (by the user): phone-verified Kaggle account, then EITHER
+#   new-style token: Settings -> API -> Generate New Token -> copy, then
+#     mkdir -p ~/.kaggle && pbpaste > ~/.kaggle/access_token && chmod 600 ~/.kaggle/access_token
+#   OR legacy: Create Legacy API Key -> kaggle.json -> ~/.kaggle/kaggle.json (chmod 600)
 #
-# Usage:  OUT_LOCAL=checkpoints/<name> TRAIN_EXTRA=--fp32 BS=4 ACCUM=4 LR=1e-4 ./kaggle_train.sh [EPOCHS]
+# Usage:  KAGGLE_USERNAME=<user> OUT_LOCAL=checkpoints/<name> TRAIN_EXTRA=--fp32 BS=4 ACCUM=4 LR=1e-4 ./kaggle_train.sh [EPOCHS]
+#         (KAGGLE_USERNAME may be omitted when ~/.kaggle/kaggle.json exists)
 # Output: $OUT_LOCAL/, kaggle_train.log (training stdout), kaggle_run/ (kernel source + metadata)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -15,7 +18,8 @@ BS="${BS:-4}"; ACCUM="${ACCUM:-4}"; LR="${LR:-1e-4}"
 OUT_LOCAL="${OUT_LOCAL:?set OUT_LOCAL (never reuse an existing checkpoint dir)}"
 K=.venv-kaggle/bin/kaggle
 [[ -e "$OUT_LOCAL" ]] && { echo "[local] ERROR: $OUT_LOCAL exists; refusing to overwrite"; exit 1; }
-USER_NAME=$(python3 -c 'import json,os; print(json.load(open(os.path.expanduser("~/.kaggle/kaggle.json")))["username"])')
+USER_NAME="${KAGGLE_USERNAME:-$(python3 -c 'import json,os; print(json.load(open(os.path.expanduser("~/.kaggle/kaggle.json")))["username"])' 2>/dev/null || true)}"
+[[ -n "$USER_NAME" ]] || { echo "[local] ERROR: set KAGGLE_USERNAME (new-style token has no username)"; exit 1; }
 DATA_SHA=$(python3 -c 'import json; print(json.load(open("data/MANIFEST.json"))["outputs"]["data/train.jsonl"][:12])')
 SLUG_DATA="romanized-nepali-sft-data"
 SLUG_KERNEL="romanized-nepali-sft-train"
