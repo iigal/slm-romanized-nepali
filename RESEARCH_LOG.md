@@ -2052,3 +2052,10 @@ account must accept the Gemma licence before download (403 GatedRepoError).
     the source has no licence).
   - We use <400M full fine-tuning on chat-style multi-turn data with spelling variants, CPU serving,
     and pairwise judging plus safety evaluation.
+
+### 2026-11-27: Request to Pant et al. for their exact test split
+
+- Emailed the corresponding authors asking for `test.jsonl` (sha256 `d656353e…`) privately, for
+  evaluation only: no training, no redistribution, to be verified against their published hash.
+- Until they reply, results on their benchmark use our approximation
+  (`data/external/build_pant_style.py`, Type B only) and are labelled as such.
