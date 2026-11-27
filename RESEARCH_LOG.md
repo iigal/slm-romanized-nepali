@@ -1499,3 +1499,9 @@ No further fetches will be made. The CMS snapshot of 2026-11-27 (checksums in
   those topics.
 - Each returned batch is ingested with `--prompt-file` pointing at its prompt, so the provenance
   links data to prompt.
+
+**Gemini model (user, 2026-11-27):** "4 neon in browser is used". The batches were generated in the
+Gemini web app in the browser, with a model the user calls "4 neon". This is recorded verbatim in
+`PROVENANCE.jsonl` (all 7 batches) and in the README. The official model identifier is not
+otherwise confirmed. Web-app generation has no fixed seed or API record, so the raw files are the
+reproducible artifact.

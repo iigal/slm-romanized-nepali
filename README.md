@@ -123,7 +123,7 @@ describes how each source was made and reviewed.
 | Agent-written conversations | `data/extra/agent_*.jsonl` | Written by Claude (Anthropic) subagents from the briefs in `data/gen/` and `RESEARCH_LOG.md` Appendix A, then rule-checked and reviewed | released with this repository |
 | Templated conversations | `data/extra/generated.jsonl` (from `data/backup/generated.before_clean.jsonl`) | Templates and handwritten lines in `data/gen/`, cleaned by `data/gen/clean_generated.py` | released with this repository |
 | Seed conversations | `data/seed_conversations.py` | Handwritten | released with this repository |
-| **Google Gemini-generated conversations** | `data/incoming/raw/gemini_*` → `data/extra/ext_gemini_*.jsonl` | **Generated with Google Gemini** and provided by the project author; spelling normalised and reviewed with `data/gen/ingest_external.py` | Generated with Google Gemini; use is subject to Google's Gemini terms of service |
+| **Google Gemini-generated conversations** | `data/incoming/raw/gemini_*` → `data/extra/ext_gemini_*.jsonl` | **Generated with Google Gemini** (web app; model reported as "4 neon") and provided by the project author; spelling normalised and reviewed with `data/gen/ingest_external.py` | Generated with Google Gemini; use is subject to Google's Gemini terms of service |
 | Sentence pairs | fetched by `data/fetch_hf.sh` | [nirajandhakal/Devnagari-Romanized-Pair](https://huggingface.co/datasets/nirajandhakal/Devnagari-Romanized-Pair) @ `e4a16f9` | Apache-2.0 |
 
 Base models: [SmolLM2](https://huggingface.co/HuggingFaceTB) (Hugging Face, Apache-2.0).
