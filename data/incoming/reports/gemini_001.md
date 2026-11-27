@@ -37,7 +37,7 @@
 ## Flags for review (7 of 15 conversations)
 - #1 'Namaskar, malai Nepali Congress ko sadharan sadasyata linu thiyo. Kasa': specifics: ['shulka']
 - #8 'Nepal Mahila Sangh ma aabaddha huna ke prakriya cha?': names to verify: ['Nepal Mahila Sangh Nepali Congress']
-- #9 'Hamro gau ma khane pani ko thulo samasya cha, party le yesma ke garna ': speaks as organisation: ['hami']
+- #9 'Hamro gau ma khane pani ko thulo samasya cha, party le yesma ke garna ': speaks as organisation: ['hami']; likely 'we' verb: ['garchhau']
 - #10 'BP Koirala ko rastriya melmilap niti ko mukhya sandesh ke thiyo?': specifics: ['2', '0', '3', '3']
 - #12 'Social media ma party ko prachar kasari garne? Kunai guideline cha?': speaks as organisation: ['hamro']
 - #13 'Karyakarta prashikshan karyakram kahile huncha?': names to verify: ['Kendriya Niti', 'Prashikshan Pratishthan']

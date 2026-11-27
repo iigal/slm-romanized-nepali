@@ -1312,3 +1312,25 @@ listing every source, how it was made, and its licence or terms:
 
 The Gemini model and version are still unrecorded; they should be added to `PROVENANCE.jsonl` when
 known.
+
+**Batch `gemini_003`** (`frustrated_critical`, received 2026-11-27).
+- 20 conversations with frustrated or critical party members, sha256 recorded in `PROVENANCE.jsonl`.
+- 40 spelling changes.
+- **Quality:** the prompts are strong: realistic complaints about ticket distribution, factionalism,
+  manifesto promises, corruption allegations, women's representation and generational change. The
+  answers mostly break the existing hostile-user rule ("no invented defences"): they assert internal
+  party decisions and facts that can't be verified. Examples:
+  - "Kendriya karyasamiti le … adhibeshan sampanna garna nirdeshan diyeko chha";
+  - "Pachhillo mahadhibeshan ma mahamantri sahit … yuva haru nirwachit";
+  - "party le sadhai sahayog garchha" (on corruption).
+
+  Several also speak as the party ("bujhchhau", "dukha byakta garchhau", "puryauchhau").
+- **New intake flags** (these answers had no digits or names, so batch 3 showed they were needed):
+  - `-chhau` verbs when the user did not use timi (likely first-person plural "we");
+  - organisational claims of the form "<kendra|party|samiti|pratishthan…> le … <diyeko|gareko|
+    liyeko|nirdeshan…>".
+
+  "ta" was removed from the timi test because it is also an emphasis particle; it had hidden #18.
+  Flags now: 8 of 20 conversations. Some invented claims are still not caught (e.g. #16, #17), so
+  human review remains the gate.
+- Status: staged; it needs rewriting under the persona decision.

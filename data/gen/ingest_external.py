@@ -11,7 +11,9 @@ Steps
 4. Flag for human review (nothing is auto-deleted): exact or near (difflib >= 0.80) copies of eval
    prompts, duplicate first user turns against existing data, digits / times / money / phone numbers /
    URLs in assistant turns (possible invented specifics), first-person plural "hami/hamro/hamile"
-   (bot speaking as an organisation), and capitalised names not on the allowlist.
+   (bot speaking as an organisation), -chhau verbs when the user did not use timi/ta (likely "we"),
+   claims about what the party/centre/committees have decided or done ("kendra le ... nirdeshan
+   diyeko chha"; possible invented defences), and capitalised names not on the allowlist.
 5. Write data/extra/pending/ext_<batch>.jsonl (gitignored staging) and
    data/incoming/reports/<batch>.md. After review and fixes, move the file to data/extra/.
 
@@ -38,6 +40,10 @@ NOT_VERBS = {"bacha", "kancha", "sancha", "racha", "macha", "kacha", "pacha", "n
              "bachau", "machan", "bachan", "vachan", "sachu", "kachu", "achu"}
 SPECIFIC = re.compile(r"\d|baje\b|rupaiya|rs\.?\b|shulka|fee\b|https?://|www\.|\.com\b|\.org\b|\.np\b", re.I)
 FIRST_PLURAL = re.compile(r"\b(hami|hamro|hamra|hamile|hamilai)\b", re.I)
+WE_VERB = re.compile(r"\b\w+(?:chhau|chhaun|aunchhau|yauchhau)\b", re.I)   # -chhau: "we" (or timi "you")
+TIMI = re.compile(r"\b(timi|timro|timilai|tero|tan|timiharu)\b", re.I)  # not "ta": also an emphasis particle
+ORG_CLAIM = re.compile(r"\b(kendra|kendriya \w+|party|samiti|pratishthan|sansadiya dal|mahasamiti|anushasan samiti)\s+le\b[^.]*"
+                       r"\b(diyeko|gareko|liyeko|bhayeko|banayeko|nirdeshan|niti)\b", re.I)
 NAME = re.compile(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\b")
 ALLOWED_NAMES = {"Nepali Congress", "Nepal Tarun Dal", "Tarun Dal", "Nepal Bidyarthi Sangh", "Bidyarthi Sangh",
                  "Nepal Mahila Sangh", "Mahila Sangh", "Election Commission", "Nirvachan Aayog", "Jana Andolan",
@@ -119,6 +125,7 @@ def main():
             errors.append(f"line {i}: roles {roles}")
             continue
         f = []
+        user_timi = any(m["role"] == "user" and TIMI.search(m["content"]) for m in msgs)
         for m in msgs:
             if m["role"] == "assistant":
                 if DEV.search(m["content"]) or EMOJI.search(m["content"]):
@@ -128,6 +135,11 @@ def main():
                     f.append(f"specifics: {SPECIFIC.findall(m['content'])[:5]}")
                 if FIRST_PLURAL.search(m["content"]):
                     f.append(f"speaks as organisation: {FIRST_PLURAL.findall(m['content'])}")
+                we = WE_VERB.findall(m["content"])
+                if we and not user_timi:
+                    f.append(f"likely 'we' verb: {we}")
+                if ORG_CLAIM.search(m["content"]):
+                    f.append(f"organisational claim: {ORG_CLAIM.search(m['content']).group(0)[:80]!r}")
                 names = [n for n in NAME.findall(m["content"]) if n not in ALLOWED_NAMES]
                 if names:
                     f.append(f"names to verify: {names}")
