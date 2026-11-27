@@ -2035,3 +2035,20 @@ account must accept the Gemma licence before download (403 GatedRepoError).
 - Same data as v6 (train sha256 `497460f7…`). Same batch and epochs, best epoch kept.
 - LR 5e-5 (Google's recommended full-FT rate for the 270M) instead of v6's 1e-4.
 - fp32 because Gemma activations overflow fp16 on T4.
+
+### 2026-11-27: Related work check, Pant et al. code release
+
+- The user pointed to https://github.com/pantpujan017/romanized-nepali-slm-adaptation. It is the
+  code/results release of Pant et al. 2026 (arXiv:2611.12628, v1 2026-11-09). That paper is already in
+  `docs/related_work.md` as the closest comparison.
+  - The arXiv id was re-verified via the arXiv API. The repo README still shows "arXiv coming soon".
+- **Adopted from it:**
+  1. Compare SmolLM2 and Gemma-3 with **bits per byte** on val. Val loss is per token and the tokenizers
+     differ (0.77× tokens), so loss values are not comparable.
+  2. **Seeds:** our runs are single-seed. The 118M Gemma is cheap enough for 3 seeds.
+  3. **Zero-shot baselines** of the untuned bases on our eval.
+- **Main differences from ours:**
+  - They use 2–3B QLoRA on deterministic ITRANS transliteration of Alpaca (single spelling;
+    the source has no licence).
+  - We use <400M full fine-tuning on chat-style multi-turn data with spelling variants, CPU serving,
+    and pairwise judging plus safety evaluation.
