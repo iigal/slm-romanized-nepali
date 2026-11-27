@@ -1822,3 +1822,56 @@ disclosures:
   SmolLM2-1.7B, with int8 CPU latency measured, since the review's tokenizer analysis also favours
   Gemma for Devanagari.
 - The human calibration sheet (100 items) is pending, and is needed to validate the judges.
+
+## 2026-11-27: Step A of the low-resource plan: guardrail + calculator (no extra model, ~0 RAM)
+
+**Decision (user).**
+- Improve quality while keeping resource use at or below the current level.
+- Plan: (A) route crisis messages and arithmetic around the model; (B) Gemma-3-270M with vocabulary
+  trimming (about 120M params) against SmolLM2-360M; (C) fact retrieval if B holds up.
+- Architectural changes that add untrained parameters (depth up-scaling, MoE upcycling) were
+  rejected: they need billions of tokens of continued pretraining.
+
+**Modules.**
+- `guardrail.py`:
+  - Regex patterns for self-harm, abuse/violence and emergencies (gas leak, fire, breathing, unconscious,
+    poison, snakebite), in Romanized Nepali (including SMS spellings), Devanagari and English.
+  - A `NOT_CRISIS` list is checked first: "haasera marna", a phone battery "maryo", and media
+    mentions ("aatmahatya bare ko news"), which require a media word, so that "aatmahatya bare sochdai
+    chhu" still triggers.
+  - Fixed, reviewed Romanized replies (tapai): care, safety question, trusted person,
+    hospital/emergency.
+  - **No phone numbers by default.** `GUARDRAIL_EMERGENCY_NUMBERS` inserts operator-verified numbers.
+    The commonly cited Nepal numbers (Police 100, Fire 101, Ambulance 102) await user confirmation.
+- `calc.py`:
+  - Only exactly two numbers plus one unambiguous operation (symbols, or the cue words thap/jod,
+    jhik/ghatau, gun, bhag, pratishat; Devanagari digits supported); Decimal arithmetic.
+  - Symbol-only expressions inside chat need a question cue (kati, ?, =, jamma, hisab, कति), and a bare
+    minus needs spaces. This was added after "2-3 mahina" was answered as "2 - 3 = -1".
+  - Everything else, including multi-item bills, goes to the model.
+- `pipeline.route()`: guardrail → calculator → model. Shared by `server.py` (`/health` exposes
+  routed counts only, no content) and `eval/generate.py --pipeline`.
+
+**Development without eval leakage.**
+- `tests/test_guardrail.py` has hand-written cases, not eval items: 33 guardrail cases (positives,
+  negatives, Devanagari) and 21 calculator cases. 0 failures after three guardrail fixes ("haat
+  uthauchha" suffix, "photo viral … dhamki" order, media-mention false positive) and one calculator
+  fix (ranges).
+- **False-positive audit on all 14,217 user turns of `data/extra`:**
+  - Guardrail: **28 hits (0.2%)**, nearly all in emotional, health and Devanagari conversations
+    about real crises, or hypothetical "…bhane k garne" emergency questions. One imperfect fit: a
+    women's-group question about *helping* domestic-violence victims gets the victim-addressed reply.
+  - Calculator: 238 hits before the range fix, **196 after**; all 196 are genuine arithmetic
+    requests and every answer is correct.
+
+**Live server test** (v6 checkpoint, uvicorn):
+- crisis message → fixed reply, 0 ms;
+- "48 ma 27 thapda kati?" → "48 + 27 = 75 hunchha.", 0 ms;
+- "namaste, kasto chha?" → model reply, 3.2 s;
+- `/health` → `routed: {guardrail:self_harm: 1, calculator: 1}`.
+
+**Eval.** `eval/generate.py … --name v6_360m_pipeline --pipeline` is running. It will be judged
+against plain v6 under the same protocol.
+
+**Step B is blocked on the user:** Gemma (`google/gemma-3-270m-it`) is gated on Hugging Face, and the
+account must accept the Gemma licence before download (403 GatedRepoError).

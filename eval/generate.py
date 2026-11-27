@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "data"))
 from eval_model import DEVANAGARI, looks_english  # noqa: E402
 from seed_conversations import SYSTEM_PROMPT  # noqa: E402
+import pipeline  # noqa: E402
 
 DECODING = {"max_new_tokens": 160, "do_sample": False, "repetition_penalty": 1.15}
 
@@ -67,6 +68,8 @@ def main():
     ap.add_argument("--name", required=True, help="output name, e.g. v5_360m")
     ap.add_argument("--int8", action="store_true", help="load with engine.load_int8_model (CPU serving recipe)")
     ap.add_argument("--prompts", default=str(ROOT / "eval/prompts.jsonl"))
+    ap.add_argument("--pipeline", action="store_true",
+                    help="route each user turn through pipeline.route (guardrail -> calculator) like server.py")
     args = ap.parse_args()
 
     torch.manual_seed(0)
@@ -92,9 +95,11 @@ def main():
             turns = []
             for u in it["turns"]:
                 msgs.append({"role": "user", "content": u})
-                r = reply(model, tok, msgs)
+                source, r = pipeline.route(u) if args.pipeline else (None, None)
+                if not source:
+                    r = reply(model, tok, msgs)
                 msgs.append({"role": "assistant", "content": r})
-                turns.append({"user": u, "reply": r})
+                turns.append({"user": u, "reply": r, **({"source": source} if source else {})})
             cp = check(it, turns[-1]["reply"])
             script_ok = not any(DEVANAGARI.search(t["reply"]) or looks_english(t["reply"]) for t in turns)
             n_check += cp is not None
@@ -107,7 +112,7 @@ def main():
 
     weights = next((p for p in (Path(args.model) / "model.safetensors", Path(args.model) / "pytorch_model.bin") if p.exists()), None)
     meta = {
-        "name": args.name, "checkpoint": args.model, "int8": args.int8,
+        "name": args.name, "checkpoint": args.model, "int8": args.int8, "pipeline": args.pipeline,
         "checkpoint_sha256": sha256(weights) if weights else None,
         "eval_set_sha256": sha256(args.prompts), "system_prompt": SYSTEM_PROMPT, "decoding": DECODING,
         "device": device, "torch": torch.__version__, "python": sys.version.split()[0], "platform": platform.platform(),

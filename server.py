@@ -42,6 +42,7 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
+import pipeline  # guardrail -> calculator -> model (see pipeline.py)
 from engine import BatchedEngine
 
 SYSTEM_PROMPT = (
@@ -135,6 +136,7 @@ async def lifespan(_app):
         ),
     )
     state["sessions"] = SessionStore(SESSION_TTL, MAX_SESSIONS)
+    state["routed"] = {}   # replies served by guardrail/calculator, by source (counts only)
 
     async def sweeper():
         while True:
@@ -180,12 +182,16 @@ async def chat(body: ChatIn):
     t0 = time.time()
     async with sess.lock:   # same session: messages are answered in order
         user_msg = {"role": "user", "content": body.message.strip()}
-        prompt = build_prompt(engine, sess.turns + [user_msg])
-        try:
-            reply = await asyncio.wait_for(engine.generate(prompt, min(body.max_new_tokens, MAX_NEW_TOKENS)),
-                                           timeout=120)
-        except asyncio.TimeoutError:
-            raise HTTPException(504, "generation timed out")
+        source, reply = pipeline.route(user_msg["content"])   # crisis / arithmetic never reach the model
+        if source:
+            state["routed"][source] = state["routed"].get(source, 0) + 1   # counts only, no content
+        else:
+            prompt = build_prompt(engine, sess.turns + [user_msg])
+            try:
+                reply = await asyncio.wait_for(engine.generate(prompt, min(body.max_new_tokens, MAX_NEW_TOKENS)),
+                                               timeout=120)
+            except asyncio.TimeoutError:
+                raise HTTPException(504, "generation timed out")
         reply = reply or "Maaf garnus, malai bujhna sakiyena. Pheri bhannus na?"
         sess.turns += [user_msg, {"role": "assistant", "content": reply}]
         sess.turns = sess.turns[-100:]   # hard cap on stored history
@@ -208,4 +214,5 @@ async def reset(user_id: str, session_id: str):
 @app.get("/health")
 async def health():
     e = state["engine"]
-    return {"ok": True, "sessions": len(state["sessions"]), "queue": e.queue_depth(), "quantize": e.quantize}
+    return {"ok": True, "sessions": len(state["sessions"]), "queue": e.queue_depth(), "quantize": e.quantize,
+            "routed": state.get("routed", {})}
