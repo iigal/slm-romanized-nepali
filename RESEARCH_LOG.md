@@ -1505,3 +1505,11 @@ Gemini web app in the browser, with a model the user calls "4 neon". This is rec
 `PROVENANCE.jsonl` (all 7 batches) and in the README. The official model identifier is not
 otherwise confirmed. Web-app generation has no fixed seed or API record, so the raw files are the
 reproducible artifact.
+
+**Gemini model, confirmed (user screenshot, 2026-11-27).** The Gemini web app's model picker shows
+"Deeper analysis — **4 Neon**" selected. The other options are "Everyday help — 4 Hydrogen",
+"Code & complex work — 4 Carbon" (locked) and "Auto"; there is also a "Thinking level" submenu.
+- Generator for all 7 batches: **Gemini 4 Neon (Deeper analysis tier), web app**.
+- The thinking level is not recorded.
+- The screenshot shows the current selection; that the earlier batches used the same setting is the
+  user's statement.
