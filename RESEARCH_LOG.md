@@ -1659,3 +1659,12 @@ alternative is an AI Studio API key.
   with memory cuts (BS 1, gradient checkpointing, shorter max-len) the observed speed of over 1 min
   per step means about 1,000 steps would exceed one session's ~12 h limit, and `train.py` has no
   resume. CPU training on Colab is not viable for this setup.
+
+**Decision (user): auto-retry the T4.** `colab_retry.sh` wraps `colab_train.sh` and retries only
+failures that happen *before* training starts (for example a 503 on session creation): every 30 min,
+up to 24 attempts (12 h). Once training has started, the outcome is final.
+- Started 2026-11-27 with `OUT_LOCAL=checkpoints/smollm2-360m-nepali-v6 TRAIN_EXTRA=--fp32 BS=4
+  ACCUM=4 LR=1e-4 ./colab_retry.sh T4 3 24 1800`.
+- Attempts are logged to `colab_retry.log`.
+- Each attempt uploads the *current* `data/train.jsonl`, so the data v6 trains on is whatever the
+  manifest shows when training starts; it will be recorded then.
