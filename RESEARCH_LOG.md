@@ -1443,3 +1443,7 @@ A second pass (one agent) is restoring verified facts where the first pass defer
 each with its source URL and source type, paraphrased, no current office-bearers. Output:
 `data/incoming/other_parties/`. Purpose: correct, respectful answers about other parties, in line
 with the "never attack other parties" rule.
+
+**Access revoked (2026-11-27).** The project owner revoked server access after the public CMS fetch.
+No further fetches will be made. The CMS snapshot of 2026-11-27 (checksums in
+`data/incoming/cms_public/MANIFEST_2026-11-27.json`) is the only CMS-derived source.
