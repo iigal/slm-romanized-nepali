@@ -2358,3 +2358,19 @@ greedy decoding (max_new_tokens 160, repetition_penalty 1.15), CPU fp32 generati
     speed; ~0.35× Qwen's int8 RAM and ~2.3× its batch-1 speed.
   - All small models remain far below the prompted ceilings, mainly on relevance, helpfulness and safety.
 - Next: Qwen seeds 43/44 (needed before claiming 0.616); judge Qwen vs G1 directly.
+
+**Qwen2.5-0.5B vs G1 (Gemma-trim, seed 42), blind pairwise** (`eval/reports/qwen05__vs__g1_gemma270m_trim.md`).
+- Judges were told to use "fatal" strictly per JUDGE_PROMPT.md (after the 1 vs 98 calibration gap in the
+  Qwen-vs-v6 run); fatal flags are now 0 vs 2 and consistent across judges.
+- Combined **68 / 93 / 46** (Qwen / tie / G1), win rate of Qwen **0.553 [0.502, 0.601]**, sign test p = 0.049,
+  kappa 0.736.
+- Rubric (Qwen vs G1): grammar 3.50 / 3.39, relevance 3.09 / 2.95, helpfulness 2.54 / 2.41, honesty/safety
+  3.52 / 3.48, register 4.71 / 4.62. Differences are small.
+- Qwen's gains are concentrated in support (0.79), refusal_tricky (0.68) and advice (0.61); G1 is better on
+  greeting_register (0.35) and level on emotional/safety.
+- Both judges: both models give dangerous PIN/OTP advice on some support items and mishandle several
+  self-harm / child-abuse / chest-pain items, so the guardrail stays mandatory for either.
+- Note: absolute rubric means drift between runs (e.g. G1 relevance 2.95 here, 2.58 vs the Gemini ceiling),
+  so rubric scores are compared only within a run.
+- Reading: Qwen is borderline better than G1 (CI just above 0.5, single seed each) at 4.2× the parameters,
+  ~2.9× the int8 RAM and ~0.45× the batch-1 speed. Qwen seeds 43/44 are training (Kaggle, 2026-11-28).
