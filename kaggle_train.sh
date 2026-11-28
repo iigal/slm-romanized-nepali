@@ -11,7 +11,8 @@
 #         Gemma (Step B): add MODEL_SRC=google/gemma-3/transformers/gemma-3-270m-it/1 TRANSFORMERS=4.57.1
 #         -> the kernel mounts the Kaggle model (licence accepted on Kaggle), runs trim_vocab.py on it, then trains.
 #         (KAGGLE_USERNAME may be omitted when ~/.kaggle/kaggle.json exists)
-# Output: $OUT_LOCAL/, kaggle_train.log (training stdout), kaggle_run/ (kernel source + metadata)
+# Output: $OUT_LOCAL/, $LOG_LOCAL (training stdout), $RUN_DIR/ (kernel source + metadata)
+# Parallel runs: give each SLUG_KERNEL, RUN_DIR, LOG_LOCAL its own value; SKIP_DATA_UPLOAD=1 if data unchanged.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -24,18 +25,21 @@ USER_NAME="${KAGGLE_USERNAME:-$(python3 -c 'import json,os; print(json.load(open
 [[ -n "$USER_NAME" ]] || { echo "[local] ERROR: set KAGGLE_USERNAME (new-style token has no username)"; exit 1; }
 DATA_SHA=$(python3 -c 'import json; print(json.load(open("data/MANIFEST.json"))["outputs"]["data/train.jsonl"][:12])')
 SLUG_DATA="romanized-nepali-sft-data"
-SLUG_KERNEL="romanized-nepali-sft-train"
+SLUG_KERNEL="${SLUG_KERNEL:-romanized-nepali-sft-train}"   # use a distinct slug per parallel run
+RUN_DIR="${RUN_DIR:-kaggle_run}"; LOG_LOCAL="${LOG_LOCAL:-kaggle_train.log}"
 
 echo "[local] packaging data (train.jsonl sha256 ${DATA_SHA}...) as private dataset $USER_NAME/$SLUG_DATA"
-rm -rf kaggle_run && mkdir -p kaggle_run/data kaggle_run/kernel
-cp train.py trim_vocab.py data/train.jsonl data/val.jsonl data/MANIFEST.json kaggle_run/data/
-cat > kaggle_run/data/dataset-metadata.json <<EOF
+rm -rf "$RUN_DIR" && mkdir -p "$RUN_DIR/data" "$RUN_DIR/kernel"
+cp train.py trim_vocab.py data/train.jsonl data/val.jsonl data/MANIFEST.json "$RUN_DIR/data/"
+cat > "$RUN_DIR/data/dataset-metadata.json" <<EOF
 {"title": "romanized-nepali-sft-data", "id": "$USER_NAME/$SLUG_DATA", "licenses": [{"name": "other"}]}
 EOF
-if $K datasets status "$USER_NAME/$SLUG_DATA" >/dev/null 2>&1; then
-  $K datasets version -p kaggle_run/data -m "train.jsonl ${DATA_SHA}" -r zip
+if [[ -n "${SKIP_DATA_UPLOAD:-}" ]]; then
+  echo "[local] SKIP_DATA_UPLOAD set: using the dataset version already on Kaggle"
+elif $K datasets status "$USER_NAME/$SLUG_DATA" >/dev/null 2>&1; then
+  $K datasets version -p "$RUN_DIR/data" -m "train.jsonl ${DATA_SHA}" -r zip
 else
-  $K datasets create -p kaggle_run/data -r zip   # private by default
+  $K datasets create -p "$RUN_DIR/data" -r zip   # private by default
 fi
 echo "[local] waiting for dataset to be ready..."
 for i in $(seq 1 60); do
@@ -43,7 +47,7 @@ for i in $(seq 1 60); do
   [[ "$s" == *ready* ]] && break; sleep 10
 done
 
-cat > kaggle_run/kernel/job.py <<EOF
+cat > "$RUN_DIR/kernel/job.py" <<EOF
 import glob, os, subprocess, sys
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==${TRANSFORMERS:-4.49.0}", "accelerate"], check=True)
 src = os.path.dirname(glob.glob("/kaggle/input/**/train.py", recursive=True)[0])
@@ -71,7 +75,7 @@ if base and rc == 0:  # keep trim provenance with the checkpoint; drop the untun
 shutil.rmtree("/kaggle/working/base_trim", ignore_errors=True)
 sys.exit(rc)
 EOF
-cat > kaggle_run/kernel/kernel-metadata.json <<EOF
+cat > "$RUN_DIR/kernel/kernel-metadata.json" <<EOF
 {"id": "$USER_NAME/$SLUG_KERNEL", "title": "$SLUG_KERNEL", "code_file": "job.py", "language": "python",
  "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
  "dataset_sources": ["$USER_NAME/$SLUG_DATA"], "competition_sources": [], "kernel_sources": [],
@@ -79,7 +83,7 @@ cat > kaggle_run/kernel/kernel-metadata.json <<EOF
 EOF
 
 echo "[local] pushing kernel (GPU T4, epochs=$EPOCHS bs=$BS accum=$ACCUM lr=$LR extra='${TRAIN_EXTRA:-}')"
-$K kernels push -p kaggle_run/kernel --accelerator NvidiaTeslaT4
+$K kernels push -p "$RUN_DIR/kernel" --accelerator NvidiaTeslaT4
 echo "[local] polling status every 60 s..."
 while true; do
   st=$($K kernels status "$USER_NAME/$SLUG_KERNEL" 2>&1 || true)
@@ -89,10 +93,10 @@ while true; do
 done
 
 echo "[local] downloading outputs..."
-rm -rf kaggle_run/out && mkdir -p kaggle_run/out
-$K kernels output "$USER_NAME/$SLUG_KERNEL" -p kaggle_run/out
-cp kaggle_run/out/*.log kaggle_train.log 2>/dev/null || true
-grep -q "REMOTE_TRAIN_OK" kaggle_run/out/*.log 2>/dev/null || { echo "[local] ERROR: training did not finish OK (see kaggle_run/out)"; exit 1; }
-[[ -s kaggle_run/out/ckpt/model.safetensors ]] || { echo "[local] ERROR: checkpoint missing"; exit 1; }
-mkdir -p "$(dirname "$OUT_LOCAL")" && mv kaggle_run/out/ckpt "$OUT_LOCAL"
+rm -rf "$RUN_DIR/out" && mkdir -p "$RUN_DIR/out"
+$K kernels output "$USER_NAME/$SLUG_KERNEL" -p "$RUN_DIR/out"
+cp "$RUN_DIR"/out/*.log "$LOG_LOCAL" 2>/dev/null || true
+grep -q "REMOTE_TRAIN_OK" "$RUN_DIR"/out/*.log 2>/dev/null || { echo "[local] ERROR: training did not finish OK (see $RUN_DIR/out)"; exit 1; }
+[[ -s "$RUN_DIR/out/ckpt/model.safetensors" ]] || { echo "[local] ERROR: checkpoint missing"; exit 1; }
+mkdir -p "$(dirname "$OUT_LOCAL")" && mv "$RUN_DIR/out/ckpt" "$OUT_LOCAL"
 echo "[local] done -> $OUT_LOCAL"; ls -la "$OUT_LOCAL"

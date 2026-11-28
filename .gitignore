@@ -23,3 +23,4 @@ kaggle_run/
 data/external/raw/
 data/external/*.jsonl
 *.local.md
+kaggle_run_*/
