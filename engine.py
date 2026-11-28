@@ -99,17 +99,24 @@ def _smooth(model, texts, tok, alpha):
     finally:
         for h in hooks:
             h.remove()
+    # Gemma 3: the MLP input norm is pre_feedforward_layernorm (post_attention_layernorm normalises the
+    # attention *output*), and RMSNorm scales by (1 + weight), so the scale is folded into (1 + w).
+    gemma = getattr(model.config, "model_type", "").startswith("gemma")
     for i, l in enumerate(layers):
         a, mlp = l.self_attn, l.mlp
+        mlp_norm = l.pre_feedforward_layernorm if gemma else l.post_attention_layernorm
         for key, lins, norm_w, prev in (((i, "qkv"), [a.q_proj, a.k_proj, a.v_proj], l.input_layernorm.weight, None),
-                                        ((i, "gu"), [mlp.gate_proj, mlp.up_proj], l.post_attention_layernorm.weight, None),
+                                        ((i, "gu"), [mlp.gate_proj, mlp.up_proj], mlp_norm.weight, None),
                                         ((i, "down"), [mlp.down_proj], None, mlp.up_proj.weight)):
             wmax = torch.stack([lin.weight.abs().amax(0) for lin in lins]).amax(0).clamp_min(1e-5)
             s = (amax[key].clamp_min(1e-5) ** alpha / wmax ** (1 - alpha)).clamp_min(1e-5)
             for lin in lins:
                 lin.weight.mul_(s)
             if norm_w is not None:
-                norm_w.div_(s)
+                if gemma:
+                    norm_w.copy_((1 + norm_w) / s - 1)
+                else:
+                    norm_w.div_(s)
             else:
                 prev.div_(s[:, None])
 

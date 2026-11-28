@@ -2149,3 +2149,30 @@ account must accept the Gemma licence before download (403 GatedRepoError).
   - the model is weaker than v6 on formal transliteration.
 - Next: a 3-seed rerun of G1 (cheap at 22 min each), int8 for Gemma, and the human calibration sheet
   for this pair.
+
+### 2026-11-28: SmoothQuant int8 adapted to Gemma 3
+
+**Two architecture differences, fixed in `engine._smooth`.**
+1. Gemma's MLP input norm is `pre_feedforward_layernorm`. Its `post_attention_layernorm` normalises
+   the attention output.
+2. Gemma's RMSNorm scales by `(1 + weight)`, so the smoothing scale is folded as
+   `w ← (1 + w)/s − 1`.
+
+- The SmolLM2 path is unchanged.
+- Smoothing alone is lossless on both models: max |logit diff| 1.3e-4 (G1) and 7.5e-5 (v6); top-1
+  agreement 100%.
+- Without these fixes, the recipe would have scaled the wrong norm and silently changed Gemma's
+  outputs.
+
+**G1 CPU benchmark** (`eval/reports/bench_cpu_g1_int8.md`, 4 threads).
+
+| variant | peak RSS serving | warm RSS | batch 1 | batch 8 | agreement with fp32 (cos / top-1) |
+|---|---|---|---|---|---|
+| fp32 | 951 MB | 728 MB | 34.3 tok/s | 119.3 tok/s | reference |
+| **int8** (all down_proj fp32) | **687 MB** | **524 MB** | 31.2 tok/s | 136.1 tok/s | 0.9942 / 0.943 |
+| int8-fast | 624 MB | 474 MB | 32.1 tok/s | 140.2 tok/s | 0.9711 / 0.872 (garbled probe reply) |
+
+- int8 build: 9.5 s, with a peak of 952 MB once (then cached).
+- **Serving recommendation:** G1 + int8 (default recipe). Total process ≈ 0.7 GB peak, vs 2.3 GB for
+  v6 in fp32 and ~1.2 GB for v6 int8 (2026 recipe notes).
+- int8-fast is rejected for G1.
