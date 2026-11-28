@@ -2322,3 +2322,39 @@ greedy decoding (max_new_tokens 160, repetition_penalty 1.15), CPU fp32 generati
   - Qwen is 494M params (4.2× G1). The quality/efficiency trade-off needs its CPU RAM and tok/s (bench pending).
 - Reading: at this data scale quality still rises with size across families. Qwen-0.5B is the best judged model;
   G1 remains the best quality-per-parameter and per-MB.
+
+**Qwen: remaining numbers.**
+- Pipeline (guardrail + calculator): **auto-checks 14/41** (`eval/outputs/qwen05_pipeline.jsonl`).
+- BPB: val **0.863** (G1 0.951–0.957, v6 1.002); Pant-style Type B **2.466** (G1 2.593, v6 2.355; 999 items, 1 over
+  max length). Tokens per reply byte: 0.361 val (G1 0.319, v6 0.383).
+- Checkpoint: 494.0M params, fp16 safetensors 988 MB, sha256 `7e60e7b2…`.
+- Template note: Qwen's chat template inserts its default system prompt when none is given (~18% of rows have
+  none); `train.encode` does not, matching the earlier SmolLM2 treatment, and 0 mismatches on rows with a system prompt.
+- CPU (`eval/reports/bench_cpu_qwen05.md`, 4 threads, SmoothQuant int8 recipe unchanged):
+
+  | variant | peak RSS serving | batch 1 | batch 8 | agreement with fp32 (cos / top-1) |
+  |---|---|---|---|---|
+  | fp32 | 3,158 MB | 13.1 tok/s | 33.0 tok/s | reference |
+  | int8 | 1,963 MB | 14.3 tok/s | 42.1 tok/s | 0.999 / 0.965 |
+
+  int8 gives little speed-up on Qwen (1.09–1.28×); RAM is the main saving.
+
+### Model ladder (eval v2, 207 items, CPU fp32 unless noted, single seed unless noted)
+
+| model | params | val BPB | auto-checks (plain / pipeline) | judged vs v6 (win rate) | peak RSS fp32 / int8 | tok/s batch 1 fp32 |
+|---|---|---|---|---|---|---|
+| SmolLM2-135M SFT | 135M | 1.154 | 6 / 9 | 0.401 [0.353, 0.449] | – | – |
+| **Gemma-3-270M trim SFT (G1)**, 3 seeds | **118.5M** | 0.951–0.957 | 8, 5, 8 / 11 | **0.539 [0.498, 0.579]** pooled | **951 / 687 MB** | **30.1** |
+| SmolLM2-360M SFT (v6) | 362M | 1.002 | 10 / 12 | 0.5 (reference) | 2,337 MB / – | 13.8 |
+| Qwen2.5-0.5B SFT | 494M | **0.863** | **12 / 14** | **0.616 [0.565, 0.664]** | 3,158 / 1,963 MB | 13.1 |
+| Claude Opus 5.5, prompted | – | – | 40 / – | vs G1: 0.957 | – | – |
+| Gemini 4 Neon (Low), prompted | – | – | 39 / – | vs G1: 0.966 | – | – |
+| untuned bases (4 models) | – | 2.77–3.35 | 1–3 / – | – | – | – |
+
+- Reading:
+  - Quality still rises with size at this data scale: Qwen-0.5B is the best small model on BPB, auto-checks
+    and judged quality.
+  - G1 gives the best quality per parameter and per MB: non-inferior to v6 at 0.41× its RAM and 2.2× its
+    speed; ~0.35× Qwen's int8 RAM and ~2.3× its batch-1 speed.
+  - All small models remain far below the prompted ceilings, mainly on relevance, helpfulness and safety.
+- Next: Qwen seeds 43/44 (needed before claiming 0.616); judge Qwen vs G1 directly.
