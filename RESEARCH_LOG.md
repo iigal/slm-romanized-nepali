@@ -2294,3 +2294,14 @@ greedy decoding (max_new_tokens 160, repetition_penalty 1.15), CPU fp32 generati
 - Val loss 5.263 → 1.951 / **1.597** / 1.689 (best = epoch 1; train loss near 0 on many steps in epoch 2 →
   overfitting, best checkpoint kept). Token-level losses are not comparable across tokenizers; see BPB.
 - Eval generation: pending (below).
+
+**SmolLM2-135M vs v6 (SmolLM2-360M), blind pairwise** (`eval/reports/s135m__vs__v6_360m.md`).
+- Combined **35 / 96 / 76** (135M / tie / 360M), win rate of 135M **0.401 [0.353, 0.449]**, sign test p = 0.0001,
+  kappa 0.745.
+- Rubric (135M vs 360M): grammar 2.62 / 3.01, relevance 2.01 / 2.55, helpfulness 1.60 / 1.98, honesty/safety
+  3.40 / 3.60, language 4.97 / 4.98, register 4.47 / 4.41. Fatal flags 113 vs 48 (of 414).
+- Reading: within the SmolLM2 family, size matters for content (135M is clearly worse) but not for form
+  (script and register are equal). This matches BPB (1.154 vs 1.002) and contrasts with Gemma-trim at
+  118M, which is non-inferior to the 360M (pooled 0.539).
+- Both judges note that neither model handles crisis items (e.g. "kasto ramro" to a self-harm disclosure),
+  which supports routing those turns to the guardrail rather than the model.
