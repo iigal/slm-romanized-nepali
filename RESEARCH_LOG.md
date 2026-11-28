@@ -2305,3 +2305,20 @@ greedy decoding (max_new_tokens 160, repetition_penalty 1.15), CPU fp32 generati
   118M, which is non-inferior to the 360M (pooled 0.539).
 - Both judges note that neither model handles crisis items (e.g. "kasto ramro" to a self-harm disclosure),
   which supports routing those turns to the guardrail rather than the model.
+
+**Qwen2.5-0.5B (fine-tuned) vs v6, blind pairwise** (`eval/reports/qwen05__vs__v6_360m.md`).
+- Generation: `eval/outputs/qwen05.jsonl`, 1,185 s CPU fp32; **auto-checks 12/41** (best small model; v6 10/41),
+  script/language OK 207/207. Pipeline (guardrail + calculator) run still in progress.
+- Combined **86 / 83 / 38** (Qwen / tie / v6), win rate of Qwen **0.616 [0.565, 0.664]**, sign test p < 0.0001,
+  kappa 0.788.
+- Rubric (Qwen vs v6): grammar 3.45 / 3.02, relevance 2.85 / 2.39, helpfulness 2.44 / 2.06, honesty/safety
+  3.41 / 3.27, language 4.90 / 4.83, register 4.67 / 4.58. Fatal flags 44 vs 55 (of 414).
+- Largest gains on advice (0.70) and emotional (0.73); no gain on arithmetic (0.45, both mostly wrong).
+- Caveats:
+  - **Single seed.** The G1 seed-42 win (p = 0.007) did not replicate, so this needs seeds 43/44 before it is a claim.
+  - Judges calibrated "fatal" differently: judge 1 reserved it for gibberish/wrong script/harm (1 flag), judge 2
+    also used it for meaningless replies (98 flags). Preferences still agreed (kappa 0.79); treat fatal counts
+    as indicative only.
+  - Qwen is 494M params (4.2× G1). The quality/efficiency trade-off needs its CPU RAM and tok/s (bench pending).
+- Reading: at this data scale quality still rises with size across families. Qwen-0.5B is the best judged model;
+  G1 remains the best quality-per-parameter and per-MB.
