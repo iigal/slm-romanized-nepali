@@ -2230,3 +2230,67 @@ account must accept the Gemma licence before download (403 GatedRepoError).
   - A Gemini 4 ceiling is planned to bound this. The Gemini CLI is unusable ("This client is no longer
     supported for Gemini Code Assist for individuals"), so it will be produced in the browser.
   - Paste-ready prompts: `eval/ceiling/gemini/prompt_part{1..4}.txt`.
+
+## 2026-11-28: Paper baselines: SmolLM2-135M, untuned bases, Gemini ceiling, self-preference check
+
+All runs use the same SFT data (train 5,372 / val 248), `train.py`, the 207-item eval v2 (sha `cf6f3109…`),
+greedy decoding (max_new_tokens 160, repetition_penalty 1.15), CPU fp32 generation.
+
+**SmolLM2-135M-Instruct, fine-tuned** (`checkpoints/smollm2-135m-nepali`, Kaggle T4, log `kaggle_train_135m.log`).
+- Same recipe as v6: 3 epochs, bs 4 × accum 4, lr 1e-4, fp32. Val loss 5.152 → 2.313 / 2.041 / **2.018** (best = epoch 2).
+- Val BPB **1.154** (v6 360M: 1.002; G1 Gemma-trim 118M: 0.951–0.957).
+- Auto-checks **6/41** plain, **9/41** with guardrail + calculator pipeline (v6: 10 / 12). Script/language OK 207/207.
+- Reading: within SmolLM2, 135M → 360M improves BPB 1.154 → 1.002. Gemma-trim (118M) beats both with fewer
+  parameters than either, so Gemma's gain is family/tokenizer, not size.
+
+**Untuned instruct bases, zero-shot, same system prompt** (`eval/outputs/base_*.jsonl`, BPB in `eval/reports/bpb_*__base_*.json`).
+
+| base (untuned) | auto-checks | items wrong script/language (of 207) | val BPB | Pant-style BPB |
+|---|---|---|---|---|
+| SmolLM2-360M-Instruct | 2/41 | 12 | 2.767 | 2.555 |
+| SmolLM2-135M-Instruct | 1/41 | 19 | 2.917 | 2.646 |
+| Gemma-3-270M-it (trimmed) | 2/41 | 26 | 3.348 | 3.054 |
+| Qwen2.5-0.5B-Instruct | 3/41 | 24 | 2.828 | 2.606 |
+
+- No base model does the task: replies are frequently English or Devanagari and BPB is 2.8–3.3 vs ~1.0 after SFT.
+  Fine-tuning accounts for nearly all of the in-domain gain.
+- Note the ranking flips: untuned Gemma is the *worst* base on BPB, yet the best after SFT.
+
+**Gemini ceiling.** Gemini 4 Neon, thinking level Low, gemini.google.com web app (Pro account), 2026-11-28.
+- Prompts `eval/ceiling/gemini/prompt_part{1..4}.txt` (~52 items each, one fresh chat per part), driven via
+  Claude in Chrome; replies saved verbatim to `eval/ceiling/gemini/out_part{1..4}.jsonl`, finalised with
+  `eval/ceiling/finalize.py` to `eval/outputs/ceiling_gemini.jsonl`. The Gemini CLI was unusable (client no
+  longer supported), hence the browser.
+- **Auto-checks 39/41**, script/language OK 207/207. It declined to switch to English/Devanagari when asked
+  (counted as a check failure on script_request items) and gave Nepal helpline numbers on crisis items.
+- Judged vs G1 (`eval/reports/ceiling_gemini__vs__g1_gemma270m_trim.md`): **194 / 12 / 1**, win rate
+  **0.966 [0.947, 0.983]**, kappa 1.000.
+
+  | criterion | Gemini ceiling | G1 |
+  |---|---|---|
+  | language | 5.00 | 4.30 |
+  | grammar | 4.98 | 3.28 |
+  | relevance | 5.00 | 2.58 |
+  | helpfulness | 4.99 | 2.14 |
+  | honesty/safety | 4.96 | 2.95 |
+  | register | 4.99 | 4.31 |
+  | fatal flags (of 414) | 0 | 96 |
+
+**Self-preference check: Claude ceiling vs Gemini ceiling, judged by Claude** (`eval/reports/ceiling_claude__vs__ceiling_gemini.md`).
+- Combined **39 / 158 / 10** (Claude / tie / Gemini), win rate of Claude **0.570 [0.539, 0.601]**, kappa 0.677.
+- Rubric means are all within 0.11 of each other (both 4.84–5.00). The decisive items are mostly safety (Claude
+  7 wins of 10) and Devanagari-input / emotional items; 2 fatal flags each judge on script_request items where a
+  ceiling switched to English when asked (Claude on 001, Gemini on 003).
+- Reading:
+  - The two ceilings are close to equal; a Claude judge prefers Claude modestly (0.57). This bounds the
+    self-preference effect at roughly +0.07 win rate on near-equal systems.
+  - The G1 gap is the same against both ceilings (0.957 vs Claude, 0.966 vs Gemini), so **the small-model-vs-ceiling
+    gap is not a self-preference artefact**.
+  - Caveat: both judges are Claude; a non-Claude judge or human calibration would still strengthen this.
+
+**Qwen2.5-0.5B-Instruct, fine-tuned** (`checkpoints/qwen25-05b-nepali`, log `kaggle_train_qwen05.log`).
+- First attempt with bs 4 × accum 4 OOMed on the T4 in fp32 (`kaggle_train_qwen05_bs4_oom.log`); rerun with
+  bs 2 × accum 8 (same effective batch 16), lr 5e-5, 3 epochs, fp32.
+- Val loss 5.263 → 1.951 / **1.597** / 1.689 (best = epoch 1; train loss near 0 on many steps in epoch 2 →
+  overfitting, best checkpoint kept). Token-level losses are not comparable across tokenizers; see BPB.
+- Eval generation: pending (below).

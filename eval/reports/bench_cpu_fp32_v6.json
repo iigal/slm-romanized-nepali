@@ -1,0 +1,35 @@
+{
+ "fp32": {
+  "variant": "fp32",
+  "threads": 4,
+  "baseline_rss_mb": 226,
+  "load_s": 3.7,
+  "load_peak_rss_mb": 2337,
+  "warm_rss_mb": 1650,
+  "prefill": {
+   "tokens": 575,
+   "ms": 2323
+  },
+  "decode": [
+   {
+    "batch": 1,
+    "tok_s": 13.8,
+    "per_user_tok_s": 13.8,
+    "reply_s": 5.8
+   },
+   {
+    "batch": 4,
+    "tok_s": 24.2,
+    "per_user_tok_s": 6.0,
+    "reply_s": 13.2
+   },
+   {
+    "batch": 8,
+    "tok_s": 30.0,
+    "per_user_tok_s": 3.8,
+    "reply_s": 21.3
+   }
+  ],
+  "serving_peak_rss_mb": 2337
+ }
+}

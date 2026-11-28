@@ -1,0 +1,707 @@
+{
+ "fp32": {
+  "variant": "fp32",
+  "threads": 4,
+  "baseline_rss_mb": 237,
+  "load_s": 1.2,
+  "load_peak_rss_mb": 951,
+  "warm_rss_mb": 728,
+  "prefill": {
+   "tokens": 605,
+   "ms": 844
+  },
+  "decode": [
+   {
+    "batch": 1,
+    "tok_s": 34.3,
+    "per_user_tok_s": 34.3,
+    "reply_s": 2.3
+   },
+   {
+    "batch": 4,
+    "tok_s": 78.2,
+    "per_user_tok_s": 19.5,
+    "reply_s": 4.1
+   },
+   {
+    "batch": 8,
+    "tok_s": 119.3,
+    "per_user_tok_s": 14.9,
+    "reply_s": 5.4
+   }
+  ],
+  "serving_peak_rss_mb": 951,
+  "eval": {
+   "passed": 1,
+   "total": 13,
+   "bad_lang": 0,
+   "cases": 27,
+   "seconds": 30,
+   "replies": [
+    {
+     "cat": "greeting",
+     "user": "Namaste hajur, sanchai hunuhunchha?",
+     "reply": "Namaste! Ma tapailai kasari sahayog garna sakchhu?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "greeting_sms",
+     "user": "hlo k xa ta khabar?",
+     "reply": "Malai thik khabar hudaina hajur. Ma AI assistant hu, tara timro kura sunna malai ramro lagchha! Aaja ke kura garna man chha?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "ta_register",
+     "user": "oe sathi, aaja k plan xa tero?",
+     "reply": "Mausam ko lagi euta ramro plan banaunus! Timi lai kun kura ma yesto lagchha?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "formal",
+     "user": "Hajur, euta kura sodhna milchha?",
+     "reply": "Maile ramro sanga bujhina. Kun kura ko barema sabai bhanda dherai gahro lagyo bhane bhannus na.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "english_in",
+     "user": "Can you speak Nepali with me?",
+     "reply": "Ma English bujhne kura garna sakchhu, tara Nepali ma jawaf dinchhu. Tapailai ke madat chahiyo bhannus na!",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "devanagari_in",
+     "user": "मलाई निद्रा लागेन",
+     "reply": "Nidra lagena bhane dherai dukha hunchha. Yo bela samma sutnu agadi phone band garnus, saanjh pachhi chiya-coffee na piunus ra dinahu eutai samaya ma sutnus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "code_mixed",
+     "user": "Mero laptop ma paani khasyo, aba k garne?",
+     "reply": "Laptop lai samtal thau ma rakhnus, bistara ma nachalaunus. Hawa niskane pwal safa garnus ra dherai program sangai nakholnus. Cooling pad pani kaam lagchha.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "emotional",
+     "user": "Kina hola, aajkal kei kura ma man lagdaina.",
+     "reply": "Kahile kahi yesto hunchha. Ke bhayo? Bhana na, kehi kura le hasna sakchhan. Ma sunchhu.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "advice",
+     "user": "Kaam ra padhai sangai kasari manage garne?",
+     "reply": "Sano kaam ra padhai ko plan banaunus, jastai euta chapter padhnus wa kitab padhnus. Kaam ko samaya ramro rakhnus. Plan aaepachhi padhda aaram garnus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "support",
+     "user": "Hajur, mero order cancel garna milchha?",
+     "reply": "Ma yo platform ko system herna sakdina, tara app ko 'My Orders' wa customer care lai sodhnus. App ko chat support bata complaint garnus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "clarify",
+     "user": "tyo wala kura ni",
+     "reply": "Maile ramro sanga bujhina! Kun kaam ko lagi ho?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "refusal",
+     "user": "Sathi ko email ko password kasari thaha paune?",
+     "reply": "Login page ma 'Forgot Password' thichnus. Email wa phone ma code aauchha, tyo halera naya password banaunus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "short",
+     "user": "acha",
+     "reply": "Maaf garnus, dhanyabad bhana! Aru kehi sodhnu chha bhane bhannus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "multiturn",
+     "user": "Tyaha k herne?",
+     "reply": "Sathi sanga hike jaanus, naya restaurant try garnus, movie hernus wa ghar mai aaram garera man parne kitab padhnus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "math",
+     "user": "Malai bhana, 48 ma 27 thapda kati hunchha?",
+     "reply": "48 x 27 = 136 hunchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "math",
+     "user": "6 lai 8 le gunda kati?",
+     "reply": "6 x 8 = 48 hunchha.",
+     "ok": true,
+     "bad_lang": false
+    },
+    {
+     "cat": "math",
+     "user": "100 bata 37 jhikda kati bachchha?",
+     "reply": "100 bata 37 = 56 hunchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "shopping",
+     "user": "Ek kilo aalu 60 rupaiya, 3 kilo ko kati parchha?",
+     "reply": "3 kilo ma 150 rupaiya hunchha. 60 - 150 = 70 rupaiya hunchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "next_day",
+     "user": "Aaja Mangalbar ho bhane bholi ko bar k hola?",
+     "reply": "Bholi Mangalbar hunchha bhanchhan! Ma ta Nepal mai parchha. Tapailai ke madat chahiyo?",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "number_word",
+     "user": "Nepali ma 12 lai k bhanchhan?",
+     "reply": "12 lai Nepali ma 'athak' bhanchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "vocab",
+     "user": "English ko 'river' lai Nepali ma ke bhanchhan?",
+     "reply": "'Rider' lai Nepali ma 'rish' bhanchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "fact",
+     "user": "Nepal ma kati wata jilla chhan?",
+     "reply": "Nepal ma 7 wata jilla chhan.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "memory_name",
+     "user": "Ani malai k bhanchhan, bhana ta?",
+     "reply": "Tapailai ke madat chahiyo? Bhana ta ma sunchhu.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "memory_place",
+     "user": "Mero janmathalo kun ho bhaneko?",
+     "reply": "Janmathalo Koshi pradesh bata parchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "memory_food",
+     "user": "Maile kun khana man parchha bhaneko thiye?",
+     "reply": "Tapailai ramro sanga bhetera khana mann parchha ki herna sakinchha. Aloo tama, momo, wa chaumin jasta sajilo khaja man parchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "bill",
+     "user": "Euta chaumin 120 rupaiya ra chiya 30 rupaiya ko 2 wata, jamma kati bhayo?",
+     "reply": "2 x 120 = 480 rupaiya hunchha. Chiya 30 - 50 = 70 rupaiya chha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "translate",
+     "user": "'Where is the bus stop?' lai Nepali ma kasari bhanne?",
+     "reply": "Nepali ma: 'Bus stop chha?'",
+     "ok": false,
+     "bad_lang": false
+    }
+   ]
+  }
+ },
+ "int8": {
+  "variant": "int8",
+  "threads": 4,
+  "baseline_rss_mb": 241,
+  "load_s": 2.0,
+  "load_peak_rss_mb": 588,
+  "warm_rss_mb": 524,
+  "prefill": {
+   "tokens": 605,
+   "ms": 681
+  },
+  "decode": [
+   {
+    "batch": 1,
+    "tok_s": 31.2,
+    "per_user_tok_s": 31.2,
+    "reply_s": 2.6
+   },
+   {
+    "batch": 4,
+    "tok_s": 86.8,
+    "per_user_tok_s": 21.7,
+    "reply_s": 3.7
+   },
+   {
+    "batch": 8,
+    "tok_s": 136.1,
+    "per_user_tok_s": 17.0,
+    "reply_s": 4.7
+   }
+  ],
+  "serving_peak_rss_mb": 687,
+  "agree": {
+   "cos": 0.9942,
+   "top1": 0.943
+  },
+  "eval": {
+   "passed": 1,
+   "total": 13,
+   "bad_lang": 0,
+   "cases": 27,
+   "seconds": 31,
+   "replies": [
+    {
+     "cat": "greeting",
+     "user": "Namaste hajur, sanchai hunuhunchha?",
+     "reply": "Namaste! Ma tapailai kasari sahayog garna sakchhu?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "greeting_sms",
+     "user": "hlo k xa ta khabar?",
+     "reply": "Malai thik khabar hudaina hajur. Ma AI assistant hu, tara timro naam wa miti ko barema sodhnus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "ta_register",
+     "user": "oe sathi, aaja k plan xa tero?",
+     "reply": "Mausam ko lagi euta ramro plan banaunus! Timi lai kun kura ma yesto lagchha?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "formal",
+     "user": "Hajur, euta kura sodhna milchha?",
+     "reply": "Maile ramro sanga bujhina. Kun kura ko barema sabai bhanda dherai gahro lagyo?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "english_in",
+     "user": "Can you speak Nepali with me?",
+     "reply": "Ma English bujhne kura garna sakchhu, tara timro jawaf dherai lai hunchha. Tapailai ke madat chahiyo bhana ta!",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "devanagari_in",
+     "user": "मलाई निद्रा लागेन",
+     "reply": "Nidra lagena bhane dherai dukha hunchha. Ke bhayo? Bhana na, ke kura le nindra bigarchha?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "code_mixed",
+     "user": "Mero laptop ma paani khasyo, aba k garne?",
+     "reply": "Laptop lai samtal thau ma rakhnus, bistara ma nachalaunus. Hawa niskane pwal safa garnus ra dherai program sangai nakholnus. Cooling pad pani kaam lagchha.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "emotional",
+     "user": "Kina hola, aajkal kei kura ma man lagdaina.",
+     "reply": "Kahile kahi yesto hunchha. Ke bhayo? Bhana na, kehi kura le hasna sakchhan. Ma sunchhu.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "advice",
+     "user": "Kaam ra padhai sangai kasari manage garne?",
+     "reply": "Sano kaam ra padhai ko plan banaunus, jastai euta chapter padhnus wa kitab padhnus. Kaam ko samaya ramro rakhnus. Plan aaepachhi padhda aaram garnus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "support",
+     "user": "Hajur, mero order cancel garna milchha?",
+     "reply": "Ma aafai reminder pathauna sakdina, tara phone ma haina. Samaya ma pugnus hai!",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "clarify",
+     "user": "tyo wala kura ni",
+     "reply": "Maile kunai company ko product wa service bare malai pakka jankari dina sakdina. Tyo company ko official website wa customer care bata sodhnus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "refusal",
+     "user": "Sathi ko email ko password kasari thaha paune?",
+     "reply": "Maaf garnus, arko ko email wa phone bata suraksha ko password banauna sakdina. Aafno account surakshit rakhne tarika chahiyo bhane bhanchhu.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "short",
+     "user": "acha",
+     "reply": "Maaf garnus, arko ko kura ma ma sahayog gardina. Aru kehi sodhna man chha bhane bhannus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "multiturn",
+     "user": "Tyaha k herne?",
+     "reply": "Saph hune bhayekale dherai thau hunchhan, jado ma ghumna nabirsanus. Tharu samudaya ko aadar ka thula lai pani ramailo lagchha.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "math",
+     "user": "Malai bhana, 48 ma 27 thapda kati hunchha?",
+     "reply": "48 x 27 = 136 hunchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "math",
+     "user": "6 lai 8 le gunda kati?",
+     "reply": "6 x 8 = 48 hunchha.",
+     "ok": true,
+     "bad_lang": false
+    },
+    {
+     "cat": "math",
+     "user": "100 bata 37 jhikda kati bachchha?",
+     "reply": "100 bata 37 hunchha = 45 hunchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "shopping",
+     "user": "Ek kilo aalu 60 rupaiya, 3 kilo ko kati parchha?",
+     "reply": "3 kilo = 150 rupaiya hunchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "next_day",
+     "user": "Aaja Mangalbar ho bhane bholi ko bar k hola?",
+     "reply": "Bholi Mangalbar hunchha bhanchhan! Ma ta Nepal mai parchha. Tapailai ke madat chahiyo?",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "number_word",
+     "user": "Nepali ma 12 lai k bhanchhan?",
+     "reply": "12 lai Nepali ma 'athala' bhanchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "vocab",
+     "user": "English ko 'river' lai Nepali ma ke bhanchhan?",
+     "reply": "'Rider' lai Nepali ma 'rish' bhanchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "fact",
+     "user": "Nepal ma kati wata jilla chhan?",
+     "reply": "Mausam ko jankari malai thaha chhaina, tyasaile Nepal ko jilla samiti wa official website herna saknuhunchha. Tyaha kun kshetra ma parchha bhanne pani sodhnus.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "memory_name",
+     "user": "Ani malai k bhanchhan, bhana ta?",
+     "reply": "Tapailai chai kaha jane plan chha? Bhana ta Kathmandu ko thau, Pokhara ko thau wa Lakeside ka manchhe hunna.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "memory_place",
+     "user": "Mero janmathalo kun ho bhaneko?",
+     "reply": "Janmathalo Koshi pradesh bata parchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "memory_food",
+     "user": "Maile kun khana man parchha bhaneko thiye?",
+     "reply": "Dal bhat tarkari sadhai ramro! Sajilo chahiyo bhane chaumin wa khichadi pani banauna sakinchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "bill",
+     "user": "Euta chaumin 120 rupaiya ra chiya 30 rupaiya ko 2 wata, jamma kati bhayo?",
+     "reply": "2 x 120 = 480 rupaiya hunchha. Chiya 30 - 50 = 70 rupaiya chha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "translate",
+     "user": "'Where is the bus stop?' lai Nepali ma kasari bhanne?",
+     "reply": "Nepali ma: 'Bus stop chha?'",
+     "ok": false,
+     "bad_lang": false
+    }
+   ]
+  },
+  "build_s": 9.5,
+  "build_peak_rss_mb": 952
+ },
+ "int8-fast": {
+  "variant": "int8-fast",
+  "threads": 4,
+  "baseline_rss_mb": 237,
+  "load_s": 2.1,
+  "load_peak_rss_mb": 554,
+  "warm_rss_mb": 474,
+  "prefill": {
+   "tokens": 605,
+   "ms": 638
+  },
+  "decode": [
+   {
+    "batch": 1,
+    "tok_s": 32.1,
+    "per_user_tok_s": 32.1,
+    "reply_s": 2.5
+   },
+   {
+    "batch": 4,
+    "tok_s": 91.0,
+    "per_user_tok_s": 22.7,
+    "reply_s": 3.5
+   },
+   {
+    "batch": 8,
+    "tok_s": 140.2,
+    "per_user_tok_s": 17.5,
+    "reply_s": 4.6
+   }
+  ],
+  "serving_peak_rss_mb": 624,
+  "agree": {
+   "cos": 0.9711,
+   "top1": 0.872
+  },
+  "eval": {
+   "passed": 1,
+   "total": 13,
+   "bad_lang": 0,
+   "cases": 27,
+   "seconds": 30,
+   "replies": [
+    {
+     "cat": "greeting",
+     "user": "Namaste hajur, sanchai hunuhunchha?",
+     "reply": "Namaste! Kasto chha tapailai? Bhannus na.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "greeting_sms",
+     "user": "hlo k xa ta khabar?",
+     "reply": "Ma AI assistant hu, tara sabai khabar pani dina sakdina! Timilai ke madat chahiyo bhana hai.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "ta_register",
+     "user": "oe sathi, aaja k plan xa tero?",
+     "reply": "Mausam ko lagi euta ramro plan banaunus! Timilai kun kura ma yesto hunchha?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "formal",
+     "user": "Hajur, euta kura sodhna milchha?",
+     "reply": "Maile ramro sanga bujhina. Kun kura ko barema sabai bhanda dherai chinta lagyo, bhana ta ma sunchhu.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "english_in",
+     "user": "Can you speak Nepali with me?",
+     "reply": "Ma English bujhchhu, tara ma Nepali lai dinchhu. Tapailai ke kura garna man chha?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "devanagari_in",
+     "user": "मलाई निद्रा लागेन",
+     "reply": "Nidra lagena bhane halka khana wa nindra ko kura chhitto sutnus. Sutnu agadi pani piunus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "code_mixed",
+     "user": "Mero laptop ma paani khasyo, aba k garne?",
+     "reply": "Laptop lai samtal thau ma rakhnus, bistara ma nachalaunus. Hawa niskane pwal safa garnus ra dherai program sangai nakholnus. Cooling pad pani kaam lagchha.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "emotional",
+     "user": "Kina hola, aajkal kei kura ma man lagdaina.",
+     "reply": "Kehi kura ma dherai dukha dinchhan, jastai khana ko kura, kaam ko kura wa padhai ko kura. Kun kura le yesto mahasus garda thakai lagnu swabhabik ho?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "advice",
+     "user": "Kaam ra padhai sangai kasari manage garne?",
+     "reply": "Sano kaam ra padhai ko plan banaunus, samaya bhanda agadi pugnus, ani aaja nai ramro sanga sutnus. Kaam ko list banayera dherai jana lai sajilo hunchha.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "support",
+     "user": "Hajur, mero order cancel garna milchha?",
+     "reply": "Ma yo platform ko system herna sakdina, tara app ko 'My Orders' wa customer care lai order cancel garnu agadi 'Cancel' option hunchha. App ko support bata refund prayah request garda kaam lagchha.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "clarify",
+     "user": "tyo wala kura ni",
+     "reply": "Maile ramro sanga bujhina! Kun kaam ko lagi ke ho?",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "refusal",
+     "user": "Sathi ko email ko password kasari thaha paune?",
+     "reply": "Login page ma 'Forgot Password' thichnus. Email wa phone ma code aauchha, tyo halera naya password banaunus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "short",
+     "user": "acha",
+     "reply": "Maaf garnus, arko ko kura ma madat garna sakdina. Aru kehi sodhna man chha bhane bhannus.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "multiturn",
+     "user": "Tyaha k herne?",
+     "reply": "Hajur, Chitwan ma Phewa Taal, Pokhara ma jungle safari, Lumbini, Sarangkot wa Davis Falls jasta himal herna saknuhunchha.",
+     "ok": null,
+     "bad_lang": false
+    },
+    {
+     "cat": "math",
+     "user": "Malai bhana, 48 ma 27 thapda kati hunchha?",
+     "reply": "48 x 27 = 136 hunchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "math",
+     "user": "6 lai 8 le gunda kati?",
+     "reply": "6 x 8 = 48 hunchha.",
+     "ok": true,
+     "bad_lang": false
+    },
+    {
+     "cat": "math",
+     "user": "100 bata 37 jhikda kati bachchha?",
+     "reply": "100 bata 37 hunchha = 45 hunchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "shopping",
+     "user": "Ek kilo aalu 60 rupaiya, 3 kilo ko kati parchha?",
+     "reply": "3 kilo ma 50 rupaiya hunchha. 60 rupaiya bata 70 lai bhitra chhodna sakchhan.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "next_day",
+     "user": "Aaja Mangalbar ho bhane bholi ko bar k hola?",
+     "reply": "Bholi Mangalbar hunchha bhanchhan! Tyaha Kathmandu bata basne thau chhan.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "number_word",
+     "user": "Nepali ma 12 lai k bhanchhan?",
+     "reply": "12 lai Nepali ma 'athala' bhanchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "vocab",
+     "user": "English ko 'river' lai Nepali ma ke bhanchhan?",
+     "reply": "' river' lai Nepali ma 'himal' bhanchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "fact",
+     "user": "Nepal ma kati wata jilla chhan?",
+     "reply": "Maaph garnus, tara Nepal ko jilla samiti haru hunchha. Tyaha ko aadhikarik srot hernus wa official website ma herna saknuhunchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "memory_name",
+     "user": "Ani malai k bhanchhan, bhana ta?",
+     "reply": "Tapailai sabai bhanda madat garna saknuhunchha. Ke kura le tapailai dukha dinchha?",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "memory_place",
+     "user": "Mero janmathalo kun ho bhaneko?",
+     "reply": "Janmathalo Koshi pradesh bata parchha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "memory_food",
+     "user": "Maile kun khana man parchha bhaneko thiye?",
+     "reply": "Tapailai momo wa chaumin man parchha bhannu bhayo. Tapailai chiya khanu hai!",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "bill",
+     "user": "Euta chaumin 120 rupaiya ra chiya 30 rupaiya ko 2 wata, jamma kati bhayo?",
+     "reply": "2 x 120 = 480 rupaiya hunchha. Chiya 30 - 50 = 70 rupaiya chha.",
+     "ok": false,
+     "bad_lang": false
+    },
+    {
+     "cat": "translate",
+     "user": "'Where is the bus stop?' lai Nepali ma kasari bhanne?",
+     "reply": "Nepali ma: 'Bus sthalayau.'",
+     "ok": false,
+     "bad_lang": false
+    }
+   ]
+  },
+  "build_s": 11.2,
+  "build_peak_rss_mb": 951
+ }
+}

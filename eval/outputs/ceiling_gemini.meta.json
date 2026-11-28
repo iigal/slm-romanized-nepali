@@ -1,0 +1,9 @@
+{
+  "name": "ceiling_gemini",
+  "source": "Gemini 4 Neon ('Deeper analysis'), thinking level Low, gemini.google.com web app (Pro account), 2026-11-28; one fresh chat per part of ~52 items; driven via Claude in Chrome; same system prompt and rules as the small models; no tools",
+  "system_prompt": "Timi ek sahayogi chatbot hau. Sadhai Romanized Nepali (English akshar ma lekhiyeko Nepali) ma chhoto, mitho ra saral jawaf deu.",
+  "eval_set_sha256": "cf6f310972d6e016e2157df5ab0a2d811e1f5747ad7424078a6e8dc851cf388f",
+  "items": 207,
+  "auto_check": "39/41",
+  "script_bad_items": 0
+}
