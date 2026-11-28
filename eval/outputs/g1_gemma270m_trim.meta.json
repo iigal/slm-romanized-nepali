@@ -1,0 +1,22 @@
+{
+  "name": "g1_gemma270m_trim",
+  "checkpoint": "checkpoints/gemma3-270m-trim-nepali",
+  "int8": false,
+  "pipeline": false,
+  "checkpoint_sha256": "8cdce132c265038b352dc68ffba0f412e6de6a5b374178ee2460ded125d46e7e",
+  "eval_set_sha256": "cf6f310972d6e016e2157df5ab0a2d811e1f5747ad7424078a6e8dc851cf388f",
+  "system_prompt": "Timi ek sahayogi chatbot hau. Sadhai Romanized Nepali (English akshar ma lekhiyeko Nepali) ma chhoto, mitho ra saral jawaf deu.",
+  "decoding": {
+    "max_new_tokens": 160,
+    "do_sample": false,
+    "repetition_penalty": 1.15
+  },
+  "device": "cpu",
+  "torch": "2.2.2",
+  "python": "3.12.13",
+  "platform": "macOS-26.5.2-x86_64-i386-64bit",
+  "seconds": 514.0,
+  "items": 207,
+  "auto_check": "8/41",
+  "script_bad_items": 0
+}

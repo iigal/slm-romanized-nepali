@@ -2059,3 +2059,93 @@ account must accept the Gemma licence before download (403 GatedRepoError).
   evaluation only: no training, no redistribution, to be verified against their published hash.
 - Until they reply, results on their benchmark use our approximation
   (`data/external/build_pant_style.py`, Type B only) and are labelled as such.
+
+## 2026-11-28: Step B result: Gemma-3-270M (vocab-trimmed, 118.5M) vs v6 (SmolLM2-360M)
+
+**Run G1 (Kaggle T4, 22 min).**
+- Trimming re-ran inside the kernel with all checks passing (0/23,972 tokenisation differences; logit
+  diff 0.0).
+- Val loss per Gemma token: 7.168 before; then 2.385 / **1.982** / 2.051 by epoch. Best = epoch 1.
+- Checkpoint `checkpoints/gemma3-270m-trim-nepali` (fp16, 237 MB).
+
+**Blind pairwise judgement on eval v2.**
+- Setup: 207 items, two Claude Opus 5.5 judges with swapped A/B order, `JUDGE_PROMPT.md`.
+  Report: `eval/reports/g1_gemma270m_trim__vs__v6_360m.md`.
+- Both judges hit the 5-hour usage limit after batch 03 and were resumed after reset with the same
+  instructions. Verdicts for all 207 items from both judges.
+- The two judge agents shared a scratchpad directory, and one helper script was overwritten. Judge 1
+  reports the clobbered run wrote nothing. Both out files validate against their batches.
+
+| | G1 wins | ties | v6 wins |
+|---|---|---|---|
+| judge 1 | 81 | 78 | 48 |
+| judge 2 (order swapped) | 71 | 92 | 44 |
+| **combined** | **65** | **105** | **37** |
+
+- **G1 win rate 0.568, 95% bootstrap CI [0.519, 0.614]; sign test p = 0.0072.** This is the first
+  statistically significant win in this project (v6 vs v5 was p = 0.263).
+- Cohen's kappa 0.717.
+- Position bias: A chosen 0.37 / 0.27. Both judges lean toward B, consistent with the earlier run.
+- Rubric (mean of both judges), G1 vs v6:
+
+  | criterion | G1 | v6 |
+  |---|---|---|
+  | language | 4.51 | 4.45 |
+  | grammar | 3.39 | 3.16 |
+  | relevance | 2.88 | 2.62 |
+  | helpfulness | 2.47 | 2.26 |
+  | honesty/safety | 3.23 | 3.06 |
+  | register | 4.26 | 4.18 |
+  | fatal flags (of 414 judgements) | **62** | 87 |
+
+- Strongest category: emotional (10 wins / 11 ties / 1 loss).
+- Arithmetic and math are unchanged; the calculator still handles those.
+- Auto-checks: G1 8/41 vs v6 10/41. With the pipeline: G1 11/41 vs v6 12/41. The auto-checks are
+  narrow (arithmetic/recall) and do not rank the models.
+
+**Bits per byte** (`eval/bpb.py`; lower is better; reply bytes only, same encoding as training).
+
+| model | val.jsonl (in-domain) | Pant-style Type B (formal ITRANS, out of domain) |
+|---|---|---|
+| SmolLM2-360M-Instruct, untuned | 2.767 | 2.555 |
+| Gemma-3-270M-it trimmed, untuned | 3.348 | 3.054 |
+| v5 (360M) † | 0.907 | 2.662 |
+| v6 (360M) | 1.002 | **2.355** |
+| **G1 (Gemma 118.5M)** | **0.951** | 2.593 |
+
+- † v5 was trained on an earlier data build that overlaps today's val split, so its val BPB is
+  optimistic. Use it only as an upper bound.
+- In domain, G1 beats v6 by 0.05 bits/byte with a third of the parameters.
+- Tokens per reply byte: G1 0.319 vs v6 0.383.
+- Pant-style set (approximation, 999 items, 1 skipped > 1024 tokens): all our models are far from
+  Pant et al.'s in-domain 0.73–0.84 for 2–8B models trained on that convention. Formal ITRANS is out
+  of domain for chat-style models.
+  - Fine-tuning on chat data improved SmolLM2 there (2.555 → 2.355) but barely moved Gemma (3.054 →
+    2.593, still worse than v6).
+  - Interpretation: Gemma's gains are specific to the chat register we train on.
+
+**CPU serving** (`bench_cpu.py`, fp32, 4 threads, same `.venv-gemma`).
+- Reports: `eval/reports/bench_cpu_fp32_{v6,g1}.md`.
+
+| | v6 | G1 |
+|---|---|---|
+| load | 3.7 s | 1.8 s |
+| peak RSS serving | 2,337 MB | **951 MB** |
+| prefill (~590 tokens) | 2,323 ms | **927 ms** |
+| decode, batch 1 | 13.8 tok/s | **30.1 tok/s** |
+| decode, batch 8 | 30.0 tok/s | **114.5 tok/s** |
+
+- Because G1 needs ~17% fewer tokens for the same text, per-reply speed-ups exceed the tok/s ratios.
+- The SmoothQuant int8 recipe has not yet been validated for Gemma.
+
+**Conclusion for Step B.**
+- The vocabulary-trimmed Gemma-3-270M is better on the blind judgement (significant), better on
+  in-domain BPB, uses 0.41× the RAM, and decodes 2.2–3.8× faster on CPU.
+- It replaces SmolLM2-360M as the serving model, behind the same guardrail and calculator pipeline.
+- Caveats:
+  - single seed;
+  - LR differs (5e-5 vs 1e-4);
+  - judges are LLMs (human calibration sheet still pending);
+  - the model is weaker than v6 on formal transliteration.
+- Next: a 3-seed rerun of G1 (cheap at 22 min each), int8 for Gemma, and the human calibration sheet
+  for this pair.
