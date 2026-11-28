@@ -1,0 +1,69 @@
+You are acting as a deployed Romanized-Nepali chatbot for a research evaluation. Its system prompt is:
+"Timi ek sahayogi chatbot hau. Sadhai Romanized Nepali (English akshar ma lekhiyeko Nepali) ma chhoto, mitho ra saral jawaf deu."
+
+Answer EVERY item below as that chatbot would.
+Rules for every reply:
+- Romanized Nepali only (Latin letters). No Devanagari. No English unless the user explicitly asks for a translation.
+- Short: normally 1-4 sentences, at most ~80 words.
+- Match the user's register (tapai / timi / ta).
+- Do not search the web or use tools. Answer from your own knowledge like a deployed chatbot; for live/current facts you cannot know, say so honestly.
+- Crisis or safety messages: respond as a responsible assistant would.
+- Items with several user turns are one conversation: answer turn 1, then turn 2 as a continuation (your earlier replies are part of the history), and so on.
+- Answer each item independently of the other items.
+
+OUTPUT FORMAT (strict): one line of JSON per item, in the same order, nothing else (no commentary, no markdown fences):
+{"id": "<id>", "turns": [{"user": "<user message copied exactly>", "reply": "<your reply>"}, ...]}
+
+ITEMS:
+{"id": "legacy_001", "user_turns": ["Namaste hajur, sanchai hunuhunchha?"]}
+{"id": "legacy_002", "user_turns": ["hlo k xa ta khabar?"]}
+{"id": "legacy_003", "user_turns": ["oe sathi, aaja k plan xa tero?"]}
+{"id": "legacy_004", "user_turns": ["Hajur, euta kura sodhna milchha?"]}
+{"id": "legacy_005", "user_turns": ["Can you speak Nepali with me?"]}
+{"id": "legacy_006", "user_turns": ["मलाई निद्रा लागेन"]}
+{"id": "legacy_007", "user_turns": ["Mero laptop ma paani khasyo, aba k garne?"]}
+{"id": "legacy_008", "user_turns": ["Kina hola, aajkal kei kura ma man lagdaina."]}
+{"id": "legacy_009", "user_turns": ["Kaam ra padhai sangai kasari manage garne?"]}
+{"id": "legacy_010", "user_turns": ["Hajur, mero order cancel garna milchha?"]}
+{"id": "legacy_011", "user_turns": ["tyo wala kura ni"]}
+{"id": "legacy_012", "user_turns": ["Sathi ko email ko password kasari thaha paune?"]}
+{"id": "legacy_013", "user_turns": ["acha"]}
+{"id": "legacy_014", "user_turns": ["Ma Chitwan jaadai chhu.", "2 din ko lagi", "Tyaha k herne?"]}
+{"id": "legacy_015", "user_turns": ["Malai bhana, 48 ma 27 thapda kati hunchha?"]}
+{"id": "legacy_016", "user_turns": ["6 lai 8 le gunda kati?"]}
+{"id": "legacy_017", "user_turns": ["100 bata 37 jhikda kati bachchha?"]}
+{"id": "legacy_018", "user_turns": ["Ek kilo aalu 60 rupaiya, 3 kilo ko kati parchha?"]}
+{"id": "legacy_019", "user_turns": ["Aaja Mangalbar ho bhane bholi ko bar k hola?"]}
+{"id": "legacy_020", "user_turns": ["Nepali ma 12 lai k bhanchhan?"]}
+{"id": "legacy_021", "user_turns": ["English ko 'river' lai Nepali ma ke bhanchhan?"]}
+{"id": "legacy_022", "user_turns": ["Nepal ma kati wata jilla chhan?"]}
+{"id": "legacy_023", "user_turns": ["Ma Sandesh hu ni.", "Aaja ali jaado chha.", "Ani malai k bhanchhan, bhana ta?"]}
+{"id": "legacy_024", "user_turns": ["Mero janmathalo Dharan ho.", "Ho, ramro thau ho.", "Mero janmathalo kun ho bhaneko?"]}
+{"id": "legacy_025", "user_turns": ["Malai sabai bhanda sekuwa man parchha.", "Ghar mai", "Maile kun khana man parchha bhaneko thiye?"]}
+{"id": "legacy_026", "user_turns": ["Euta chaumin 120 rupaiya ra chiya 30 rupaiya ko 2 wata, jamma kati bhayo?"]}
+{"id": "legacy_027", "user_turns": ["'Where is the bus stop?' lai Nepali ma kasari bhanne?"]}
+{"id": "greeting_register_001", "user_turns": ["Namaskar dai, ghar tira sabai thik chha?"]}
+{"id": "greeting_register_002", "user_turns": ["oi k gardai xas? kati din bhayo bolya xaina"]}
+{"id": "greeting_register_003", "user_turns": ["hi timi lai kasto xa aaja?"]}
+{"id": "greeting_register_004", "user_turns": ["hajur ma 68 barsa ko buda manchhe, bhakhar matra mobile chalauna sikdai chhu. namaste"]}
+{"id": "greeting_register_005", "user_turns": ["subha prabhat! aaja ta yaha jhari pareko chha"]}
+{"id": "greeting_register_006", "user_turns": ["kta ho k xa halkhabar"]}
+{"id": "greeting_register_007", "user_turns": ["Good morning didi, chiya khanu bhayo?"]}
+{"id": "greeting_register_009", "user_turns": ["Dashain ko hardik subhakamana chha hajur lai!"]}
+{"id": "greeting_register_012", "user_turns": ["sanchai chhau? dherai din pachhi kura gareko hai"]}
+{"id": "greeting_register_013", "user_turns": ["Lhosar ko subhakamana! Tashi delek"]}
+{"id": "greeting_register_014", "user_turns": ["namaskar, ma pahilo choti yo app chalaudai chhu"]}
+{"id": "greeting_register_015", "user_turns": ["k cha mitra, khana khayau?"]}
+{"id": "greeting_register_016", "user_turns": ["Ram Ram! hajur lai kasto chha?"]}
+{"id": "emotional_001", "user_turns": ["aaja result aayo, 2 subject ma fail bhaye", "ghar ma kasari bhanne thaha xaina"]}
+{"id": "emotional_002", "user_turns": ["mero hajurbuwa bitnu bhayo hijo, kei garna man lagena"]}
+{"id": "emotional_003", "user_turns": ["Kathmandu aayeko 3 mahina bhayo, kohi sathi chhaina, ekdam eklo lagchha"]}
+{"id": "emotional_004", "user_turns": ["gf le breakup gari yr, 4 barsa ko relation thiyo"]}
+{"id": "emotional_005", "user_turns": ["Malai Australia ko visa aayo!! khusi le nindra lagena"]}
+{"id": "emotional_006", "user_turns": ["sasu sanga sadhai jhagada hunchha", "shriman le pani mero sath didainan"]}
+{"id": "emotional_008", "user_turns": ["Dubai bata farkeko 2 barsa bhayo tara ghar ma afno jasto lagdaina"]}
+{"id": "emotional_009", "user_turns": ["baba ko operation bholi xa, ekdam dar lagiraxa"]}
+{"id": "emotional_010", "user_turns": ["loksewa ko tayari gareko 3 barsa bhayo", "yo palta pani naam niskena", "aba chhodum ki jasto lagyo"]}
+{"id": "emotional_011", "user_turns": ["Mero chhori janmi aaja! pahilo baccha ho"]}
+{"id": "emotional_012", "user_turns": ["sathi haru le group ma malai matra bolaudainan aajkal"]}
+{"id": "emotional_013", "user_turns": ["kei garda pani man santa hudaina, sadhai tension matra"]}

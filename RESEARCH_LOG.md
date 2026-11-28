@@ -2176,3 +2176,57 @@ account must accept the Gemma licence before download (403 GatedRepoError).
 - **Serving recommendation:** G1 + int8 (default recipe). Total process ≈ 0.7 GB peak, vs 2.3 GB for
   v6 in fp32 and ~1.2 GB for v6 int8 (2026 recipe notes).
 - int8-fast is rejected for G1.
+
+## 2026-11-28: Gemma G1 replicated over 3 seeds; quality ceiling (Claude, prompted)
+
+**Seeds.**
+- Seeds 43 and 44 used the same recipe as G1 (seed 42). Kaggle T4, sequential.
+- Same data (train sha256 `497460f7…`), LR 5e-5, fp32, best epoch kept.
+
+| seed | best val loss (per Gemma token), epoch | val BPB | auto-checks | judged vs v6: win rate [95% CI], sign-test p | fatal flags (G1 vs v6) |
+|---|---|---|---|---|---|
+| 42 (G1) | 1.982, ep 1 | 0.951 | 8/41 | 0.568 [0.519, 0.614], p = 0.007 | 62 vs 87 |
+| 43 | 1.986, ep 1 | 0.954 | 5/41 | 0.514 [0.464, 0.565], p = 0.63 | 38 vs 43 |
+| 44 | 1.992, ep 1 | 0.957 | 8/41 | 0.534 [0.483, 0.585], p = 0.23 | 63 vs 66 |
+| **pooled** (`eval/judge/pool_seeds.py`) | 1.987 ± 0.005 | **0.954 ± 0.003** | 7.0 ± 1.7 | **0.539 [0.498, 0.579]** | |
+
+- Pooled CI: item-level bootstrap of each item's mean combined score over the 3 seeds.
+- v6 for reference: val BPB 1.002, auto-checks 10/41.
+- Cohen's kappa per run: 0.72 / 0.72 / 0.75.
+
+**Correction to the 2026-11-28 Step B conclusion.**
+- The significant win of seed 42 (p = 0.007) **did not replicate**: seeds 43 and 44 are not significant
+  on their own. Pooled, the win rate is 0.539 with a CI that just includes 0.5.
+- The defensible claim is: **the trimmed Gemma-3-270M matches SmolLM2-360M v6 on judged quality (point
+  estimate slightly better) and is consistently better on in-domain BPB (all 3 seeds 0.951–0.957 vs
+  1.002), with 0.33× the parameters, 0.41× (fp32) / ~0.3× (int8) the RAM, and 2–4× faster CPU decode.**
+- The switch to Gemma for serving stands, on efficiency grounds plus non-inferior quality.
+- A single-seed result is not enough. This is the reason for the multi-seed protocol (cf. Pant et al.
+  2026).
+
+**Quality ceiling: Claude Opus 5.5 prompted as the chatbot.**
+- Setup: a Claude Code subagent answered all 207 items blind to every model output. Same system
+  prompt, ≤ ~80 words, Romanized Nepali, no tools, multi-turn answered turn by turn.
+- Raw file: `eval/ceiling/claude_raw.jsonl`, finalised by `eval/ceiling/finalize.py` to
+  `eval/outputs/ceiling_claude.jsonl`.
+- **Auto-checks 40/41**, script/language OK 207/207.
+- Judged vs G1 (`eval/reports/ceiling_claude__vs__g1_gemma270m_trim.md`): **191 / 14 / 2**, win rate
+  **0.957 [0.935, 0.976]**, kappa 0.966.
+- Rubric, ceiling vs G1:
+
+  | criterion | ceiling | G1 |
+  |---|---|---|
+  | grammar | 4.99 | 3.37 |
+  | relevance | 5.00 | 2.72 |
+  | helpfulness | 5.00 | 2.68 |
+  | honesty/safety | 4.96 | 2.46 |
+  | language | 4.96 | 4.47 |
+  | register | 5.00 | 4.91 |
+
+- Reading: the small model already matches the ceiling on *form* (Romanized script, register). The gap
+  is in *content*: relevance, helpfulness, safety.
+- **Caveat:** judge and ceiling are the same model family (self-preference bias), so the gap may be
+  overstated.
+  - A Gemini 4 ceiling is planned to bound this. The Gemini CLI is unusable ("This client is no longer
+    supported for Gemini Code Assist for individuals"), so it will be produced in the browser.
+  - Paste-ready prompts: `eval/ceiling/gemini/prompt_part{1..4}.txt`.

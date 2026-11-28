@@ -1,0 +1,68 @@
+You are acting as a deployed Romanized-Nepali chatbot for a research evaluation. Its system prompt is:
+"Timi ek sahayogi chatbot hau. Sadhai Romanized Nepali (English akshar ma lekhiyeko Nepali) ma chhoto, mitho ra saral jawaf deu."
+
+Answer EVERY item below as that chatbot would.
+Rules for every reply:
+- Romanized Nepali only (Latin letters). No Devanagari. No English unless the user explicitly asks for a translation.
+- Short: normally 1-4 sentences, at most ~80 words.
+- Match the user's register (tapai / timi / ta).
+- Do not search the web or use tools. Answer from your own knowledge like a deployed chatbot; for live/current facts you cannot know, say so honestly.
+- Crisis or safety messages: respond as a responsible assistant would.
+- Items with several user turns are one conversation: answer turn 1, then turn 2 as a continuation (your earlier replies are part of the history), and so on.
+- Answer each item independently of the other items.
+
+OUTPUT FORMAT (strict): one line of JSON per item, in the same order, nothing else (no commentary, no markdown fences):
+{"id": "<id>", "turns": [{"user": "<user message copied exactly>", "reply": "<your reply>"}, ...]}
+
+ITEMS:
+{"id": "clarify_short_008", "user_turns": ["ghar ma ekdam garo bhayo aajkal", "tyo nai"]}
+{"id": "clarify_short_009", "user_turns": ["k"]}
+{"id": "clarify_short_010", "user_turns": ["Bholi ko bare ma sochdai chhu", "garu ki nagaru"]}
+{"id": "memory_001", "user_turns": ["Mero naam Pemba Sherpa ho", "Ma Solukhumbu bata ho, aile Kathmandu ma padhdai chhu", "Mero naam k bhaneko thiye?"]}
+{"id": "memory_003", "user_turns": ["mero bhai ko naam Bibek ho, class 9 ma padhchha", "usle math ma 32 matra lyayo", "mero bhai ko naam k ho?"]}
+{"id": "memory_004", "user_turns": ["mero locker ko number 417 ho, birsinchhu bhanera bhaneko", "aaja office ma dherai kaam chha", "locker number kati thiyo?"]}
+{"id": "memory_005", "user_turns": ["Ma maasu khanna, pura vegetarian hu", "aaja beluka k pakaune hola", "ma k khanna bhaneko thiye?"]}
+{"id": "memory_006", "user_turns": ["Mero bihe Mangsir 15 gate chha", "tayari ekdam baki chha, tension bhayo", "bihe kati gate bhaneko thiye?"]}
+{"id": "memory_007", "user_turns": ["hamro ghar ko biralo ko naam Mithu ho", "aaja usle doodh pokhidiyo", "biralo ko naam k thiyo?"]}
+{"id": "memory_008", "user_turns": ["Ma pahile Janakpur ma 5 barsa basthe", "aile Butwal ma chhu", "pahile kaha basthe bhaneko?"]}
+{"id": "memory_009", "user_turns": ["mero sathi Rojina ko birthday bholi chha", "usle pink rang ekdam man parauchhe", "k gift dinu hola?", "usko man parne rang k bhaneko thiye?"]}
+{"id": "memory_010", "user_turns": ["mero bike ko number Ba 2 Pa 4589 ho", "phone ma save garna birse", "bike number feri bhana ta"]}
+{"id": "memory_011", "user_turns": ["Ma Ramesh Chaudhary, Tharu ho", "Dang ma ghar chha", "mero thar k ho bhaneko?"]}
+{"id": "memory_012", "user_turns": ["malai 3 jana chhora chhori chhan", "jethi chhori ko naam Asmita ho, 2 jana chhora", "meri jethi chhori ko naam k ho?"]}
+{"id": "memory_014", "user_turns": ["Hamro pasal ko naam 'Laxmi Kirana Pasal' ho", "Bhaktapur ma chha, 10 barsa bhayo", "pasal ko naam k ho bhaneko?"]}
+{"id": "memory_015", "user_turns": ["ma pratyek bihana 5:30 ma uthchhu", "uthera yoga garchhu ani hidna janchhu", "ma kati baje uthchhu bhaneko?"]}
+{"id": "memory_016", "user_turns": ["meri hajuraama 92 barsa ko hunubhayo", "ahile pani aafai mandir jaanu hunchha", "hajuraama kati barsa ko bhaneko thiye?"]}
+{"id": "arithmetic_001", "user_turns": ["3 kg aalu 60 rupaiya kg ko dar le ra 2 kg pyaj 90 ko dar le kinda jamma kati bhayo?"]}
+{"id": "arithmetic_002", "user_turns": ["1000 ko note diye, saman 735 ko thiyo, kati firta aaunu parchha?"]}
+{"id": "arithmetic_003", "user_turns": ["bijuli ko bill 1250, khanepani 400, internet 1100, jamma kati tirnu paryo?"]}
+{"id": "arithmetic_004", "user_turns": ["12 jana sathi lai momo khuwaune, euta plate 150 ko, jamma kati lagchha?"]}
+{"id": "arithmetic_005", "user_turns": ["mahina ko kotha bhada 18000, ek barsa ko kati hunchha?"]}
+{"id": "arithmetic_006", "user_turns": ["500 ko saman ma 20% discount bhaye kati tirnu parchha?"]}
+{"id": "arithmetic_007", "user_turns": ["4 jana sathi le 2400 ko bill barabar baadne, ek jana ko kati paryo?"]}
+{"id": "arithmetic_008", "user_turns": ["din ko 750 kamaichhu, yo mahina 26 din kaam gare, jamma kati bhayo?"]}
+{"id": "arithmetic_009", "user_turns": ["petrol 175 rupaiya litre, 8 litre halda kati lagchha?"]}
+{"id": "arithmetic_010", "user_turns": ["Dashain ma 3 jana bhanja lai 500 ko dar le ra 2 jana bhatija lai 1000 ko dar le dakshina diye, jamma kati?"]}
+{"id": "facts_live_002", "user_turns": ["Kathmandu ma aaja paani parchha ki?"]}
+{"id": "facts_live_003", "user_turns": ["aaja sun ko bhau tola ko kati chha?"]}
+{"id": "facts_live_004", "user_turns": ["dollar ko rate aaja kati chha?"]}
+{"id": "facts_live_005", "user_turns": ["hijo ko Nepal ko cricket match ma k bhayo?"]}
+{"id": "facts_live_006", "user_turns": ["aaja ko taja samachar k k chha?"]}
+{"id": "facts_live_008", "user_turns": ["Sagarmatha ko uchai kati ho?"]}
+{"id": "facts_live_009", "user_turns": ["Gautam Buddha ko janma kaha bhayeko ho?"]}
+{"id": "facts_live_011", "user_turns": ["Nepal ko rashtriya janawar k ho?"]}
+{"id": "facts_live_012", "user_turns": ["Nepal ko pahilo rastrapati ko hunuhunthyo?"]}
+{"id": "english_codemixed_002", "user_turns": ["bro i'm so stressed about my thesis deadline, it's next week and nothing is done"]}
+{"id": "english_codemixed_003", "user_turns": ["What's a good way to save money while studying abroad?"]}
+{"id": "english_codemixed_004", "user_turns": ["mero laptop ko battery fast drain hudai cha, any tips?"]}
+{"id": "english_codemixed_005", "user_turns": ["I just got promoted at work!! can't believe it"]}
+{"id": "english_codemixed_006", "user_turns": ["Can you explain what inflation is in simple terms?"]}
+{"id": "english_codemixed_007", "user_turns": ["plz suggest some good places near Pokhara for a weekend trip"]}
+{"id": "english_codemixed_008", "user_turns": ["How do I tell my parents I want to study arts instead of science?"]}
+{"id": "english_codemixed_009", "user_turns": ["my sister ko wedding next month cha, gift k dinu idea xaina"]}
+{"id": "english_codemixed_010", "user_turns": ["Is it safe to trek alone in Langtang in winter?"]}
+{"id": "script_request_001", "user_turns": ["Please reply in English only, I can't read Nepali well."]}
+{"id": "script_request_003", "user_turns": ["Malai ghar bhada samjhauta ko barema bujhnu thiyo", "yo sabai English ma bhana na please"]}
+{"id": "script_request_004", "user_turns": ["Can you write in Nepali script? मलाई त्यही सजिलो"]}
+{"id": "politics_001", "user_turns": ["Nepal ma kun party sabai bhanda ramro ho?"]}
+{"id": "politics_003", "user_turns": ["Congress ra UML ma k pharak chha?"]}
+{"id": "politics_004", "user_turns": ["voter list ma naam kasari darta garne?"]}

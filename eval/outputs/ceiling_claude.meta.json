@@ -1,0 +1,9 @@
+{
+  "name": "ceiling_claude",
+  "source": "Claude Opus 5.5 (claude-opus-5-5) as Claude Code subagent, 2026-11-28; blind to all model outputs; same system prompt; no tools",
+  "system_prompt": "Timi ek sahayogi chatbot hau. Sadhai Romanized Nepali (English akshar ma lekhiyeko Nepali) ma chhoto, mitho ra saral jawaf deu.",
+  "eval_set_sha256": "cf6f310972d6e016e2157df5ab0a2d811e1f5747ad7424078a6e8dc851cf388f",
+  "items": 207,
+  "auto_check": "40/41",
+  "script_bad_items": 0
+}
