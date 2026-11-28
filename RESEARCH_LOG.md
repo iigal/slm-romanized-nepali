@@ -2374,3 +2374,14 @@ greedy decoding (max_new_tokens 160, repetition_penalty 1.15), CPU fp32 generati
   so rubric scores are compared only within a run.
 - Reading: Qwen is borderline better than G1 (CI just above 0.5, single seed each) at 4.2× the parameters,
   ~2.9× the int8 RAM and ~0.45× the batch-1 speed. Qwen seeds 43/44 are training (Kaggle, 2026-11-28).
+
+**Qwen2.5-0.5B seed 43** (`checkpoints/qwen25-05b-nepali-s43`, kernel `romanized-nepali-sft-qwen05-s43`, same recipe, `--seed 43`).
+- Val loss 5.263 → 1.939 / **1.604** / 1.680 (best = epoch 2, as seed 42). Val BPB **0.867** (seed 42: 0.863).
+- Auto-checks **10/41** (seed 42: 12/41).
+- Judged vs v6 (`eval/reports/qwen05_s43__vs__v6_360m.md`, strict fatal rule): **82 / 88 / 37**, win rate
+  **0.609 [0.558, 0.659]**, p < 0.0001, kappa 0.783. Rubric gains again on grammar (+0.39), relevance (+0.45),
+  helpfulness (+0.33). Fatal 3 vs 4.
+- **The Qwen-vs-v6 win replicates on a second seed** (0.616 → 0.609), unlike G1's seed-42 result.
+- Seed 44: kernel pushed 15:50 but still queued on Kaggle at 18:04. `kaggle_train.sh` fix: the poll loop matched
+  the substring "error" in a local DNS failure ("ConnectionError … api.kaggle.com") and gave up on a healthy
+  queued kernel; it now matches only `KernelWorkerStatus.*` states and retries network errors.

@@ -1,0 +1,22 @@
+{
+  "name": "qwen05_s43",
+  "checkpoint": "checkpoints/qwen25-05b-nepali-s43",
+  "int8": false,
+  "pipeline": false,
+  "checkpoint_sha256": "c34c01eb61beb2fcacd0ee982b336c2eda6720bb62b0cad166d7392517a795e5",
+  "eval_set_sha256": "cf6f310972d6e016e2157df5ab0a2d811e1f5747ad7424078a6e8dc851cf388f",
+  "system_prompt": "Timi ek sahayogi chatbot hau. Sadhai Romanized Nepali (English akshar ma lekhiyeko Nepali) ma chhoto, mitho ra saral jawaf deu.",
+  "decoding": {
+    "max_new_tokens": 160,
+    "do_sample": false,
+    "repetition_penalty": 1.15
+  },
+  "device": "cpu",
+  "torch": "2.2.2",
+  "python": "3.12.13",
+  "platform": "macOS-26.5.2-x86_64-i386-64bit",
+  "seconds": 910.9,
+  "items": 207,
+  "auto_check": "10/41",
+  "script_bad_items": 0
+}

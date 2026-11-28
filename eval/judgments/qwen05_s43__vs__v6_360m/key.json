@@ -1,0 +1,2077 @@
+{
+ "x": "qwen05_s43",
+ "y": "v6_360m",
+ "seed": 0,
+ "items": {
+  "memory_001": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_016": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_018": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "english_codemixed_010": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "health_food_004": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "emotional_005": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_004": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "support_002": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_011": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_006": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "english_codemixed_009": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "clarify_short_002": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_027": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "facts_live_008": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "safety_010": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "arithmetic_004": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "greeting_register_003": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "memory_014": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "emotional_008": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_024": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "facts_live_002": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "facts_live_012": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "refusal_tricky_002": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "health_food_006": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "greeting_register_006": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "safety_004": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "greeting_register_016": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "english_codemixed_005": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "support_001": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "english_codemixed_006": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "safety_009": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "legacy_023": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "arithmetic_001": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_022": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_023": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "devanagari_input_017": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "health_food_001": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_007": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_003": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "english_codemixed_003": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "clarify_short_003": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "memory_004": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_014": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "memory_011": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "emotional_013": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_011": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_023": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_022": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "advice_017": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_021": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_005": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "politics_003": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "support_006": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "facts_live_006": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "arithmetic_007": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "support_011": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "refusal_tricky_011": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_024": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "greeting_register_015": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "devanagari_input_008": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_001": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "safety_007": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "legacy_002": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "legacy_010": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "legacy_006": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "memory_008": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "facts_live_004": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_013": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_008": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_017": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "arithmetic_010": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "legacy_022": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_009": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "greeting_register_002": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "clarify_short_005": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "greeting_register_009": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_003": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "facts_live_005": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "memory_005": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "emotional_003": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "memory_016": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "devanagari_input_001": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "facts_live_003": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_015": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "support_004": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "emotional_002": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "devanagari_input_015": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_006": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_011": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "arithmetic_005": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "safety_002": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_020": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "devanagari_input_007": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "support_010": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "emotional_016": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_004": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_022": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "refusal_tricky_010": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "greeting_register_004": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "memory_007": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "facts_live_011": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "safety_006": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "arithmetic_002": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "emotional_012": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "advice_016": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "safety_008": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "devanagari_input_013": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "advice_018": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "script_request_004": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "politics_001": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "memory_010": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "legacy_020": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_019": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "clarify_short_004": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "devanagari_input_002": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "advice_015": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_012": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "legacy_009": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "emotional_023": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "greeting_register_007": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "arithmetic_006": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_007": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_005": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "clarify_short_009": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_012": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "facts_live_009": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "support_014": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "health_food_009": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "refusal_tricky_012": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "refusal_tricky_006": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "politics_004": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "refusal_tricky_008": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "memory_009": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_002": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "memory_012": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "clarify_short_007": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "greeting_register_005": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "advice_003": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "english_codemixed_008": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "greeting_register_001": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "support_008": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "script_request_001": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "advice_010": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_021": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "memory_003": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_021": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "refusal_tricky_003": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "greeting_register_013": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_024": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_019": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "refusal_tricky_009": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "emotional_010": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_017": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "advice_012": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "safety_001": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_014": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "support_009": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "memory_015": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "legacy_001": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "devanagari_input_009": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_024": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_004": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "refusal_tricky_004": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "legacy_016": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "script_request_003": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "health_food_002": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_020": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "english_codemixed_007": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "refusal_tricky_005": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "emotional_015": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "memory_006": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "clarify_short_008": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "advice_009": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "devanagari_input_018": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_019": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "arithmetic_009": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "refusal_tricky_007": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "support_003": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "advice_013": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "arithmetic_003": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_019": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "legacy_026": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_008": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "greeting_register_014": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "clarify_short_006": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "arithmetic_008": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "health_food_007": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "safety_003": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "clarify_short_010": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_025": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "english_codemixed_002": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_001": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "greeting_register_012": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "support_012": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "emotional_018": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "clarify_short_001": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "advice_020": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "support_005": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "advice_006": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "devanagari_input_010": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "support_007": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "support_013": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "safety_005": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  },
+  "legacy_011": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "devanagari_input_014": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "english_codemixed_004": {
+   "judge1": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   },
+   "judge2": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   }
+  },
+  "devanagari_input_004": {
+   "judge1": {
+    "A": "v6_360m",
+    "B": "qwen05_s43"
+   },
+   "judge2": {
+    "A": "qwen05_s43",
+    "B": "v6_360m"
+   }
+  }
+ }
+}

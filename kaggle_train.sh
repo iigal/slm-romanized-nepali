@@ -88,7 +88,9 @@ echo "[local] polling status every 60 s..."
 while true; do
   st=$($K kernels status "$USER_NAME/$SLUG_KERNEL" 2>&1 || true)
   echo "$(date '+%T') $st"
-  case "$st" in *complete*|*COMPLETE*) break ;; *error*|*ERROR*|*cancel*|*CANCEL*) echo "[local] ERROR: kernel ended: $st"; break ;; esac
+  # match only Kaggle kernel states; a local network/DNS error (e.g. "ConnectionError") just retries
+  case "$st" in *KernelWorkerStatus.COMPLETE*|*'"complete"'*) break ;;
+    *KernelWorkerStatus.ERROR*|*KernelWorkerStatus.CANCEL*|*'"error"'*|*'"cancel'*) echo "[local] ERROR: kernel ended: $st"; break ;; esac
   sleep 60
 done
 
